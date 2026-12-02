@@ -67,6 +67,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 @media (max-width:480px){.grid{grid-template-columns:1fr}}
+.thumb{position:relative}
+.thumb .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.9);pointer-events:none}
+.thumb .play::after{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff}
+.thumb .vlabel{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;pointer-events:none}
 .budget{border:1px solid var(--line);border-radius:4px;padding:16px;margin:0 0 8px;display:flex;flex-direction:column;gap:14px}
 .btop{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px}
 .bnum{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -160,7 +164,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   function card(r){
     const c = el("article","card");
-    if (r.image){ const a = el("button","thumb"); a.type = "button"; a.setAttribute("aria-label", "확대 " + (r.name || "")); const im = new Image(); im.src = r.image; im.alt = r.name || ""; im.loading = "lazy"; a.append(im); a.addEventListener("click", () => openLb(r)); c.append(a); }
+    if (r.image){ const a = el("button","thumb"); a.type = "button"; a.setAttribute("aria-label", "확대 " + (r.name || "")); const im = new Image(); im.src = r.image; im.alt = r.name || ""; im.loading = "lazy"; a.append(im); if (r.video){ a.append(el("span","play"), el("span","vlabel", "영상 " + ((r.ratio||"").match(/\d+초/)||["재생"])[0])); a.setAttribute("aria-label", "영상 재생 " + (r.name || "")); } a.addEventListener("click", () => openLb(r)); c.append(a); }
     const tags = el("div","tags");
     [r.channel, r.gender, r.ratio].filter(Boolean).forEach(t => tags.append(el("span","tag",t)));
     c.append(tags);
@@ -229,7 +233,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   function adCard(r){
     const c = el("article","card");
-    if (r.image){ const a = el("button","thumb"); a.type = "button"; a.setAttribute("aria-label", "확대 " + (r.name || "")); const im = new Image(); im.src = r.image; im.alt = r.name || ""; im.loading = "lazy"; a.append(im); a.addEventListener("click", () => openLb(r)); c.append(a); }
+    if (r.image){ const a = el("button","thumb"); a.type = "button"; a.setAttribute("aria-label", "확대 " + (r.name || "")); const im = new Image(); im.src = r.image; im.alt = r.name || ""; im.loading = "lazy"; a.append(im); if (r.video){ a.append(el("span","play"), el("span","vlabel", "영상 " + ((r.ratio||"").match(/\d+초/)||["재생"])[0])); a.setAttribute("aria-label", "영상 재생 " + (r.name || "")); } a.addEventListener("click", () => openLb(r)); c.append(a); }
     const tags = el("div","tags"); [r.channel, r.ratio].filter(Boolean).forEach(t => tags.append(el("span","tag",t))); c.append(tags);
     c.append(field("소재명", r.name, {b:true}));
     c.append(field("기본 텍스트", r.text, {empty:"피드 문구 미첨부"}));
