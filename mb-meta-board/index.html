@@ -1,4 +1,17 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.card.car{grid-column:1/-1}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sheet{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sheet .thumb{position:relative}
+.sheet .cnt{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:1px 6px;border-radius:3px}
+.sfoot{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.sfoot .no{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.tagrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.carbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.carbody .col{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:760px){.carbody{grid-template-columns:1fr}}
+.lb .acts{display:flex;gap:6px;flex-wrap:wrap}
+</style></head><body>
 <title>MB 메타 소재 보드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex,nofollow">
@@ -123,7 +136,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="소재 확대">
   <div class="lb-in">
     <img id="lb-img" alt=""><video id="lb-vid" controls playsinline hidden style="max-width:100%;max-height:calc(100vh - 120px);display:block;margin:0 auto;background:#000"></video>
-    <div class="lb-bar"><span id="lb-name"></span><span class="acts"><button class="btn inv" id="lb-dl" type="button">다운로드</button><button class="btn" id="lb-close" type="button">닫기</button></span></div>
+    <div class="lb-bar"><span id="lb-name"></span><span class="acts"><button class="btn" id="lb-prev" type="button" hidden>이전</button><button class="btn" id="lb-next" type="button" hidden>다음</button><button class="btn inv" id="lb-dl" type="button">다운로드</button><button class="btn" id="lb-close" type="button">닫기</button></span></div>
   </div>
 </div>
 
@@ -162,12 +175,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     } catch(e){ toast("다운로드 실패"); }
   }
 
+  function dlBtn(r){ const b = el("button","btn dl", r.video ? "영상 다운로드" : "다운로드"); b.type = "button"; b.addEventListener("click", e => { e.stopPropagation(); saveImage(r); }); return b; }
+
   function card(r){
     const c = el("article","card");
     if (r.image){ const a = el("button","thumb"); a.type = "button"; a.setAttribute("aria-label", "확대 " + (r.name || "")); const im = new Image(); im.src = r.image; im.alt = r.name || ""; im.loading = "lazy"; a.append(im); if (r.video){ a.append(el("span","play"), el("span","vlabel", "영상 " + ((r.ratio||"").match(/\d+초/)||["재생"])[0])); a.setAttribute("aria-label", "영상 재생 " + (r.name || "")); } a.addEventListener("click", () => openLb(r)); c.append(a); }
     const tags = el("div","tags");
     [r.channel, r.gender, r.ratio].filter(Boolean).forEach(t => tags.append(el("span","tag",t)));
-    c.append(tags);
+    const trow = el("div","tagrow"); trow.append(tags); if (r.image) trow.append(dlBtn(r)); c.append(trow);
     c.append(field("광고 계정", r.account, {copy:false, empty:"미정"}));
     c.append(field("캠페인 · 광고세트", r.campaign));
     c.append(field("소재명", r.name, {b:true}));
@@ -183,13 +198,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     return c;
   }
 
-  let lbRow = null;
-  function openLb(r){ lbRow = r; const lb = $("#lb"); const v = $("#lb-vid"), im = $("#lb-img"); if (r.video){ im.hidden = true; v.hidden = false; v.src = r.video; v.play().catch(()=>{}); } else { v.pause(); v.hidden = true; v.removeAttribute("src"); im.hidden = false; im.src = r.image; } im.alt = r.name || ""; $("#lb-name").textContent = r.name || ""; lb.hidden = false; $("#lb-dl").focus(); }
-  function closeLb(){ $("#lb").hidden = true; $("#lb-vid").pause(); lbRow = null; }
+  let lbRow = null, lbSet = null, lbIdx = 0;
+  function showLb(r){ lbRow = r; const v = $("#lb-vid"), im = $("#lb-img"); if (r.video){ im.hidden = true; v.hidden = false; v.src = r.video; v.play().catch(()=>{}); } else { v.pause(); v.hidden = true; v.removeAttribute("src"); im.hidden = false; im.src = r.image; } im.alt = r.name || ""; $("#lb-name").textContent = (lbSet ? `${lbIdx+1}/${lbSet.length} · ` : "") + (r.name || ""); const many = !!(lbSet && lbSet.length > 1); $("#lb-prev").hidden = !many; $("#lb-next").hidden = !many; }
+  function openLb(r, set, i){ lbSet = set || null; lbIdx = i || 0; showLb(r); $("#lb").hidden = false; $("#lb-dl").focus(); }
+  function stepLb(d){ if (!lbSet) return; lbIdx = (lbIdx + d + lbSet.length) % lbSet.length; showLb(lbSet[lbIdx]); }
+  function closeLb(){ $("#lb").hidden = true; $("#lb-vid").pause(); lbRow = null; lbSet = null; }
   $("#lb-close").addEventListener("click", closeLb);
+  $("#lb-prev").addEventListener("click", () => stepLb(-1));
+  $("#lb-next").addEventListener("click", () => stepLb(1));
   $("#lb-dl").addEventListener("click", () => lbRow && saveImage(lbRow));
   $("#lb").addEventListener("click", e => { if (e.target.id === "lb") closeLb(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#lb").hidden) closeLb(); });
+  document.addEventListener("keydown", e => { if ($("#lb").hidden) return; if (e.key === "Escape") closeLb(); else if (e.key === "ArrowLeft") stepLb(-1); else if (e.key === "ArrowRight") stepLb(1); });
+  let tx = null;
+  $("#lb").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive:true});
+  $("#lb").addEventListener("touchend", e => { if (tx == null || !lbSet) { tx = null; return; } const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) stepLb(dx < 0 ? 1 : -1); tx = null; });
 
   const won = n => n.toLocaleString("ko-KR") + "원";
   const isGrouped = items => items.some(r => Array.isArray(r.camps) && r.camps.length);
@@ -215,26 +237,33 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   }
 
   function carCard(set){
-    const r0 = set[0]; const c = el("article","card");
-    const strip = el("div","strip"); strip.setAttribute("aria-label","캐러셀 " + set.length + "장");
-    set.forEach((r,i) => { const a = el("button","thumb slide"); a.type="button"; a.setAttribute("aria-label", `확대 ${i+1}/${set.length}`); const im = new Image(); im.src = r.image; im.alt = r.name || ""; im.loading = "lazy"; a.append(im, el("span","cnt",`${i+1}/${set.length}`)); a.addEventListener("click", () => openLb(r)); strip.append(a); });
-    c.append(strip);
+    const r0 = set[0]; const c = el("article","card car");
+    const sh = el("div","sheets"); sh.setAttribute("aria-label","캐러셀 " + set.length + "장");
+    set.forEach((r,i) => {
+      const s = el("div","sheet");
+      const a = el("button","thumb"); a.type="button"; a.setAttribute("aria-label", `확대 ${i+1}/${set.length} ${r.name || ""}`);
+      const im = new Image(); im.src = r.image; im.alt = r.name || ""; im.loading = "lazy";
+      a.append(im, el("span","cnt",`${i+1}/${set.length}`)); a.addEventListener("click", () => openLb(r, set, i));
+      const ft = el("div","sfoot"); ft.append(el("span","no",String(i+1).padStart(2,"0")), dlBtn(r));
+      s.append(a, ft); sh.append(s);
+    });
+    c.append(sh);
     const tags = el("div","tags"); [r0.channel, `캐러셀 ${set.length}장`, "4:5"].forEach(t => tags.append(el("span","tag",t))); c.append(tags);
-    c.append(field("소재명", r0.set, {b:true}));
-    c.append(field("기본 텍스트 (7장 공통)", r0.text));
+    const body = el("div","carbody"); const L = el("div","col"), R = el("div","col");
+    L.append(field("소재명", r0.set, {b:true}), field(`기본 텍스트 (${set.length}장 공통)`, r0.text), field("CTA", r0.cta, {copy:false}), field("랜딩 URL", r0.url));
     const hl = el("div","f"); hl.append(el("div","k","카드별 헤드라인 · 소재명"));
     const ol = el("ol","hlist");
     set.forEach((r,i) => { const li = el("li"); const v = el("span","v",r.headline || "-"); const b = el("button","btn cp","복사"); b.type="button"; b.addEventListener("click", () => copy(r.headline || "", v)); const nm = el("span","nm", r.name || ""); const wrap = el("span","hl"); wrap.append(v, nm); li.append(el("span","no",String(i+1).padStart(2,"0")), wrap, b); ol.append(li); });
-    hl.append(ol); c.append(hl);
-    c.append(field("CTA", r0.cta, {copy:false}));
-    c.append(field("랜딩 URL", r0.url));
+    hl.append(ol); R.append(hl);
+    body.append(L, R); c.append(body);
     return c;
   }
 
   function adCard(r){
     const c = el("article","card");
     if (r.image){ const a = el("button","thumb"); a.type = "button"; a.setAttribute("aria-label", "확대 " + (r.name || "")); const im = new Image(); im.src = r.image; im.alt = r.name || ""; im.loading = "lazy"; a.append(im); if (r.video){ a.append(el("span","play"), el("span","vlabel", "영상 " + ((r.ratio||"").match(/\d+초/)||["재생"])[0])); a.setAttribute("aria-label", "영상 재생 " + (r.name || "")); } a.addEventListener("click", () => openLb(r)); c.append(a); }
-    const tags = el("div","tags"); [r.channel, r.ratio].filter(Boolean).forEach(t => tags.append(el("span","tag",t))); c.append(tags);
+    const tags = el("div","tags"); [r.channel, r.ratio].filter(Boolean).forEach(t => tags.append(el("span","tag",t)));
+    const trow = el("div","tagrow"); trow.append(tags); if (r.image) trow.append(dlBtn(r)); c.append(trow);
     c.append(field("소재명", r.name, {b:true}));
     c.append(field("기본 텍스트", r.text, {empty:"피드 문구 미첨부"}));
     const two2 = el("div","two"); two2.append(field("헤드라인", r.headline), field("CTA", r.cta, {copy:false})); c.append(two2);
