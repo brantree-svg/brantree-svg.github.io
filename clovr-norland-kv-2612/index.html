@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>THE NORLAND WAY · Key Visual Proposal</title>
+<style>
+@font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(fonts/BebasNeue-400.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-weight:400;font-display:swap;src:url(fonts/LibreFranklin-400.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-weight:500;font-display:swap;src:url(fonts/LibreFranklin-500.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-weight:600;font-display:swap;src:url(fonts/LibreFranklin-600.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:url(fonts/Pretendard-Medium.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url(fonts/Pretendard-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.woff2) format('woff2')}
+:root{--or:#F37321;--k:#000;--w:#fff;--g:#8a8a8a;--pad:clamp(20px,4vw,72px);--disp:'Bebas Neue',Impact,sans-serif;--lat:'Libre Franklin',Pretendard,sans-serif;--kr:Pretendard,'Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{font-family:var(--kr);background:#000;color:#000;-webkit-font-smoothing:antialiased;letter-spacing:0}
+img{display:block;max-width:100%}
+.slide{position:relative;min-height:100vh;min-height:100svh;scroll-snap-align:start;padding:calc(var(--pad) + 28px) var(--pad) var(--pad);display:flex;flex-direction:column;overflow:hidden}
+.dark{background:#000;color:#fff}.light{background:#fff;color:#000}.orange{background:var(--or);color:#000}
+.meta{position:absolute;top:var(--pad);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;font:500 11px/1 var(--lat);letter-spacing:.08em;text-transform:uppercase;opacity:.6;padding-top:0}
+.meta{top:calc(var(--pad)*.55)}
+.inner{flex:1;display:flex;flex-direction:column;min-height:0}
+.eyebrow{font:600 12px/1.2 var(--lat);letter-spacing:.12em;text-transform:uppercase;margin-bottom:clamp(16px,2.5vw,36px)}
+.light .eyebrow{color:#000}.dark .eyebrow{color:#fff}
+.eyebrow::before{content:'';display:inline-block;width:8px;height:8px;background:var(--or);margin-right:10px;vertical-align:0}
+.orange .eyebrow::before{background:#000}
+/* cover */
+.cover-top{display:flex;justify-content:space-between;font:500 12px var(--lat);letter-spacing:.1em;border-top:1px solid #fff;padding-top:12px}
+.cover-title{font:400 clamp(80px,min(15vw,25vh),300px)/.84 var(--disp);margin:auto 0 0;padding-top:3vh}
+.cover-title{color:#fff}
+.cover-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(20px,4vh,48px);border-top:1px solid rgba(255,255,255,.3);padding-top:18px}
+.cover-sub{font:500 clamp(15px,1.4vw,20px)/1.5 var(--kr);color:#fff}
+.cover-bottom .eyebrow{margin-bottom:10px}
+.cover-thumbs{display:flex;gap:10px}.cover-thumbs img{width:clamp(54px,6.5vw,120px);aspect-ratio:1191/1684;object-fit:cover}
+/* toc */
+.toc{list-style:none;margin-top:auto;border-top:1px solid #000}
+.toc li{display:grid;grid-template-columns:80px 1fr 1fr;align-items:baseline;padding:clamp(12px,1.8vh,22px) 0;border-bottom:1px solid #000}
+.toc .n{font:500 14px var(--lat)}.toc .t{font:400 clamp(30px,4.2vw,72px)/1 var(--disp)}.toc .d{font:500 clamp(13px,1.1vw,16px) var(--kr);color:#555;text-align:right}
+/* overview */
+.ov-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,96px);align-items:end;margin-top:auto}
+.ov-msg{font:700 clamp(30px,4vw,64px)/1.2 var(--kr);letter-spacing:-.01em}
+.ov-sub{font:600 clamp(15px,1.3vw,20px)/1.5 var(--kr);margin-top:20px}
+.ov-body{font:400 clamp(13px,1vw,15px)/1.7 var(--kr);color:#444;margin-top:12px}
+.ov-info{display:grid;grid-template-columns:90px 1fr;border-top:1px solid #000}
+.ov-info dt,.ov-info dd{padding:12px 0;border-bottom:1px solid #000;font-size:clamp(13px,1vw,15px);line-height:1.5}
+.ov-info dt{font:600 11px/2 var(--lat);letter-spacing:.1em}
+.series{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(24px,5vh,56px)}
+.series div{border-top:4px solid var(--or);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.series span{font:500 12px var(--lat)}.series b{font:400 clamp(24px,2.4vw,40px)/1 var(--disp)}.series em{font:500 13px var(--kr);font-style:normal;color:#555}
+.note{font-size:12px;color:#777;margin-top:20px;line-height:1.6}
+/* divider */
+.div-wrap{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,5vw,96px);align-items:end;flex:1}
+.div-k{font:400 clamp(28px,3vw,48px)/1 var(--disp);opacity:.5}
+.div-name{font:400 clamp(90px,15vw,260px)/.85 var(--disp);margin:6px 0 18px}
+.div-line{font:700 clamp(20px,2vw,32px)/1.3 var(--kr)}
+.div-desc{font:400 clamp(14px,1.05vw,16px)/1.75 var(--kr);max-width:560px;margin-top:14px;opacity:.85}
+.kw{list-style:none;display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.kw li{font:600 11px/1 var(--lat);letter-spacing:.1em;border:1px solid currentColor;padding:8px 12px;border-radius:99px}
+.div-img{height:min(72vh,820px);width:auto;aspect-ratio:1191/1684;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+/* posters */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,36px);flex:1;align-items:center}
+.trio figure{display:flex;flex-direction:column;align-items:center}
+.trio img{height:min(68vh,780px);width:auto;max-width:100%;aspect-ratio:1191/1684;object-fit:contain;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.trio figcaption{display:flex;gap:10px;align-items:baseline;margin-top:16px;font:600 12px var(--lat);letter-spacing:.1em;width:100%;max-width:calc(min(68vh,780px)*.7073);border-top:1px solid currentColor;padding-top:10px}
+.trio figcaption em{margin-left:auto;font-style:normal;opacity:.6;font-weight:500}
+/* mock */
+.s-mock .inner{display:grid;grid-template-columns:minmax(220px,26%) 1fr;gap:clamp(20px,4vw,64px)}
+.mock-txt{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:8px}
+.mock-en{font:400 clamp(44px,5vw,96px)/.9 var(--disp)}
+.mock-kr{font:700 clamp(16px,1.3vw,20px) var(--kr);margin-top:14px}
+.mock-cap{font:400 14px/1.7 var(--kr);opacity:.75;margin-top:8px;border-top:1px solid currentColor;padding-top:12px}
+.mock-img{min-height:0;display:flex;align-items:center;justify-content:center}
+.mock-img img{max-height:calc(100vh - var(--pad)*2 - 40px);max-height:calc(100svh - var(--pad)*2 - 40px);width:auto;max-width:100%;object-fit:contain}
+/* summary */
+.sum{display:grid;grid-template-columns:repeat(2,auto);justify-content:space-between;gap:clamp(16px,3vh,40px) clamp(24px,4vw,80px);flex:1;align-content:center}
+.sum-row{display:grid;grid-template-columns:repeat(3,auto);gap:10px;align-content:start;justify-content:start}
+.sum-h{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;border-top:2px solid #000;padding:10px 0 8px}
+.sum-h b{font:400 32px/1 var(--disp);color:var(--or)}.sum-h span{font:400 26px/1 var(--disp)}.sum-h em{font:500 12px var(--kr);font-style:normal;color:#666;margin-left:auto}
+.sum-row img{aspect-ratio:1191/1684;object-fit:cover;height:min(30vh,320px);width:auto}
+/* end */
+.end-t{font:400 clamp(90px,min(16vw,30vh),320px)/.84 var(--disp);margin-top:auto}
+.end-b{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid rgba(255,255,255,.3);padding-top:18px;margin-top:4vh;font:500 12px var(--lat);letter-spacing:.06em}
+.end-logo{height:52px;width:auto;background:#fff;padding:8px 12px;border-radius:2px}
+/* nav */
+.nav{position:fixed;right:clamp(8px,1.2vw,20px);top:50%;transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;gap:6px}
+.nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,20,20,.72);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(6px)}
+.nav button:hover{background:var(--or)}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--or);z-index:9;width:0;transition:width .3s}
+@media (max-width:860px),(orientation:portrait){
+ html{scroll-snap-type:none}
+ .slide{min-height:auto;padding:64px 20px 48px}
+ .meta{top:22px;left:20px;right:20px;font-size:10px}.meta .ml{display:none}
+ .cover-top{font-size:10px}
+ .slide.s-cover,.slide.s-end{min-height:100svh}
+ .cover-bottom{flex-direction:column;align-items:flex-start}
+ .toc li{grid-template-columns:44px 1fr}.toc .d{grid-column:2;text-align:left;margin-top:6px}
+ .ov-grid{grid-template-columns:1fr;margin-top:0}
+ .series{grid-template-columns:1fr}
+ .div-wrap{grid-template-columns:1fr}
+ .div-img{height:auto;width:72%;margin-top:12px}
+ .trio{grid-template-columns:1fr;gap:28px}
+ .trio img{height:auto;width:86%}.trio figcaption{max-width:86%}
+ .s-mock .inner{grid-template-columns:1fr}
+ .mock-txt{order:0}.mock-img img{max-height:none;width:100%}
+ .sum{grid-template-columns:1fr;gap:24px}.sum-row{grid-template-columns:repeat(3,1fr)}.sum-row img{height:auto;width:100%}
+ .sum-h span{font-size:20px}.sum-h em{display:none}
+ .nav{display:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<section class="slide s-cover dark" id="s1" data-label="COVER"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">COVER</span><span>01 / 25</span></div><div class="inner">
+<div class="cover-top"><span>KEY VISUAL PROPOSAL</span><span>v1.0 · 2026.12.03</span></div>
+<h1 class="cover-title">THE<br>NORLAND<br>WAY</h1>
+<div class="cover-bottom">
+ <div><p class="eyebrow">CLOVR PLAY academy</p><p class="cover-sub">2027 오프닝 클래스 시리즈<br>포스터 시안 · 목업 제안</p></div>
+ <div class="cover-thumbs"><img src="img/a-poster-01.jpg" alt="A안 1월 포스터"><img src="img/b-poster-01.jpg" alt="B안 1월 포스터"><img src="img/c-poster-01.jpg" alt="C안 1월 포스터"><img src="img/d-poster-01.jpg" alt="D안 1월 포스터"></div>
+</div></div></section><section class="slide s-contents light" id="s2" data-label="CONTENTS"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">CONTENTS</span><span>02 / 25</span></div><div class="inner"><p class="eyebrow">CONTENTS</p>
+<ol class="toc"><li><span class="n">01</span><span class="t">OVERVIEW</span><span class="d">클래스 정보 · 제안 구성</span></li><li><span class="n">02</span><span class="t">A안 BLACK</span><span class="d">블랙 이니셜</span></li><li><span class="n">03</span><span class="t">B안 CIRCLE</span><span class="d">오렌지 원</span></li><li><span class="n">04</span><span class="t">C안 DIAGONAL</span><span class="d">사선 타이포</span></li><li><span class="n">05</span><span class="t">D안 TYPE</span><span class="d">에디토리얼 타이포</span></li><li><span class="n">06</span><span class="t">SUMMARY</span><span class="d">4개 안 한눈에 보기</span></li></ol></div></section><section class="slide s-overview light" id="s3" data-label="OVERVIEW"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">OVERVIEW</span><span>03 / 25</span></div><div class="inner"><p class="eyebrow">01 · OVERVIEW</p>
+<div class="ov-grid">
+ <div class="ov-main">
+  <p class="ov-msg">변화의 시대,<br>양육도 달라져야 할까?</p>
+  <p class="ov-sub">134년, 영국왕실의 흔들지 않는 교육 철학</p>
+  <p class="ov-body">내 아이를 단단하게 빚어가는 노랜드의 교육법,<br>한국 아이들을 위한 역사적인 첫 강연이 시작됩니다</p>
+ </div>
+ <dl class="ov-info">
+  <dt>DATE</dt><dd>2027.01.13 11:00</dd>
+  <dt>VENUE</dt><dd>여의도 퐁피두센터 한화</dd>
+  <dt>SPEAKER</dt><dd>노랜드 유니버시티(Norland University)<br>자넷 로즈(Janet Rose) 부총장</dd>
+  <dt>MC</dt><dd>김민지 아나운서</dd>
+ </dl>
+</div>
+<div class="series">
+ <div><span>01</span><b>THE NORLAND WAY</b><em>노랜드 교육 강연</em></div>
+ <div><span>03</span><b>MAGGIE KANG*</b><em>아트 크리에이터 클래스*</em></div>
+ <div><span>05</span><b>YUNA KIM*</b><em>SPORTS 마스터클래스*</em></div>
+</div>
+<p class="note">4개 안 × 1 · 3 · 5월 포스터 12장, 안별 목업 3종(카탈로그 · 실내 포스터 · 모바일 초대장). * 표기는 확정 전 임시 문구, 인물 사진은 시안용 임시 이미지입니다.</p></div></section><section class="slide s-divider dark" id="s4" data-label="02 · A안 BLACK"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">02 · A안 BLACK</span><span>04 / 25</span></div><div class="inner"><p class="eyebrow">02 · A안 BLACK</p>
+<div class="div-wrap"><div><p class="div-k">A</p><h2 class="div-name">BLACK</h2><p class="div-line">이름의 첫 글자를 화면 가득.</p>
+<p class="div-desc">연사의 이니셜을 대형 글자로 세우고, 그 사이에 흑백 인물을 끼워 넣었습니다. 블랙 바탕에 흰 글자, 정보는 작은 그리드로 정리합니다.</p><ul class="kw"><li>INITIAL</li><li>BLACK</li><li>MONO</li></ul></div>
+<img class="div-img" src="img/a-poster-01.jpg" alt="A안 대표 포스터"></div></div></section><section class="slide s-posters dark" id="s5" data-label="02 · A안 BLACK"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">02 · A안 BLACK</span><span>05 / 25</span></div><div class="inner"><p class="eyebrow">02 · A안 BLACK · POSTER SERIES</p>
+<div class="trio"><figure><img src="img/a-poster-01.jpg" alt="A안 JANUARY 포스터" loading="lazy"><figcaption><span>01</span>JANUARY<em>THE NORLAND WAY</em></figcaption></figure><figure><img src="img/a-poster-03.jpg" alt="A안 MARCH 포스터" loading="lazy"><figcaption><span>03</span>MARCH<em>MAGGIE KANG*</em></figcaption></figure><figure><img src="img/a-poster-05.jpg" alt="A안 MAY 포스터" loading="lazy"><figcaption><span>05</span>MAY<em>YUNA KIM*</em></figcaption></figure></div></div></section><section class="slide s-mock dark" id="s6" data-label="02 · A안 BLACK"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">02 · A안 BLACK</span><span>06 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">02 · A안 BLACK</p><p class="mock-en">CATALOG</p><p class="mock-kr">카탈로그 · 1월</p><p class="mock-cap">다크 바닥 위 펼침면. 흑백 사진과 정보 페이지.</p></div>
+<div class="mock-img"><img src="img/a-catalog.jpg" alt="A안 카탈로그 · 1월 목업" loading="lazy"></div></div></section><section class="slide s-mock dark" id="s7" data-label="02 · A안 BLACK"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">02 · A안 BLACK</span><span>07 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">02 · A안 BLACK</p><p class="mock-en">INDOOR POSTER</p><p class="mock-kr">실내 포스터 · 3월</p><p class="mock-cap">어두운 전시 공간, 스포트라이트 아래 프레임.</p></div>
+<div class="mock-img"><img src="img/a-indoor.jpg" alt="A안 실내 포스터 · 3월 목업" loading="lazy"></div></div></section><section class="slide s-mock dark" id="s8" data-label="02 · A안 BLACK"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">02 · A안 BLACK</span><span>08 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">02 · A안 BLACK</p><p class="mock-en">MOBILE INVITATION</p><p class="mock-kr">모바일 초대장 · 5월</p><p class="mock-cap">손에 든 화면으로 보는 초대장.</p></div>
+<div class="mock-img"><img src="img/a-mobile.jpg" alt="A안 모바일 초대장 · 5월 목업" loading="lazy"></div></div></section><section class="slide s-divider light" id="s9" data-label="03 · B안 CIRCLE"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">03 · B안 CIRCLE</span><span>09 / 25</span></div><div class="inner"><p class="eyebrow">03 · B안 CIRCLE</p>
+<div class="div-wrap"><div><p class="div-k">B</p><h2 class="div-name">CIRCLE</h2><p class="div-line">아이를 중심에 두는 하나의 원.</p>
+<p class="div-desc">오렌지 원을 중심에 두고, 그 앞에 컷아웃 인물을 세웠습니다. 흰 바탕과 블랙 박스로 정보를 나눠 밝고 또렷하게 보이도록 했습니다.</p><ul class="kw"><li>CIRCLE</li><li>WHITE</li><li>CUTOUT</li></ul></div>
+<img class="div-img" src="img/b-poster-01.jpg" alt="B안 대표 포스터"></div></div></section><section class="slide s-posters light" id="s10" data-label="03 · B안 CIRCLE"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">03 · B안 CIRCLE</span><span>10 / 25</span></div><div class="inner"><p class="eyebrow">03 · B안 CIRCLE · POSTER SERIES</p>
+<div class="trio"><figure><img src="img/b-poster-01.jpg" alt="B안 JANUARY 포스터" loading="lazy"><figcaption><span>01</span>JANUARY<em>THE NORLAND WAY</em></figcaption></figure><figure><img src="img/b-poster-03.jpg" alt="B안 MARCH 포스터" loading="lazy"><figcaption><span>03</span>MARCH<em>MAGGIE KANG*</em></figcaption></figure><figure><img src="img/b-poster-05.jpg" alt="B안 MAY 포스터" loading="lazy"><figcaption><span>05</span>MAY<em>YUNA KIM*</em></figcaption></figure></div></div></section><section class="slide s-mock light" id="s11" data-label="03 · B안 CIRCLE"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">03 · B안 CIRCLE</span><span>11 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">03 · B안 CIRCLE</p><p class="mock-en">CATALOG</p><p class="mock-kr">카탈로그 · 3월</p><p class="mock-cap">흑백 룩북처럼 위에서 본 펼침면.</p></div>
+<div class="mock-img"><img src="img/b-catalog.jpg" alt="B안 카탈로그 · 3월 목업" loading="lazy"></div></div></section><section class="slide s-mock light" id="s12" data-label="03 · B안 CIRCLE"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">03 · B안 CIRCLE</span><span>12 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">03 · B안 CIRCLE</p><p class="mock-en">INDOOR POSTER</p><p class="mock-kr">실내 포스터 · 5월</p><p class="mock-cap">빛이 드는 화이트큐브 갤러리 벽면.</p></div>
+<div class="mock-img"><img src="img/b-indoor.jpg" alt="B안 실내 포스터 · 5월 목업" loading="lazy"></div></div></section><section class="slide s-mock light" id="s13" data-label="03 · B안 CIRCLE"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">03 · B안 CIRCLE</span><span>13 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">03 · B안 CIRCLE</p><p class="mock-en">MOBILE INVITATION</p><p class="mock-kr">모바일 초대장 · 1월</p><p class="mock-cap">창 그림자가 드리운 테이블 위의 화면.</p></div>
+<div class="mock-img"><img src="img/b-mobile.jpg" alt="B안 모바일 초대장 · 1월 목업" loading="lazy"></div></div></section><section class="slide s-divider orange" id="s14" data-label="04 · C안 DIAGONAL"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">04 · C안 DIAGONAL</span><span>14 / 25</span></div><div class="inner"><p class="eyebrow">04 · C안 DIAGONAL</p>
+<div class="div-wrap"><div><p class="div-k">C</p><h2 class="div-name">DIAGONAL</h2><p class="div-line">앞으로 나아가는 사선.</p>
+<p class="div-desc">연사 이름을 사선으로 크게 기울여 오렌지 바탕을 가로지릅니다. 인물은 글자 사이로 들어가 움직임이 생기도록 배치했습니다.</p><ul class="kw"><li>DIAGONAL</li><li>ORANGE</li><li>MOTION</li></ul></div>
+<img class="div-img" src="img/c-poster-01.jpg" alt="C안 대표 포스터"></div></div></section><section class="slide s-posters orange" id="s15" data-label="04 · C안 DIAGONAL"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">04 · C안 DIAGONAL</span><span>15 / 25</span></div><div class="inner"><p class="eyebrow">04 · C안 DIAGONAL · POSTER SERIES</p>
+<div class="trio"><figure><img src="img/c-poster-01.jpg" alt="C안 JANUARY 포스터" loading="lazy"><figcaption><span>01</span>JANUARY<em>THE NORLAND WAY</em></figcaption></figure><figure><img src="img/c-poster-03.jpg" alt="C안 MARCH 포스터" loading="lazy"><figcaption><span>03</span>MARCH<em>MAGGIE KANG*</em></figcaption></figure><figure><img src="img/c-poster-05.jpg" alt="C안 MAY 포스터" loading="lazy"><figcaption><span>05</span>MAY<em>YUNA KIM*</em></figcaption></figure></div></div></section><section class="slide s-mock orange" id="s16" data-label="04 · C안 DIAGONAL"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">04 · C안 DIAGONAL</span><span>16 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">04 · C안 DIAGONAL</p><p class="mock-en">CATALOG</p><p class="mock-kr">카탈로그 · 5월</p><p class="mock-cap">표지와 시리즈 그리드 펼침면.</p></div>
+<div class="mock-img"><img src="img/c-catalog.jpg" alt="C안 카탈로그 · 5월 목업" loading="lazy"></div></div></section><section class="slide s-mock orange" id="s17" data-label="04 · C안 DIAGONAL"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">04 · C안 DIAGONAL</span><span>17 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">04 · C안 DIAGONAL</p><p class="mock-en">INDOOR POSTER</p><p class="mock-kr">실내 포스터 · 1월</p><p class="mock-cap">뮤지엄 홀 중앙의 대형 캔버스.</p></div>
+<div class="mock-img"><img src="img/c-indoor.jpg" alt="C안 실내 포스터 · 1월 목업" loading="lazy"></div></div></section><section class="slide s-mock orange" id="s18" data-label="04 · C안 DIAGONAL"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">04 · C안 DIAGONAL</span><span>18 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">04 · C안 DIAGONAL</p><p class="mock-en">MOBILE INVITATION</p><p class="mock-kr">모바일 초대장 · 3월</p><p class="mock-cap">화면별로 이어지는 초대장 시리즈.</p></div>
+<div class="mock-img"><img src="img/c-mobile.jpg" alt="C안 모바일 초대장 · 3월 목업" loading="lazy"></div></div></section><section class="slide s-divider light" id="s19" data-label="05 · D안 TYPE"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">05 · D안 TYPE</span><span>19 / 25</span></div><div class="inner"><p class="eyebrow">05 · D안 TYPE</p>
+<div class="div-wrap"><div><p class="div-k">D</p><h2 class="div-name">TYPE</h2><p class="div-line">정보가 곧 디자인.</p>
+<p class="div-desc">이름 · 날짜를 에디토리얼 타이포로 올리고, 컬러 사진 한 장으로 분위기를 만듭니다. 매거진 표지처럼 정돈된 화이트 레이아웃입니다.</p><ul class="kw"><li>EDITORIAL</li><li>WHITE</li><li>COLOR</li></ul></div>
+<img class="div-img" src="img/d-poster-01.jpg" alt="D안 대표 포스터"></div></div></section><section class="slide s-posters light" id="s20" data-label="05 · D안 TYPE"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">05 · D안 TYPE</span><span>20 / 25</span></div><div class="inner"><p class="eyebrow">05 · D안 TYPE · POSTER SERIES</p>
+<div class="trio"><figure><img src="img/d-poster-01.jpg" alt="D안 JANUARY 포스터" loading="lazy"><figcaption><span>01</span>JANUARY<em>THE NORLAND WAY</em></figcaption></figure><figure><img src="img/d-poster-03.jpg" alt="D안 MARCH 포스터" loading="lazy"><figcaption><span>03</span>MARCH<em>MAGGIE KANG*</em></figcaption></figure><figure><img src="img/d-poster-05.jpg" alt="D안 MAY 포스터" loading="lazy"><figcaption><span>05</span>MAY<em>YUNA KIM*</em></figcaption></figure></div></div></section><section class="slide s-mock light" id="s21" data-label="05 · D안 TYPE"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">05 · D안 TYPE</span><span>21 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">05 · D안 TYPE</p><p class="mock-en">CATALOG</p><p class="mock-kr">카탈로그 · 1월</p><p class="mock-cap">A4 표지와 펼침면.</p></div>
+<div class="mock-img"><img src="img/d-catalog.jpg" alt="D안 카탈로그 · 1월 목업" loading="lazy"></div></div></section><section class="slide s-mock light" id="s22" data-label="05 · D안 TYPE"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">05 · D안 TYPE</span><span>22 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">05 · D안 TYPE</p><p class="mock-en">INDOOR POSTER</p><p class="mock-kr">실내 포스터 · 3월</p><p class="mock-cap">천장까지 이어지는 슈퍼그래픽 벽.</p></div>
+<div class="mock-img"><img src="img/d-indoor.jpg" alt="D안 실내 포스터 · 3월 목업" loading="lazy"></div></div></section><section class="slide s-mock light" id="s23" data-label="05 · D안 TYPE"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">05 · D안 TYPE</span><span>23 / 25</span></div><div class="inner"><div class="mock-txt"><p class="eyebrow">05 · D안 TYPE</p><p class="mock-en">MOBILE INVITATION</p><p class="mock-kr">모바일 초대장 · 5월</p><p class="mock-cap">인쇄 카드와 모바일 초대장 세트.</p></div>
+<div class="mock-img"><img src="img/d-mobile.jpg" alt="D안 모바일 초대장 · 5월 목업" loading="lazy"></div></div></section><section class="slide s-summary light" id="s24" data-label="SUMMARY"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">SUMMARY</span><span>24 / 25</span></div><div class="inner"><p class="eyebrow">06 · SUMMARY</p><div class="sum"><div class="sum-row"><div class="sum-h"><b>A</b><span>BLACK</span><em>블랙 이니셜</em></div><img src="img/a-poster-01.jpg" alt="A안 01월" loading="lazy"><img src="img/a-poster-03.jpg" alt="A안 03월" loading="lazy"><img src="img/a-poster-05.jpg" alt="A안 05월" loading="lazy"></div><div class="sum-row"><div class="sum-h"><b>B</b><span>CIRCLE</span><em>오렌지 원</em></div><img src="img/b-poster-01.jpg" alt="B안 01월" loading="lazy"><img src="img/b-poster-03.jpg" alt="B안 03월" loading="lazy"><img src="img/b-poster-05.jpg" alt="B안 05월" loading="lazy"></div><div class="sum-row"><div class="sum-h"><b>C</b><span>DIAGONAL</span><em>사선 타이포</em></div><img src="img/c-poster-01.jpg" alt="C안 01월" loading="lazy"><img src="img/c-poster-03.jpg" alt="C안 03월" loading="lazy"><img src="img/c-poster-05.jpg" alt="C안 05월" loading="lazy"></div><div class="sum-row"><div class="sum-h"><b>D</b><span>TYPE</span><em>에디토리얼 타이포</em></div><img src="img/d-poster-01.jpg" alt="D안 01월" loading="lazy"><img src="img/d-poster-03.jpg" alt="D안 03월" loading="lazy"><img src="img/d-poster-05.jpg" alt="D안 05월" loading="lazy"></div></div></div></section><section class="slide s-end dark" id="s25" data-label="END"><div class="meta"><span>CLOVR PLAY academy</span><span class="ml">END</span><span>25 / 25</span></div><div class="inner"><p class="end-t">THANK<br>YOU</p><div class="end-b"><img src="img/logo-plus-clovr.png" alt="PLUS CLOVR" class="end-logo"><span>CLOVR PLAY academy · Key Visual Proposal · v1.0 · 2026.12.03</span></div></div></section>
+<div class="nav"><button id="pv" aria-label="이전">&#8593;</button><button id="nx" aria-label="다음">&#8595;</button></div>
+<script>
+(function(){var S=[].slice.call(document.querySelectorAll('.slide')),N=S.length,p=document.getElementById('prog');
+function cur(){var y=window.scrollY+innerHeight*.4,c=0;S.forEach(function(s,i){if(s.offsetTop<=y)c=i});return c}
+function go(i){i=Math.max(0,Math.min(N-1,i));S[i].scrollIntoView({behavior:'smooth'})}
+function upd(){p.style.width=((cur()+1)/N*100)+'%'}
+addEventListener('scroll',upd,{passive:true});upd();
+addEventListener('keydown',function(e){if(['ArrowDown','ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(cur()+1)}if(['ArrowUp','ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(cur()-1)}if(e.key==='Home')go(0);if(e.key==='End')go(N-1)});
+document.getElementById('nx').onclick=function(){go(cur()+1)};document.getElementById('pv').onclick=function(){go(cur()-1)};})();
+</script>
+</body>
+</html>
