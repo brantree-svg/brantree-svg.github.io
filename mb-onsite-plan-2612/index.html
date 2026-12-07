@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="마인드브릿지 온사이트 콘텐츠 구성 기획안. 엘리먼트 레퍼런스와 리뉴얼 웹시안을 한 화면씩 넘겨 보는 내부 검토용 웹 문서">
+<title>MB 콘텐츠 구성 기획안 드래프트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/plan.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/sub.css">
+<link rel="stylesheet" href="css/slots.css">
+<script>document.documentElement.classList.add("js","pre");setTimeout(function(){document.documentElement.classList.remove("pre")},2500);</script>
+</head>
+<body>
+
+<header class="fr-top" id="frTop">
+  <a class="fr-brand" href="#cover"><b>MIND BRIDGE</b><span>온사이트 콘텐츠 구성 기획안</span></a>
+  <nav class="fr-nav" aria-label="기획안 화면">
+    <a href="#cover" class="on">표지</a>
+    <a href="#element">엘리먼트</a>
+    <a href="#matrix">형식 표</a>
+    <a href="#main" class="w">메인</a>
+    <a href="#edit" class="w">에딧</a>
+    <a href="#journal" class="w">저널</a>
+    <a href="#pdp" class="w">상세</a>
+    <a href="#close">마무리</a>
+  </nav>
+  <p class="fr-count" aria-hidden="true"><b id="frNo">01</b><span>/ 08</span></p>
+</header>
+
+<nav class="hud" aria-label="화면 이동">
+  <a href="#cover" class="on"><span>표지</span><b>01</b><i></i></a>
+  <a href="#element"><span>엘리먼트</span><b>02</b><i></i></a>
+  <a href="#matrix"><span>형식 표</span><b>03</b><i></i></a>
+  <a href="#main"><span>메인페이지</span><b>04</b><i></i></a>
+  <a href="#edit"><span>에딧</span><b>05</b><i></i></a>
+  <a href="#journal"><span>저널</span><b>06</b><i></i></a>
+  <a href="#pdp"><span>상세페이지</span><b>07</b><i></i></a>
+  <a href="#close"><span>마무리</span><b>08</b><i></i></a>
+</nav>
+
+<main>
+
+<!-- 01 표지 -->
+<section class="screen cover" id="cover">
+  <p class="cv-wm" aria-hidden="true"><span>MIND</span> <span>BRIDGE</span></p>
+  <div class="cv-lb">
+    <h1>온사이트 콘텐츠 구성 기획안</h1>
+    <span>2026</span>
+  </div>
+</section>
+
+<!-- 01-1 표지 컷 (풀블리드 한 장, 메뉴 번호는 표지와 같음) -->
+<section class="cv-ph" id="coverPh" aria-label="표지 컷">
+  <picture>
+    <source media="(max-width:759px)" srcset="img/cover_p.jpg" width="900" height="1948">
+    <img data-slot="401" src="img/cover_l.jpg" width="1920" height="1080" alt="셔츠 위에 니트를 레이어드하고 비스듬히 기대앉은 남성 모델" loading="lazy" decoding="async">
+  </picture>
+</section>
+
+<!-- 02 엘리먼트 4군 (해외 레퍼런스 + MB 컷). 연출컷 · 제품 이미지는 한 군 -->
+<section class="screen elem" id="element" data-g="M" aria-labelledby="el-h">
+  <div class="el-l">
+    <h2 id="el-h">모델컷</h2>
+    <ol class="el-idx" id="elIdx" aria-label="엘리먼트 4군">
+      <li><button type="button" aria-label="V 영상" aria-pressed="false"><i>1</i><b>영상</b><em>V</em></button><p>움직임으로 실루엣 · 소재를 보여 주는 컷</p></li>
+      <li><button type="button" aria-label="S 연출컷 · 제품 이미지" aria-pressed="false"><i>2</i><b>연출컷 · 제품 이미지</b><em>S</em></button><p>공간 연출부터 단독 컷 · 디테일 · 소재 근접까지 상품을 보여 주는 컷</p></li>
+      <li class="on"><button type="button" aria-label="M 모델컷" aria-pressed="true"><i>3</i><b>모델컷</b><em>M</em></button><p>착용 모습을 정면 · 측면 · 뒷면으로 보여 주는 컷</p></li>
+      <li><button type="button" aria-label="I 정보 그래픽" aria-pressed="false"><i>4</i><b>정보 그래픽</b><em>I</em></button><p>치수 · 소재 · 관리 정보를 글자와 도해로 정리한 화면</p></li>
+    </ol>
+    <p class="el-desc" id="elDesc">착용 모습을 정면 · 측면 · 뒷면으로 보여 주는 컷</p>
+    <dl class="el-spec">
+      <div><dt>MB 규격</dt><dd id="elSp">4:5 · 866×1083</dd></div>
+      <div><dt>컷</dt><dd class="el-count"><b id="elNo">01</b><span id="elTot">/ 14</span></dd></div>
+    </dl>
+    <div class="el-navs">
+      <button class="el-nav prev" id="elPrev" type="button" aria-label="이전 컷"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <button class="el-nav next" id="elNext" type="button" aria-label="다음 컷"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 4l8 8-8 8"/></svg></button>
+    </div>
+  </div>
+
+  <figure class="el-stage" id="elStage">
+    <div class="el-pic" id="elPic">
+      <img id="elA" src="img/e_o_asket_pdp01.jpg" alt="밝은 바탕 앞 남성 모델 정면 전신, 블랙 니트">
+      <video id="elV" muted loop playsinline preload="none" aria-label="레퍼런스 영상"></video>
+    </div>
+    <figcaption class="el-cap" id="elCap" aria-live="polite"><i class="slot-no el-slot" id="elSlot" aria-hidden="true"></i><b id="elSrc">Asket</b><span class="el-ref on" id="elRef">내부 참고용</span></figcaption>
+  </figure>
+
+  <div class="el-side" id="elThumbs" aria-label="다른 컷">
+    <div class="sd-col" id="sdA"></div>
+    <div class="sd-col b" id="sdB"></div>
+  </div>
+</section>
+
+<!-- 03 엘리먼트 × 형식 (웹시안 반영 기준 가안) -->
+<section class="screen mx" id="matrix" aria-labelledby="mx-h">
+  <div class="mx-l">
+    <h2 id="mx-h">엘리먼트 <br>× 형식</h2>
+  </div>
+  <div class="mx-grid" id="mxGrid">
+    <div class="mx-row mx-hd">
+      <span></span>
+      <button type="button" data-go="#main">메인페이지</button>
+      <button type="button" data-go="#edit">에딧</button>
+      <button type="button" data-go="#journal">저널</button>
+      <button type="button" data-go="#pdp">상세페이지</button>
+    </div>
+    <div class="mx-row">
+      <button type="button" class="mx-el" data-g="0" aria-label="V 영상 레퍼런스 보기"><b>V</b><span>영상</span></button>
+      <a title="푸터 위 배너" class="mx-c" href="#main" data-go=".mn-end .mn-bn" data-f="메인페이지" aria-label="영상 · 메인페이지 · 푸터 위 배너 1920×822"><img data-mirror="39" src="img/mn_bn2.jpg" alt="" loading="lazy" decoding="async"><span>1920×822</span></a>
+      <span class="mx-c no"></span>
+      <span class="mx-c no"></span>
+      <a title="상세 노출 영역 영상" class="mx-c" href="#pdp" data-go="#secDetail" data-f="상세페이지" aria-label="영상 · 상세페이지 · 상세 노출 영역 영상 폭 1280"><img data-mirror="318" src="img/g3.jpg" alt="" loading="lazy" decoding="async"><span>폭 1280</span></a>
+    </div>
+    <div class="mx-row">
+      <button type="button" class="mx-el" data-g="1" aria-label="S 연출컷 · 제품 이미지 레퍼런스 보기"><b>S</b><span>연출컷 · 제품 이미지</span></button>
+      <div class="mx-cc">
+        <a title="히어로 · 큐레이션 · 풀폭 배너" class="mx-c" href="#main" data-go="#mnHero" data-f="메인페이지" aria-label="연출컷 · 제품 이미지 · 메인페이지 · 히어로 · 큐레이션 · 풀폭 배너 1920×1080"><img data-mirror="1" src="img/mn_hero1.jpg" alt="" loading="lazy" decoding="async"><span>1920×1080</span></a>
+        <a title="NOW PICK BEST" class="mx-c" href="#main" data-go=".mn-pick" data-f="메인페이지" aria-label="연출컷 · 제품 이미지 · 메인페이지 · NOW PICK BEST 454×580"><img data-mirror="6" src="img/mn_p1.jpg" alt="" loading="lazy" decoding="async"><span>454×580</span></a>
+      </div>
+      <div class="mx-cc">
+        <a title="대표 컷" class="mx-c" href="#edit" data-go=".ed-gal" data-f="에딧" aria-label="연출컷 · 제품 이미지 · 에딧 · 대표 컷 750×938"><img data-mirror="101" src="img/ed_1.jpg" alt="" loading="lazy" decoding="async"><span>750×938</span></a>
+        <a title="연관 상품" class="mx-c" href="#edit" data-go=".ed-pr" data-f="에딧" aria-label="연출컷 · 제품 이미지 · 에딧 · 연관 상품 폭 318"><img data-mirror="102" src="img/mn_p4.jpg" alt="" loading="lazy" decoding="async"><span>폭 318</span></a>
+      </div>
+      <div class="mx-cc">
+        <a title="풀폭 배너 · 카드" class="mx-c" href="#journal" data-go=".jn-bn" data-f="저널" aria-label="연출컷 · 제품 이미지 · 저널 · 풀폭 배너 · 카드 1920×768"><img data-mirror="201" src="img/jn_bn.jpg" alt="" loading="lazy" decoding="async"><span>1920×768</span></a>
+      </div>
+      <div class="mx-cc">
+        <a title="상세 노출 영역 첫 장면" class="mx-c" href="#pdp" data-go="#secDetail" data-f="상세페이지" aria-label="연출컷 · 제품 이미지 · 상세페이지 · 상세 노출 영역 첫 장면 폭 1280"><img data-mirror="313" src="img/g2.jpg" alt="" loading="lazy" decoding="async"><span>폭 1280</span></a>
+        <a title="조직 클로즈업" class="mx-c" href="#pdp" data-go="#secDetail" data-f="상세페이지" aria-label="연출컷 · 제품 이미지 · 상세페이지 · 조직 클로즈업 폭 1280"><img data-mirror="314" src="img/g5.jpg" alt="" loading="lazy" decoding="async"><span>폭 1280</span></a>
+      </div>
+    </div>
+    <div class="mx-row">
+      <button type="button" class="mx-el" data-g="2" aria-label="M 모델컷 레퍼런스 보기"><b>M</b><span>모델컷</span></button>
+      <a title="MEN · WOMEN 2분할" class="mx-c" href="#main" data-go=".mn-split" data-f="메인페이지" aria-label="모델컷 · 메인페이지 · MEN · WOMEN 2분할 960×960"><img data-mirror="4" src="img/mn_men.jpg" alt="" loading="lazy" decoding="async"><span>960×960</span></a>
+      <a title="기획전 카드" class="mx-c" href="#edit" data-go="#exGrid" data-f="에딧" aria-label="모델컷 · 에딧 · 기획전 카드 573×717"><img data-mirror="109" src="img/pc2.jpg" alt="" loading="lazy" decoding="async"><span>573×717</span></a>
+      <span class="mx-c no"></span>
+      <a title="대표 이미지 · 착장 3컷" class="mx-c" href="#pdp" data-go="#pdMain" data-f="상세페이지" aria-label="모델컷 · 상세페이지 · 대표 이미지 · 착장 3컷 866×1083"><img data-mirror="301" src="img/g1.jpg" alt="" loading="lazy" decoding="async"><span>866×1083</span></a>
+    </div>
+    <div class="mx-row">
+      <button type="button" class="mx-el" data-g="3" aria-label="I 정보 그래픽 레퍼런스 보기"><b>I</b><span>정보 그래픽</span></button>
+      <span class="mx-c no"></span>
+      <span class="mx-c no"></span>
+      <span class="mx-c no"></span>
+      <a title="요약 문구 · 케어 · 실측" class="mx-c tx" href="#pdp" data-go="#secDetail" data-f="상세페이지" aria-label="정보 그래픽 · 상세페이지 · 요약 문구 · 케어 · 실측 화면 글자"><em aria-hidden="true"></em><span>화면 글자</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 실제 적용 · 메인페이지 (피그마 '메인-1920' 기준) -->
+<div class="fr-gate" id="g-main" data-n="1"><span>웹시안 01 / 04</span><b>메인페이지</b><span>MB 온사이트 웹디자인 · 피그마 기준</span></div>
+<section class="site mn" id="main" aria-label="실제 적용 · 메인페이지">
+  <div class="mn-hero cell" id="mnHero">
+    <div class="topbn"><p><b>UP TO 77%</b> + 최대 10만원 쿠폰팩</p><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></div>
+    <header class="gnb ov">
+      <span class="logo">MIND BRIDGE</span>
+      <div class="menu" aria-hidden="true">
+        <span class="ko pt">블랙프라이데이</span><span class="ko">20% OFF</span><span>MEN</span><span>WOMEN</span><span>TODAY'S EDIT</span><span>JOURNAL</span><span>BRAND</span><i></i><span>OUTLET</span><span>STORES</span>
+      </div>
+      <div class="ico" aria-hidden="true">
+        <svg class="ic"><use href="#i-search"/></svg><svg class="ic"><use href="#i-cart"/></svg><svg class="ic"><use href="#i-user"/></svg><svg class="ic"><use href="#i-signin"/></svg>
+      </div>
+    </header>
+    <span class="tag lo"><b>S</b>연출컷 · 제품 이미지</span>
+    <div class="mh-track" id="mhTrack" tabindex="0" aria-label="메인 배너">
+      <div class="mh-sl on" style="--op:15%">
+        <img data-slot="1" src="img/mn_hero1.jpg" alt="소파에 앉은 여성 모델, 아이보리 시어링 재킷" decoding="async">
+        <div class="mh-copy"><h2>27 S/S 컬렉션<br>일과 일상 사이, 나의 하루</h2><p>다가오는 계절을 위한 새로운 아우터 셀렉션<br>기간 · 혜택 안내 영역</p></div>
+      </div>
+      <div class="mh-sl" style="--op:57%">
+        <img data-slot="2" src="img/mn_hero2.jpg" alt="소파에 앉은 남성 모델, 그레이 경량 패딩" loading="lazy" decoding="async">
+        <div class="mh-copy"><h2>26 F/W NEW ARRIVALS<br>단정하고 정돈된 오피스 캐주얼 룩</h2><p>일과 삶의 경계를 잇는 워케이션 라이프스타일</p></div>
+      </div>
+      <div class="mh-sl" style="--op:83%">
+        <img data-slot="3" src="img/mn_hero3.jpg" alt="창가에 선 여성 모델, 블랙 코트" loading="lazy" decoding="async">
+        <div class="mh-copy"><h2>겨울 추천 아이템</h2><p>일과 삶의 경계를 잇는 워케이션 라이프스타일</p></div>
+      </div>
+    </div>
+    <button type="button" class="mh-ar prev" id="mhPrev" aria-label="이전 배너"><svg aria-hidden="true"><use href="#i-cl"/></svg></button>
+    <button type="button" class="mh-ar next" id="mhNext" aria-label="다음 배너"><svg aria-hidden="true"><use href="#i-cr"/></svg></button>
+    <div class="mh-dots" id="mhDots"></div>
+    <div class="mh-float">
+      <button type="button" aria-label="최근 본 상품"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></button>
+      <button type="button" id="mhTop" aria-label="맨 위로"><svg class="ic" aria-hidden="true"><use href="#i-cu"/></svg></button>
+    </div>
+  </div>
+
+  <div class="mn-split">
+    <a class="mn-half cell" href="#main"><span class="tag"><b>M</b>모델컷</span><img data-slot="4" src="img/mn_men.jpg" alt="남성 모델 상반신, 브라운 스웨이드 점퍼" loading="lazy" decoding="async">
+      <span class="tx"><b class="t en">MEN</b><span class="s">일과 삶의 경계를 잇는 워케이션 라이프스타일</span><u class="tbtn">쇼핑하기</u></span></a>
+    <a class="mn-half cell" href="#main"><span class="tag"><b>M</b>모델컷</span><img data-slot="5" src="img/mn_women.jpg" alt="여성 모델 상반신, 아이보리 니트 가디건" loading="lazy" decoding="async">
+      <span class="tx"><b class="t en">WOMEN</b><span class="s">일과 삶의 경계를 잇는 워케이션 라이프스타일</span><u class="tbtn">쇼핑하기</u></span></a>
+  </div>
+
+  <div class="mn-sec mn-pick">
+    <div class="mn-hd">
+      <h3 class="en">NOW PICK BEST</h3>
+      <div class="ttab" id="pickTabs" role="tablist"><button type="button" role="tab" class="on" aria-selected="true">전체</button><button type="button" role="tab" aria-selected="false">아우터</button><button type="button" role="tab" aria-selected="false">이너</button><button type="button" role="tab" aria-selected="false">하의</button><button type="button" role="tab" aria-selected="false">정장</button><button type="button" role="tab" aria-selected="false">세트</button><button type="button" role="tab" aria-selected="false">잡화</button><button type="button" role="tab" aria-selected="false">신발</button></div>
+    </div>
+    <div class="pm-row" id="pickRow" data-prog="pickProg">
+        <a class="pm" href="#main"><span class="plimg cell"><span class="tag"><b>S</b>연출컷 · 제품 이미지</span><img data-slot="6" src="img/mn_p1.jpg" alt="울 블렌드 발마칸 코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>128</i></span></span><b class="nm">울 블렌드 발마칸 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="7" src="img/mn_p2.jpg" alt="시어링 더플 재킷" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>432</i></span></span><b class="nm">시어링 더플 재킷</b><span class="pr"><b>233,100</b><s>259,000</s><b>10%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="8" src="img/mn_p3.jpg" alt="울 캐시미어 맥코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>87</i></span></span><b class="nm">울 캐시미어 맥코트</b><span class="pr"><b>329,000</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="9" src="img/mn_p4.jpg" alt="벨티드 롱 코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>56</i></span></span><b class="nm">벨티드 롱 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="10" src="img/mn_p5.jpg" alt="스웨이드 무스탕 점퍼" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>214</i></span></span><b class="nm">스웨이드 무스탕 점퍼</b><span class="pr"><b>231,200</b><s>289,000</s><b>20%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="11" src="img/mn_p6.jpg" alt="하이넥 덕다운 푸퍼" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>301</i></span></span><b class="nm">하이넥 덕다운 푸퍼</b><span class="pr"><b>169,150</b><s>199,000</s><b>15%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="12" src="img/mn_p7.jpg" alt="벨티드 덕다운 코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>96</i></span></span><b class="nm">벨티드 덕다운 코트</b><span class="pr"><b>223,200</b><s>279,000</s><b>20%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="13" src="img/mn_p8.jpg" alt="울 하프 재킷" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>43</i></span></span><b class="nm">울 하프 재킷</b><span class="pr"><b>206,100</b><s>229,000</s><b>10%</b></span></a>
+    </div>
+    <div class="prog full"><i id="pickProg"></i></div>
+  </div>
+
+  <div class="mn-sec mn-cur">
+    <div class="cu">
+      <div class="cu-img cell"><span class="tag"><b>S</b>연출컷 · 제품 이미지</span><img data-slot="14" src="img/mn_cu1.jpg" alt="여성 모델, 브라운 덕다운 푸퍼" loading="lazy" decoding="async"><p>단정하고 정돈된 오피스 캐주얼 룩</p></div>
+      <div class="cu-pan">
+        <h3>겨울 추천 아이템</h3>
+        <div class="tabh" id="cuTabs1" role="tablist"><button type="button" role="tab" aria-selected="false">MEN</button><button type="button" role="tab" class="on" aria-selected="true">WOMEN</button></div>
+        <div class="cu-car">
+          <button type="button" class="cu-ar prev" aria-label="이전 상품"><svg class="ic24" aria-hidden="true"><use href="#i-cl"/></svg></button>
+          <div class="cu-main">
+            <div class="cu-row" id="cuRow1" data-prog="cuProg1">
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="15" src="img/mn_p6.jpg" alt="하이넥 덕다운 푸퍼" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>301</i></span></span><b class="nm">하이넥 덕다운 푸퍼</b><span class="pr"><b>169,150</b><s>199,000</s><b>15%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="16" src="img/mn_p4.jpg" alt="벨티드 롱 코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>56</i></span></span><b class="nm">벨티드 롱 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="17" src="img/mn_p2.jpg" alt="시어링 더플 재킷" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>432</i></span></span><b class="nm">시어링 더플 재킷</b><span class="pr"><b>233,100</b><s>259,000</s><b>10%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="18" src="img/mn_p7.jpg" alt="벨티드 덕다운 코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>96</i></span></span><b class="nm">벨티드 덕다운 코트</b><span class="pr"><b>223,200</b><s>279,000</s><b>20%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="19" src="img/mn_p5.jpg" alt="스웨이드 무스탕 점퍼" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>214</i></span></span><b class="nm">스웨이드 무스탕 점퍼</b><span class="pr"><b>231,200</b><s>289,000</s><b>20%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="20" src="img/mn_p1.jpg" alt="울 블렌드 발마칸 코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>128</i></span></span><b class="nm">울 블렌드 발마칸 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+            </div>
+            <div class="prog"><i id="cuProg1"></i></div>
+          </div>
+          <button type="button" class="cu-ar next" aria-label="다음 상품"><svg class="ic24" aria-hidden="true"><use href="#i-cr"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="cu rev">
+      <div class="cu-img"><img data-slot="21" src="img/mn_cu2.jpg" alt="남성 모델, 네이비 울 하프 재킷" loading="lazy" decoding="async"><p>가볍게 걸치는 울 재킷 룩</p></div>
+      <div class="cu-pan">
+        <h3>저녁으로 이어지는 니트</h3>
+        <div class="tabh" id="cuTabs2" role="tablist"><button type="button" role="tab" aria-selected="false">MEN</button><button type="button" role="tab" class="on" aria-selected="true">WOMEN</button></div>
+        <div class="cu-car">
+          <button type="button" class="cu-ar prev" aria-label="이전 상품"><svg class="ic24" aria-hidden="true"><use href="#i-cl"/></svg></button>
+          <div class="cu-main">
+            <div class="cu-row" id="cuRow2" data-prog="cuProg2">
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="22" src="img/mn_p8.jpg" alt="울 하프 재킷" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>43</i></span></span><b class="nm">울 하프 재킷</b><span class="pr"><b>206,100</b><s>229,000</s><b>10%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="23" src="img/mn_p3.jpg" alt="울 캐시미어 맥코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>87</i></span></span><b class="nm">울 캐시미어 맥코트</b><span class="pr"><b>329,000</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="24" src="img/mn_p5.jpg" alt="스웨이드 무스탕 점퍼" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>214</i></span></span><b class="nm">스웨이드 무스탕 점퍼</b><span class="pr"><b>231,200</b><s>289,000</s><b>20%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="25" src="img/mn_p1.jpg" alt="울 블렌드 발마칸 코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>128</i></span></span><b class="nm">울 블렌드 발마칸 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="26" src="img/mn_p6.jpg" alt="하이넥 덕다운 푸퍼" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>301</i></span></span><b class="nm">하이넥 덕다운 푸퍼</b><span class="pr"><b>169,150</b><s>199,000</s><b>15%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="27" src="img/mn_p2.jpg" alt="시어링 더플 재킷" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>432</i></span></span><b class="nm">시어링 더플 재킷</b><span class="pr"><b>233,100</b><s>259,000</s><b>10%</b></span></a>
+            </div>
+            <div class="prog"><i id="cuProg2"></i></div>
+          </div>
+          <button type="button" class="cu-ar next" aria-label="다음 상품"><svg class="ic24" aria-hidden="true"><use href="#i-cr"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="cu">
+      <div class="cu-img"><img data-slot="28" src="img/mn_cu3.jpg" alt="빈백에 앉은 여성 모델, 그레이 울 코트" loading="lazy" decoding="async"><p>편안하게 떨어지는 울 코트 룩</p></div>
+      <div class="cu-pan">
+        <h3>겨울 추천 아이템</h3>
+        
+        <div class="cu-car">
+          <button type="button" class="cu-ar prev" aria-label="이전 상품"><svg class="ic24" aria-hidden="true"><use href="#i-cl"/></svg></button>
+          <div class="cu-main">
+            <div class="cu-row" id="cuRow3" data-prog="cuProg3">
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="29" src="img/mn_p4.jpg" alt="벨티드 롱 코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>56</i></span></span><b class="nm">벨티드 롱 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="30" src="img/mn_p7.jpg" alt="벨티드 덕다운 코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>96</i></span></span><b class="nm">벨티드 덕다운 코트</b><span class="pr"><b>223,200</b><s>279,000</s><b>20%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="31" src="img/mn_p2.jpg" alt="시어링 더플 재킷" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>432</i></span></span><b class="nm">시어링 더플 재킷</b><span class="pr"><b>233,100</b><s>259,000</s><b>10%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="32" src="img/mn_p6.jpg" alt="하이넥 덕다운 푸퍼" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>301</i></span></span><b class="nm">하이넥 덕다운 푸퍼</b><span class="pr"><b>169,150</b><s>199,000</s><b>15%</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="33" src="img/mn_p3.jpg" alt="울 캐시미어 맥코트" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>87</i></span></span><b class="nm">울 캐시미어 맥코트</b><span class="pr"><b>329,000</b></span></a>
+        <a class="pm" href="#main"><span class="plimg"><img data-slot="34" src="img/mn_p8.jpg" alt="울 하프 재킷" loading="lazy" decoding="async"></span><span class="meta"><em class="br">마인드브릿지</em><span class="rv">리뷰<i>43</i></span></span><b class="nm">울 하프 재킷</b><span class="pr"><b>206,100</b><s>229,000</s><b>10%</b></span></a>
+            </div>
+            <div class="prog"><i id="cuProg3"></i></div>
+          </div>
+          <button type="button" class="cu-ar next" aria-label="다음 상품"><svg class="ic24" aria-hidden="true"><use href="#i-cr"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="mn-sec mn-bn cell" href="#main" style="--op:50%"><span class="tag"><b>S</b>연출컷 · 제품 이미지</span>
+    <img data-slot="35" src="img/mn_bn1.jpg" alt="벽에 기대앉은 남성 모델, 브라운 플리스 재킷" loading="lazy" decoding="async">
+    <span class="tx"><span class="ey en">MIND BRIDGE · Feature</span><b class="t en">26 F/W NEW ARRIVALS</b><span class="btns"><u class="tbtn">남성 신상품 보러가기</u><u class="tbtn">여성 신상품 보러가기</u></span></span>
+  </a>
+
+  <div class="mn-sec mn-jn">
+    <div class="mn-hd"><h3>주목해야 할 저널</h3><a class="tbtn dk" href="#main"><u>자세히 보기</u><svg class="ic24" aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+    <div class="jn-row">
+      <a class="jc" href="#main"><span class="jc-img cell"><span class="tag tr"><b>S</b>연출컷 · 제품 이미지</span><em>브랜드</em><img data-slot="36" src="img/mn_j1.jpg" alt="계단 앞 여성 모델, 블랙 덕다운 코트" loading="lazy" decoding="async"></span><b>[12가지 질문] 일하는 사람의 아침, 브랜드 디렉터 편</b><span class="sub">아침에 고르는 셔츠부터 퇴근 후의 코트까지</span></a>
+      <a class="jc" href="#main"><span class="jc-img"><em>브랜드</em><img data-slot="37" src="img/mn_j2.jpg" alt="벽에 기댄 여성 모델, 아이보리 시어링 재킷" loading="lazy" decoding="async"></span><b>저널 제목 영역 · 최대 2줄까지 노출됩니다. 길어지면 말줄임으로 처리됩니다.</b><span class="sub">저널 요약 문구 영역</span></a>
+      <a class="jc" href="#main"><span class="jc-img"><em>브랜드</em><img data-slot="38" src="img/mn_j3.jpg" alt="커튼 앞 남성 모델, 네이비 울 코트" loading="lazy" decoding="async"></span><b>저널 제목 영역</b><span class="sub">저널 요약 문구 영역</span></a>
+    </div>
+  </div>
+
+  <div class="mn-sec mn-end">
+    <a class="mn-bn cell" href="#main" style="--op:24%"><span class="tag"><b>V</b>영상</span>
+      <img data-slot="39" src="img/mn_bn2.jpg" alt="소파에 앉은 여성 모델, 아이보리 시어링 재킷" loading="lazy" decoding="async">
+      <span class="tx"><span class="ey en">MIND BRIDGE · Feature</span><b class="t">27 S/S 시즌 화보</b><span class="btns"><u class="tbtn">자세히 보기</u></span></span>
+    </a>
+    <footer class="site-foot">
+      <div class="f-top">
+        <p class="f-links"><span>회사소개</span><span>서비스이용약관</span><span>개인정보처리방침</span><span>고객센터</span><span>매장안내</span></p>
+        <p class="f-btns"><span>AS접수</span><span>1:1문의</span><span>FAQ</span><span class="fam">패밀리 사이트<svg class="ic" aria-hidden="true"><use href="#i-cd"/></svg></span></p>
+      </div>
+      <div class="f-mid">
+        <div>
+          <span class="logo">MIND BRIDGE</span>
+          <p class="f-info">사업자 정보 영역</p>
+          <p class="f-copy en">© 2026 TBH Global Co. Ltd all rights reserved</p>
+        </div>
+        <div class="f-cs">
+          <b class="en">CS CENTER</b>
+          <p>고객센터 안내 영역</p>
+        </div>
+      </div>
+      <p class="f-note">시안용 화면 · 문구와 가격은 가안 · 리뉴얼 피그마 시안 '메인' 1920 기준</p>
+    </footer>
+  </div>
+</section>
+
+<!-- 05 실제 적용 · TODAY'S EDIT (피그마 'TODAY'S EDIT : 1920' 기준) -->
+<div class="fr-gate" id="g-edit" data-n="2"><span>웹시안 02 / 04</span><b>에딧</b><span>MB 온사이트 웹디자인 · 피그마 기준</span></div>
+<section class="site lp" id="edit" aria-label="실제 적용 · 에딧">
+  <div class="topbn"><p><b>UP TO 77%</b> + 최대 10만원 쿠폰팩</p><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></div>
+  <header class="gnb">
+    <span class="logo">MIND BRIDGE</span>
+    <div class="menu" aria-hidden="true">
+      <span class="ko pt">블랙프라이데이</span><span class="ko">20% OFF</span><span>MEN</span><span>WOMEN</span><span>TODAY'S EDIT</span><span>JOURNAL</span><span>BRAND</span><i></i><span>OUTLET</span><span>STORES</span>
+    </div>
+    <div class="ico" aria-hidden="true">
+      <svg class="ic"><use href="#i-search"/></svg><svg class="ic"><use href="#i-cart"/></svg><svg class="ic"><use href="#i-user"/></svg><svg class="ic"><use href="#i-signin"/></svg>
+    </div>
+  </header>
+  <div class="lp-in">
+    <h3 class="lp-ttl">오늘의 스타일 에디트</h3>
+    <div class="ed-gal">
+      <article class="ed-it">
+        <a class="ed-kv cell" href="#edit"><span class="tag"><b>S</b>연출컷 · 제품 이미지</span><img data-slot="101" src="img/ed_1.jpg" alt="빈백에 앉은 여성 모델, 그레이 울 코트" loading="lazy" decoding="async"></a>
+        <div class="ed-tx">
+          <div>
+            <em class="fl">신상품</em>
+            <h4>EDIT 01 · 위아래를 맞추는 기술</h4>
+            <p class="bd">지금은 가볍게, 한겨울엔 따뜻하게 계절에 맞춰 다양하게 즐기는 아우터. 에디트 소개 문구 영역으로 최대 3줄까지 노출됩니다.</p>
+            <p class="pd en">2026.01.01 - 2026.12.31</p>
+          </div>
+          <div class="ed-pr">
+            <a class="pm s" href="#edit"><span class="plimg cell"><span class="tag"><b>S</b>연출컷 · 제품 이미지</span><img data-slot="102" src="img/mn_p4.jpg" alt="벨티드 롱 코트" loading="lazy" decoding="async"></span><b class="nm">벨티드 롱 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+            <a class="pm s" href="#edit"><span class="plimg"><img data-slot="103" src="img/mn_p7.jpg" alt="벨티드 덕다운 코트" loading="lazy" decoding="async"></span><b class="nm">벨티드 덕다운 코트</b><span class="pr"><b>223,200</b><s>279,000</s><b>20%</b></span></a>
+            <a class="pm s" href="#edit"><span class="plimg"><img data-slot="104" src="img/mn_p2.jpg" alt="시어링 더플 재킷" loading="lazy" decoding="async"></span><b class="nm">시어링 더플 재킷</b><span class="pr"><b>233,100</b><s>259,000</s><b>10%</b></span></a>
+          </div>
+        </div>
+      </article>
+      <article class="ed-it">
+        <a class="ed-kv" href="#edit"><img data-slot="105" src="img/ed_2.jpg" alt="남성 모델 상반신, 그레이 니트와 체크 머플러" loading="lazy" decoding="async"></a>
+        <div class="ed-tx">
+          <div>
+            <em class="fl">신상품</em>
+            <h4>EDIT 02 · 저녁으로 이어지는 니트</h4>
+            <p class="bd">지금은 가볍게, 한겨울엔 따뜻하게 계절에 맞춰 다양하게 즐기는 아우터. 에디트 소개 문구 영역으로 최대 3줄까지 노출됩니다.</p>
+            <p class="pd en">2026.01.01 - 2026.12.31</p>
+          </div>
+          <div class="ed-pr">
+            <a class="pm s" href="#edit"><span class="plimg"><img data-slot="106" src="img/mn_p8.jpg" alt="울 하프 재킷" loading="lazy" decoding="async"></span><b class="nm">울 하프 재킷</b><span class="pr"><b>206,100</b><s>229,000</s><b>10%</b></span></a>
+            <a class="pm s" href="#edit"><span class="plimg"><img data-slot="107" src="img/mn_p3.jpg" alt="울 캐시미어 맥코트" loading="lazy" decoding="async"></span><b class="nm">울 캐시미어 맥코트</b><span class="pr"><b>329,000</b></span></a>
+            <a class="pm s" href="#edit"><span class="plimg"><img data-slot="108" src="img/mn_p5.jpg" alt="스웨이드 무스탕 점퍼" loading="lazy" decoding="async"></span><b class="nm">스웨이드 무스탕 점퍼</b><span class="pr"><b>231,200</b><s>289,000</s><b>20%</b></span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="lp-sec">
+      <h3 class="lp-ttl">기획전 <span id="exNo">9</span>개를 살펴보세요</h3>
+      <div class="pill" id="exTabs" role="tablist"><button type="button" role="tab" class="on" aria-selected="true">전체</button><button type="button" role="tab" aria-selected="false">신상품</button><button type="button" role="tab" aria-selected="false">베스트</button><button type="button" role="tab" aria-selected="false">스타일링</button><button type="button" role="tab" aria-selected="false">시즌 혜택</button></div>
+      <div class="ex-grid" id="exGrid">
+        <a class="ex cell" href="#edit"><span class="tag lo"><b>M</b>모델컷</span><em class="fl">신상품</em><img data-slot="109" src="img/pc2.jpg" alt="벽에 기대선 여성 모델, 롱 코트" loading="lazy" decoding="async"><span class="cap"><b>EDIT 02 · 저녁으로 이어지는 니트</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+        <a class="ex" href="#edit"><em class="fl">베스트</em><img data-slot="110" src="img/pc3.jpg" alt="계단 앞 여성 모델, 블랙 덕다운 코트" loading="lazy" decoding="async"><span class="cap"><b>기획전 제목 영역 · 최대 2줄</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+        <a class="ex" href="#edit"><em class="fl">스타일링</em><img data-slot="111" src="img/pc4.jpg" alt="소파에 앉은 여성 모델, 아이보리 시어링 재킷" loading="lazy" decoding="async"><span class="cap"><b>기획전 제목 영역</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+        <a class="ex" href="#edit"><em class="fl">신상품</em><img data-slot="112" src="img/jn_a.jpg" alt="남성 모델, 브라운 스웨이드 점퍼" loading="lazy" decoding="async"><span class="cap"><b>기획전 제목 영역</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+        <a class="ex" href="#edit"><em class="fl">시즌 혜택</em><img data-slot="113" src="img/mn_j2.jpg" alt="벽에 기댄 여성 모델, 아이보리 시어링 재킷" loading="lazy" decoding="async"><span class="cap"><b>기획전 제목 영역</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+        <a class="ex" href="#edit"><em class="fl">베스트</em><img data-slot="114" src="img/mn_j3.jpg" alt="커튼 앞 남성 모델, 네이비 울 코트" loading="lazy" decoding="async"><span class="cap"><b>기획전 제목 영역</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+        <a class="ex" href="#edit" hidden><em class="fl">스타일링</em><img data-slot="115" src="img/pc6.jpg" alt="여성 모델 상반신, 아이보리 니트 가디건" loading="lazy" decoding="async"><span class="cap"><b>기획전 제목 영역</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+        <a class="ex" href="#edit" hidden><em class="fl">신상품</em><img data-slot="116" src="img/jn_c.jpg" alt="남성 모델, 네이비 울 하프 재킷" loading="lazy" decoding="async"><span class="cap"><b>기획전 제목 영역</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+        <a class="ex" href="#edit" hidden><em class="fl">시즌 혜택</em><img data-slot="117" src="img/jn_b.jpg" alt="여성 모델, 브라운 덕다운 푸퍼" loading="lazy" decoding="async"><span class="cap"><b>기획전 제목 영역</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+      </div>
+      <button type="button" class="more-b" id="exMore" aria-expanded="false">더보기</button>
+    </div>
+  </div>
+  <!-- 에딧 예시 페이지: 목록에서 카드를 누르면 열림 (구성 참고 29CM 쇼케이스, 디자인은 리뉴얼 피그마 시안의 색 · 서체 · 컴포넌트) -->
+  <div class="sv se" id="edView" aria-label="에딧 예시 페이지">
+    <p class="sv-bc bc"><svg class="ic16" aria-hidden="true"><use href="#i-house"/></svg><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg><button type="button" data-sub-back>TODAY'S EDIT</button><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg><b>저녁으로 이어지는 니트</b></p>
+    <div class="se-hero cell"><span class="tag"><b>M</b>모델컷</span><img data-slot="118" src="img/cover_l.jpg" width="1920" height="1080" alt="버건디 니트를 입고 기대앉은 남성 모델" loading="lazy" decoding="async"></div>
+    <div class="se-ttl">
+      <h3>저녁으로 이어지는 니트</h3>
+      <p class="ds">아침 회의에 입고 저녁 약속까지 그대로 가는 겨울 니트를 모았습니다. <br>울 혼방 에어울부터 기계세탁이 가능한 소프트얀까지, 마인드브릿지 니트 컬렉션을 만나 보세요.</p>
+      <p class="pd en">2026. 12. 04. - 12. 17.</p>
+      <p class="mt"><em class="fl">신상품</em><span>EDIT 02</span></p>
+    </div>
+    <ul class="se-bene">
+      <li><b class="en">BENEFIT 1</b><span>니트 컬렉션 쿠폰</span><small>기획전 기간 중 상품 페이지에서 다운로드</small></li>
+      <li><b class="en">BENEFIT 2</b><span>회원 추가 적립</span><small>구매 확정 후 지급 · 일부 상품 제외</small></li>
+    </ul>
+    <div class="se-in">
+      <div class="sv-video cell" id="edVideo"><span class="tag"><b>V</b>영상</span>
+        <img data-slot="119" src="img/e_b_land2.jpg" width="1400" height="934" alt="브라운 재킷을 입고 앉은 남성 모델, 영상 자리 대체 스틸" loading="lazy" decoding="async">
+        <button type="button" class="play" aria-pressed="false" aria-label="영상 자리 재생"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+        <p class="v-cap">전체 영상 보기 · 스틸 대체</p>
+      </div>
+
+      <section class="se-ch">
+        <h4>퇴근 후 약속으로 향하는 저녁의<br>에어울 라운드 니트 버건디</h4>
+        <p class="sub en">Burgundy After Six</p>
+        <div class="se-duo">
+          <figure class="a cell"><span class="tag"><b>M</b>모델컷</span><img data-slot="120" src="img/g1.jpg" width="1000" height="1250" alt="코트 안에 버건디 니트를 입은 남성 모델" loading="lazy" decoding="async"></figure>
+          <div class="b">
+            <figure><img data-slot="121" src="img/g3.jpg" width="1000" height="1250" alt="버건디 니트를 입고 벽에 기대앉은 남성 모델" loading="lazy" decoding="async"></figure>
+            <ul class="look"><li>울 블렌드 발마칸 코트</li><li>에어울 라운드 니트 · 버건디</li><li>와이드 데님 팬츠</li></ul>
+          </div>
+        </div>
+        <h5 class="sv-h">에디터 추천 상품</h5>
+        <div class="sv-grid">
+          <a class="pm" href="#edit"><span class="plimg cell"><span class="tag"><b>S</b>연출컷 · 제품 이미지</span><img data-slot="122" src="img/g2.jpg" alt="에어울 라운드 니트 버건디" loading="lazy" decoding="async"></span><b class="nm">에어울 라운드 니트</b><span class="pr"><b>69,900</b></span></a>
+          <a class="pm" href="#edit"><span class="plimg"><img data-slot="123" src="img/mn_p1.jpg" alt="울 블렌드 발마칸 코트" loading="lazy" decoding="async"></span><b class="nm">울 블렌드 발마칸 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+          <a class="pm" href="#edit"><span class="plimg"><img data-slot="124" src="img/ed_2.jpg" alt="소프트얀 라운드 니트 그레이와 체크 머플러" loading="lazy" decoding="async"></span><b class="nm">소프트얀 라운드 니트</b><span class="pr"><b>69,900</b></span></a>
+          <a class="pm" href="#edit"><span class="plimg"><img data-slot="125" src="img/mn_p8.jpg" alt="울 하프 재킷" loading="lazy" decoding="async"></span><b class="nm">울 하프 재킷</b><span class="pr"><b>206,100</b><s>229,000</s><b>10%</b></span></a>
+        </div>
+      </section>
+
+      <section class="se-item">
+        <figure class="kv cell"><span class="tag"><b>M</b>모델컷</span><img data-slot="126" src="img/e_b_land3.jpg" width="1400" height="934" alt="그레이 패딩점퍼를 입고 소파에 앉은 남성 모델" loading="lazy" decoding="async"></figure>
+        <div class="tx">
+          <div>
+            <h4>중경량 시어쉘 패딩점퍼</h4>
+            <p class="bd">두꺼운 니트나 후디 위에도 여유 있게 걸치는 스탠드 칼라 오버핏 패딩점퍼입니다. 수평 퀼팅과 트리플 지퍼로 정돈해, 니트를 입은 날의 아우터로 고르기 좋습니다.</p>
+            <figure class="tex cell"><span class="tag"><b>S</b>연출컷 · 제품 이미지</span><img data-slot="127" src="img/e_b_land3_tex.jpg" width="720" height="720" alt="패딩점퍼 수평 퀼팅 근접" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="ed-pr">
+            <a class="pm s" href="#edit"><span class="plimg"><img data-slot="128" src="img/g2.jpg" alt="에어울 라운드 니트 버건디" loading="lazy" decoding="async"></span><b class="nm">에어울 라운드 니트</b><span class="pr"><b>69,900</b></span></a>
+            <a class="pm s" href="#edit"><span class="plimg"><img data-slot="129" src="img/ed_2.jpg" alt="소프트얀 라운드 니트 그레이" loading="lazy" decoding="async"></span><b class="nm">소프트얀 라운드 니트</b><span class="pr"><b>69,900</b></span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="se-look">
+      <h4 class="lp-ttl">룩북</h4>
+      <div class="mos">
+        <figure class="m1 cell"><span class="tag"><b>M</b>모델컷</span><img data-slot="130" src="img/e_b_pair1.jpg" width="800" height="1000" alt="소파에 앉은 여성 모델, 아이보리 플리스 재킷" loading="lazy" decoding="async"></figure>
+        <figure class="m2"><img data-slot="131" src="img/e_b_w1.jpg" width="800" height="1000" alt="아이보리 시어링 재킷을 입은 여성 모델" loading="lazy" decoding="async"></figure>
+        <figure class="m3"><img data-slot="132" src="img/e_b_w3.jpg" width="800" height="1000" alt="브라운 덕다운 푸퍼를 입은 여성 모델" loading="lazy" decoding="async"></figure>
+        <figure class="m4"><img data-slot="133" src="img/e_b_w4.jpg" width="1000" height="667" alt="창가에 선 여성 모델, 블랙 코트" loading="lazy" decoding="async"></figure>
+      </div>
+      <button type="button" class="more-b">룩북 더보기</button>
+    </section>
+
+    <section class="se-col">
+      <h4 class="lp-ttl">기획전 상품 <span>8</span>개</h4>
+      <div class="pill" role="tablist"><button type="button" role="tab" class="on" aria-selected="true">MD 추천</button><button type="button" role="tab" aria-selected="false">전체</button><button type="button" role="tab" aria-selected="false">아우터</button><button type="button" role="tab" aria-selected="false">니트</button><button type="button" role="tab" aria-selected="false">팬츠</button></div>
+      <div class="sv-grid">
+        <a class="pm" href="#edit"><span class="plimg"><img data-slot="134" src="img/g2.jpg" alt="에어울 라운드 니트" loading="lazy" decoding="async"></span><b class="nm">에어울 라운드 니트</b><span class="pr"><b>69,900</b></span></a>
+        <a class="pm" href="#edit"><span class="plimg"><img data-slot="135" src="img/ed_2.jpg" alt="소프트얀 라운드 니트" loading="lazy" decoding="async"></span><b class="nm">소프트얀 라운드 니트</b><span class="pr"><b>69,900</b></span></a>
+        <a class="pm" href="#edit"><span class="plimg"><img data-slot="136" src="img/end_w.jpg" alt="브이넥 니트 가디건" loading="lazy" decoding="async"></span><b class="nm">브이넥 니트 가디건</b><span class="pr"><b>109,650</b><s>129,000</s><b>15%</b></span></a>
+        <a class="pm" href="#edit"><span class="plimg"><img data-slot="137" src="img/mn_p1.jpg" alt="울 블렌드 발마칸 코트" loading="lazy" decoding="async"></span><b class="nm">울 블렌드 발마칸 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+        <a class="pm" href="#edit"><span class="plimg"><img data-slot="138" src="img/mn_p3.jpg" alt="울 캐시미어 맥코트" loading="lazy" decoding="async"></span><b class="nm">울 캐시미어 맥코트</b><span class="pr"><b>329,000</b></span></a>
+        <a class="pm" href="#edit"><span class="plimg"><img data-slot="139" src="img/mn_p4.jpg" alt="벨티드 롱 코트" loading="lazy" decoding="async"></span><b class="nm">벨티드 롱 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+        <a class="pm" href="#edit"><span class="plimg"><img data-slot="140" src="img/mn_p6.jpg" alt="하이넥 덕다운 푸퍼" loading="lazy" decoding="async"></span><b class="nm">하이넥 덕다운 푸퍼</b><span class="pr"><b>169,150</b><s>199,000</s><b>15%</b></span></a>
+        <a class="pm" href="#edit"><span class="plimg"><img data-slot="141" src="img/mn_p8.jpg" alt="울 하프 재킷" loading="lazy" decoding="async"></span><b class="nm">울 하프 재킷</b><span class="pr"><b>206,100</b><s>229,000</s><b>10%</b></span></a>
+      </div>
+    </section>
+
+    <section class="se-oth">
+      <h4 class="lp-ttl">다른 에딧도 살펴보세요</h4>
+      <div class="ex-grid">
+        <a class="ex" href="#edit" data-sub-top><em class="fl">베스트</em><img data-slot="142" src="img/pc2.jpg" alt="벽에 기대선 여성 모델, 롱 코트" loading="lazy" decoding="async"><span class="cap"><b>EDIT 01 · 위아래를 맞추는 기술</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+        <a class="ex" href="#edit" data-sub-top><em class="fl">스타일링</em><img data-slot="143" src="img/pc3.jpg" alt="계단 앞 여성 모델, 블랙 덕다운 코트" loading="lazy" decoding="async"><span class="cap"><b>EDIT 03 · 한겨울을 가볍게 넘기는 아우터</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+        <a class="ex" href="#edit" data-sub-top><em class="fl">시즌 혜택</em><img data-slot="144" src="img/pc4.jpg" alt="소파에 앉은 여성 모델, 아이보리 시어링 재킷" loading="lazy" decoding="async"><span class="cap"><b>EDIT 04 · 주말을 위한 포근한 한 벌</b><span class="en">2026.01.01 - 2026.12.31</span></span></a>
+      </div>
+      <button type="button" class="more-b" data-sub-back>목록으로</button>
+    </section>
+  </div>
+  <footer class="site-foot">
+    <div class="f-top">
+      <p class="f-links"><span>회사소개</span><span>서비스이용약관</span><span>개인정보처리방침</span><span>고객센터</span><span>매장안내</span></p>
+      <p class="f-btns"><span>AS접수</span><span>1:1문의</span><span>FAQ</span><span class="fam">패밀리 사이트<svg class="ic" aria-hidden="true"><use href="#i-cd"/></svg></span></p>
+    </div>
+    <div class="f-mid">
+      <div>
+        <span class="logo">MIND BRIDGE</span>
+        <p class="f-info">사업자 정보 영역</p>
+        <p class="f-copy en">© 2026 TBH Global Co. Ltd all rights reserved</p>
+      </div>
+      <div class="f-cs">
+        <b class="en">CS CENTER</b>
+        <p>고객센터 안내 영역</p>
+      </div>
+    </div>
+    <p class="f-note">시안용 화면 · 문구와 가격은 가안 · 리뉴얼 피그마 시안 'TODAY'S EDIT' 1920 기준</p>
+  </footer>
+</section>
+
+<!-- 06 실제 적용 · 저널 (피그마 '저널 : 1920' 기준) -->
+<div class="fr-gate" id="g-journal" data-n="3"><span>웹시안 03 / 04</span><b>저널</b><span>MB 온사이트 웹디자인 · 피그마 기준</span></div>
+<section class="site jl" id="journal" aria-label="실제 적용 · 저널">
+  <div class="topbn"><p><b>UP TO 77%</b> + 최대 10만원 쿠폰팩</p><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></div>
+  <header class="gnb">
+    <span class="logo">MIND BRIDGE</span>
+    <div class="menu" aria-hidden="true">
+      <span class="ko pt">블랙프라이데이</span><span class="ko">20% OFF</span><span>MEN</span><span>WOMEN</span><span>TODAY'S EDIT</span><span>JOURNAL</span><span>BRAND</span><i></i><span>OUTLET</span><span>STORES</span>
+    </div>
+    <div class="ico" aria-hidden="true">
+      <svg class="ic"><use href="#i-search"/></svg><svg class="ic"><use href="#i-cart"/></svg><svg class="ic"><use href="#i-user"/></svg><svg class="ic"><use href="#i-signin"/></svg>
+    </div>
+  </header>
+  <a class="jn-bn cell" href="#journal"><span class="tag"><b>S</b>연출컷 · 제품 이미지</span>
+    <img data-slot="201" src="img/jn_bn.jpg" alt="소파에 앉은 남성 모델, 그레이 경량 패딩" loading="lazy" decoding="async">
+    <span class="ctx"><span class="ey en">스타일 · 27.03.20</span><b class="t">월요일 아침을 짧게 만드는 셔츠 5</b><u class="tbtn">읽어보기</u></span>
+  </a>
+  <div class="jl-in">
+    <h3 class="lp-ttl">저널 <span>9</span>개를 살펴보세요</h3>
+    <div class="jn-row" id="jnGrid">
+        <a class="jc" href="#journal"><span class="jc-img cell"><span class="tag tr"><b>S</b>연출컷 · 제품 이미지</span><em>브랜드</em><img data-slot="202" src="img/jn_d.jpg" alt="남성 모델, 브라운 발마칸 코트" loading="lazy" decoding="async"></span><b>[12가지 질문] 일하는 사람의 아침, 브랜드 디렉터 편</b><span class="sub">아침에 고르는 셔츠부터 퇴근 후의 코트까지</span></a>
+        <a class="jc" href="#journal"><span class="jc-img"><em>브랜드</em><img data-slot="203" src="img/jn_b.jpg" alt="여성 모델, 브라운 덕다운 푸퍼" loading="lazy" decoding="async"></span><b>저널 제목 영역 · 최대 2줄까지 노출됩니다. 길어지면 말줄임으로 처리됩니다.</b><span class="sub">저널 요약 문구 영역</span></a>
+        <a class="jc" href="#journal"><span class="jc-img"><em>브랜드</em><img data-slot="204" src="img/jn_c.jpg" alt="남성 모델, 네이비 울 하프 재킷" loading="lazy" decoding="async"></span><b>저널 제목 영역</b><span class="sub">저널 요약 문구 영역</span></a>
+        <a class="jc" href="#journal"><span class="jc-img"><em>브랜드</em><img data-slot="205" src="img/mn_j2.jpg" alt="벽에 기댄 여성 모델, 아이보리 시어링 재킷" loading="lazy" decoding="async"></span><b>저널 제목 영역</b><span class="sub">저널 요약 문구 영역</span></a>
+        <a class="jc" href="#journal"><span class="jc-img"><em>브랜드</em><img data-slot="206" src="img/jn_a.jpg" alt="남성 모델, 브라운 스웨이드 점퍼" loading="lazy" decoding="async"></span><b>저널 제목 영역</b><span class="sub">저널 요약 문구 영역</span></a>
+        <a class="jc" href="#journal"><span class="jc-img"><em>브랜드</em><img data-slot="207" src="img/pc4.jpg" alt="소파에 앉은 여성 모델, 아이보리 시어링 재킷" loading="lazy" decoding="async"></span><b>저널 제목 영역</b><span class="sub">저널 요약 문구 영역</span></a>
+        <a class="jc" href="#journal" hidden><span class="jc-img"><em>브랜드</em><img data-slot="208" src="img/pc2.jpg" alt="벽에 기대선 여성 모델, 롱 코트" loading="lazy" decoding="async"></span><b>저널 제목 영역</b><span class="sub">저널 요약 문구 영역</span></a>
+        <a class="jc" href="#journal" hidden><span class="jc-img"><em>브랜드</em><img data-slot="209" src="img/mn_j3.jpg" alt="커튼 앞 남성 모델, 네이비 울 코트" loading="lazy" decoding="async"></span><b>저널 제목 영역</b><span class="sub">저널 요약 문구 영역</span></a>
+        <a class="jc" href="#journal" hidden><span class="jc-img"><em>브랜드</em><img data-slot="210" src="img/pc6.jpg" alt="여성 모델 상반신, 아이보리 니트 가디건" loading="lazy" decoding="async"></span><b>저널 제목 영역</b><span class="sub">저널 요약 문구 영역</span></a>
+    </div>
+    <button type="button" class="more-b" id="jnMore" aria-expanded="false">더보기</button>
+  </div>
+  <!-- 저널 예시 페이지: 목록에서 배너 · 카드를 누르면 열림 (구성 참고 SSF샵 매거진, 디자인은 리뉴얼 피그마 시안의 색 · 서체 · 컴포넌트) -->
+  <div class="sv sj" id="jnView" aria-label="저널 예시 페이지">
+    <p class="sv-bc bc"><svg class="ic16" aria-hidden="true"><use href="#i-house"/></svg><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg><button type="button" data-sub-back>JOURNAL</button><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg><b>원사와 편직으로 읽는 겨울 니트</b></p>
+    <header class="sj-hd">
+      <h3>원사와 편직으로 읽는 겨울 니트</h3>
+      <p class="sub">소재 노트 · 니트 편</p>
+      <p class="mt"><span>스타일</span><span class="en">26.12.04</span><button type="button" class="sh" aria-label="공유하기"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>공유하기</button></p>
+    </header>
+    <div class="sj-in">
+      <div class="sv-video cell" id="jnVideo"><span class="tag"><b>V</b>영상</span>
+        <img data-slot="211" src="img/e_b_hero.jpg" width="1400" height="934" alt="아이보리 니트를 입고 소파에 앉은 여성 모델, 영상 자리 대체 스틸" loading="lazy" decoding="async">
+        <button type="button" class="play" aria-pressed="false" aria-label="영상 자리 재생"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+        <p class="v-cap">영상 자리 · 스틸 대체</p>
+      </div>
+      <p class="sj-intro">같은 니트도 원사와 편직, 넥 라인에 따라 입는 장면이 달라집니다. <br>이번 겨울 마인드브릿지 니트 세 가지를 소재부터 살펴보세요.</p>
+
+      <section class="sj-ch">
+        <div class="pic">
+          <figure class="a cell"><span class="tag"><b>M</b>모델컷</span><img data-slot="212" src="img/g2.jpg" width="1200" height="1500" alt="버건디 니트를 입고 바닥에 앉은 남성 모델" loading="lazy" decoding="async"></figure>
+          <figure class="b cell"><span class="tag"><b>S</b>연출컷 · 제품 이미지</span><img data-slot="213" src="img/g5.jpg" width="1600" height="1067" alt="버건디 니트 조직 근접 컷" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="tx">
+          <div>
+            <h4 class="en">Air Wool</h4>
+            <p class="ld">울 혼방 원사로 짠<br>세미오버핏 라운드 니트</p>
+            <p class="sp">울 혼방</p>
+            <p class="kw">세미오버핏 / 라운드넥 / 5컬러</p>
+            <p class="bd">여유 있는 세미오버핏의 울 혼방 라운드 니트입니다. 매일 입는 기본인 만큼 컬러는 버건디부터 옐로까지 다섯 가지. 차분한 날엔 라이트 그레이, 포인트가 필요한 날엔 버건디를 권합니다.</p>
+          </div>
+          <div class="pr3">
+            <p class="pg en"><button type="button" aria-label="이전 상품" disabled><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg></button><span><b>1</b> / 2</span><button type="button" aria-label="다음 상품"><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg></button></p>
+            <div class="ed-pr">
+              <a class="pm s" href="#journal"><span class="plimg"><img data-slot="214" src="img/g3.jpg" alt="에어울 라운드 니트 버건디" loading="lazy" decoding="async"></span><b class="nm">에어울 라운드 니트</b><span class="pr"><b>69,900</b></span></a>
+              <a class="pm s" href="#journal"><span class="plimg"><img data-slot="215" src="img/mn_p1.jpg" alt="울 블렌드 발마칸 코트" loading="lazy" decoding="async"></span><b class="nm">울 블렌드 발마칸 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+              <a class="pm s" href="#journal"><span class="plimg"><img data-slot="216" src="img/mn_p3.jpg" alt="울 캐시미어 맥코트" loading="lazy" decoding="async"></span><b class="nm">울 캐시미어 맥코트</b><span class="pr"><b>329,000</b></span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sj-ch rv">
+        <div class="pic">
+          <figure class="a cell"><span class="tag"><b>M</b>모델컷</span><img data-slot="217" src="img/e_b_m5.jpg" width="800" height="1000" alt="네이비 하프 코트 안에 헨리넥 니트를 입은 남성 모델" loading="lazy" decoding="async"></figure>
+          <figure class="b"><img data-slot="218" src="img/mn_p8.jpg" width="560" height="715" alt="헨리넥 니트와 네이비 하프 코트 착용 컷" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="tx">
+          <div>
+            <h4 class="en">Two Moods</h4>
+            <p class="ld">버튼 하나로 분위기를 바꾸는<br>소프트얀 헨리넥 니트</p>
+            <p class="sp">아크릴 50% · 리사이클 폴리에스터 30% · BCI 코튼 20%</p>
+            <p class="kw">헨리넥 / 4버튼 플라켓 / 기계세탁</p>
+            <p class="bd">약 14cm 길이의 4버튼 플라켓이 두 가지 넥 라인을 만듭니다. 버튼을 채우면 회의가 있는 날에 맞게 단정하고, 풀면 주말에 편하게 입습니다. 코트 안에 받쳐 입기 좋고 기계세탁이 가능해 관리도 쉽습니다.</p>
+          </div>
+          <div class="pr3">
+            <p class="pg en"><button type="button" aria-label="이전 상품" disabled><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg></button><span><b>1</b> / 2</span><button type="button" aria-label="다음 상품"><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg></button></p>
+            <div class="ed-pr">
+              <a class="pm s" href="#journal"><span class="plimg"><img data-slot="219" src="img/mn_cu2.jpg" alt="소프트얀 헨리넥 니트와 네이비 하프 코트" loading="lazy" decoding="async"></span><b class="nm">소프트얀 헨리넥 니트</b><span class="pr"><b>79,900</b></span></a>
+              <a class="pm s" href="#journal"><span class="plimg"><img data-slot="220" src="img/mn_p3.jpg" alt="울 캐시미어 맥코트" loading="lazy" decoding="async"></span><b class="nm">울 캐시미어 맥코트</b><span class="pr"><b>329,000</b></span></a>
+              <a class="pm s" href="#journal"><span class="plimg"><img data-slot="221" src="img/mn_p6.jpg" alt="하이넥 덕다운 푸퍼" loading="lazy" decoding="async"></span><b class="nm">하이넥 덕다운 푸퍼</b><span class="pr"><b>169,150</b><s>199,000</s><b>15%</b></span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sj-ch">
+        <div class="pic">
+          <figure class="a cell"><span class="tag"><b>M</b>모델컷</span><img data-slot="222" src="img/ed_2.jpg" width="760" height="950" alt="그레이 라운드 니트에 체크 머플러를 두른 남성 모델" loading="lazy" decoding="async"></figure>
+          <figure class="b"><img data-slot="223" src="img/pc1.jpg" width="640" height="800" alt="그레이 니트와 체크 머플러 근접 컷" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="tx">
+          <div>
+            <h4 class="en">Everyday Crew</h4>
+            <p class="ld">편직을 달리해 정돈한<br>소프트얀 라운드 니트</p>
+            <p class="sp">아크릴 50% · 리사이클 폴리에스터 30% · BCI 코튼 20%</p>
+            <p class="kw">레귤러핏 / 래글런 소매 / 5컬러</p>
+            <p class="bd">앞판과 소매 · 뒤판의 편직을 달리하고 래글런 소매와 골지 마감으로 정돈했습니다. 슬랙스에는 오피스 캐주얼로, 데님에는 편안한 일상복으로 입습니다. 블랙과 아이보리를 포함한 다섯 가지 컬러, 오래 입기 좋은 기본입니다.</p>
+          </div>
+          <div class="pr3">
+            <p class="pg en"><button type="button" aria-label="이전 상품" disabled><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg></button><span><b>1</b> / 2</span><button type="button" aria-label="다음 상품"><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg></button></p>
+            <div class="ed-pr">
+              <a class="pm s" href="#journal"><span class="plimg"><img data-slot="224" src="img/pc1.jpg" alt="소프트얀 라운드 니트 그레이" loading="lazy" decoding="async"></span><b class="nm">소프트얀 라운드 니트</b><span class="pr"><b>69,900</b></span></a>
+              <a class="pm s" href="#journal"><span class="plimg"><img data-slot="225" src="img/mn_p8.jpg" alt="울 하프 재킷" loading="lazy" decoding="async"></span><b class="nm">울 하프 재킷</b><span class="pr"><b>206,100</b><s>229,000</s><b>10%</b></span></a>
+              <a class="pm s" href="#journal"><span class="plimg"><img data-slot="226" src="img/mn_j3.jpg" alt="싱글 롱 코트" loading="lazy" decoding="async"></span><b class="nm">싱글 롱 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sj-info cell"><span class="tag tr"><b>I</b>정보 그래픽</span>
+        <h4>니트 세 가지 한눈에 보기</h4>
+        <div class="tb" role="table" aria-label="니트 3종 비교">
+          <div class="r h" role="row"><span role="columnheader"></span><span role="columnheader">에어울 라운드 니트</span><span role="columnheader">소프트얀 헨리넥 니트</span><span role="columnheader">소프트얀 라운드 니트</span></div>
+          <div class="r" role="row"><span role="rowheader">소재</span><span role="cell">울 혼방</span><span role="cell">아크릴 50% · 리사이클 폴리에스터 30% · BCI 코튼 20%</span><span role="cell">아크릴 50% · 리사이클 폴리에스터 30% · BCI 코튼 20%</span></div>
+          <div class="r" role="row"><span role="rowheader">핏</span><span role="cell">세미오버핏</span><span role="cell">세미오버핏</span><span role="cell">레귤러핏</span></div>
+          <div class="r" role="row"><span role="rowheader">넥 라인</span><span role="cell">라운드넥</span><span role="cell">헨리넥 · 약 14cm 4버튼 플라켓</span><span role="cell">크루넥 · 골지 마감</span></div>
+          <div class="r" role="row"><span role="rowheader">컬러</span><span role="cell">5컬러</span><span role="cell">3컬러</span><span role="cell">5컬러</span></div>
+          <div class="r" role="row"><span role="rowheader">세탁</span><span role="cell">상품 상세 참고</span><span role="cell">기계세탁</span><span role="cell">기계세탁</span></div>
+          <div class="r" role="row"><span role="rowheader">가격</span><span role="cell en">69,900원</span><span role="cell en">79,900원</span><span role="cell en">69,900원</span></div>
+        </div>
+      </section>
+
+      <div class="sj-pn">
+        <a href="#journal" data-sub-top><span>이전글</span><b>[12가지 질문] 일하는 사람의 하루, 브랜드 디렉터 편</b></a>
+        <a href="#journal" data-sub-top><span>다음글</span><b>셔츠를 입는 다섯 가지 방법</b></a>
+      </div>
+      <button type="button" class="more-b" data-sub-back>목록으로</button>
+    </div>
+
+    <section class="sj-rel">
+      <h4 class="lp-ttl">이 글에 나온 상품 <span>8</span>개</h4>
+      <div class="pill" role="tablist"><button type="button" role="tab" class="on" aria-selected="true">전체</button><button type="button" role="tab" aria-selected="false">남성</button><button type="button" role="tab" aria-selected="false">여성</button></div>
+      <div class="sv-grid">
+        <a class="pm" href="#journal"><span class="plimg"><img data-slot="227" src="img/g2.jpg" alt="에어울 라운드 니트" loading="lazy" decoding="async"></span><b class="nm">에어울 라운드 니트</b><span class="pr"><b>69,900</b></span></a>
+        <a class="pm" href="#journal"><span class="plimg"><img data-slot="228" src="img/ed_2.jpg" alt="소프트얀 라운드 니트" loading="lazy" decoding="async"></span><b class="nm">소프트얀 라운드 니트</b><span class="pr"><b>69,900</b></span></a>
+        <a class="pm" href="#journal"><span class="plimg"><img data-slot="229" src="img/end_w.jpg" alt="브이넥 니트 가디건" loading="lazy" decoding="async"></span><b class="nm">브이넥 니트 가디건</b><span class="pr"><b>109,650</b><s>129,000</s><b>15%</b></span></a>
+        <a class="pm" href="#journal"><span class="plimg"><img data-slot="230" src="img/e_b_kw_c1.jpg" alt="브이넥 니트 베스트" loading="lazy" decoding="async"></span><b class="nm">브이넥 니트 베스트</b><span class="pr"><b>50,150</b><s>59,000</s><b>15%</b></span></a>
+        <a class="pm" href="#journal"><span class="plimg"><img data-slot="231" src="img/mn_p1.jpg" alt="울 블렌드 발마칸 코트" loading="lazy" decoding="async"></span><b class="nm">울 블렌드 발마칸 코트</b><span class="pr"><b>308,740</b><s>359,000</s><b>14%</b></span></a>
+        <a class="pm" href="#journal"><span class="plimg"><img data-slot="232" src="img/mn_p3.jpg" alt="울 캐시미어 맥코트" loading="lazy" decoding="async"></span><b class="nm">울 캐시미어 맥코트</b><span class="pr"><b>329,000</b></span></a>
+        <a class="pm" href="#journal"><span class="plimg"><img data-slot="233" src="img/mn_p6.jpg" alt="하이넥 덕다운 푸퍼" loading="lazy" decoding="async"></span><b class="nm">하이넥 덕다운 푸퍼</b><span class="pr"><b>169,150</b><s>199,000</s><b>15%</b></span></a>
+        <a class="pm" href="#journal"><span class="plimg"><img data-slot="234" src="img/mn_p8.jpg" alt="울 하프 재킷" loading="lazy" decoding="async"></span><b class="nm">울 하프 재킷</b><span class="pr"><b>206,100</b><s>229,000</s><b>10%</b></span></a>
+      </div>
+    </section>
+  </div>
+  <footer class="site-foot">
+    <div class="f-top">
+      <p class="f-links"><span>회사소개</span><span>서비스이용약관</span><span>개인정보처리방침</span><span>고객센터</span><span>매장안내</span></p>
+      <p class="f-btns"><span>AS접수</span><span>1:1문의</span><span>FAQ</span><span class="fam">패밀리 사이트<svg class="ic" aria-hidden="true"><use href="#i-cd"/></svg></span></p>
+    </div>
+    <div class="f-mid">
+      <div>
+        <span class="logo">MIND BRIDGE</span>
+        <p class="f-info">사업자 정보 영역</p>
+        <p class="f-copy en">© 2026 TBH Global Co. Ltd all rights reserved</p>
+      </div>
+      <div class="f-cs">
+        <b class="en">CS CENTER</b>
+        <p>고객센터 안내 영역</p>
+      </div>
+    </div>
+    <p class="f-note">시안용 화면 · 문구와 가격은 가안 · 리뉴얼 피그마 시안 '저널' 1920 기준</p>
+  </footer>
+</section>
+
+<!-- 07 실제 적용 · 상품 상세페이지 (리뉴얼 피그마 시안 '상세' 1920 기준) -->
+<div class="fr-gate" id="g-pdp" data-n="4"><span>웹시안 04 / 04</span><b>상세페이지</b><span>MB 온사이트 웹디자인 · 피그마 기준</span></div>
+<section class="site" id="pdp" aria-label="실제 적용 · 상품 상세페이지">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-house" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol>
+    <symbol id="i-cr" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
+    <symbol id="i-cd" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 256 256"><path d="M223,57a58.07,58.07,0,0,0-81.92-.1L128,69.05,114.91,56.86A58,58,0,0,0,33,139l89.35,90.66a8,8,0,0,0,11.4,0L223,139a58,58,0,0,0,0-82Zm-11.35,70.76L128,212.6,44.3,127.68a42,42,0,0,1,59.4-59.4l.2.2,18.65,17.35a8,8,0,0,0,10.9,0L152.1,68.48l.2-.2a42,42,0,1,1,59.36,59.44Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 256 256"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 256 256"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 256 256"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 256 256"><path d="M104,216a16,16,0,1,1-16-16A16,16,0,0,1,104,216Zm88-16a16,16,0,1,0,16,16A16,16,0,0,0,192,200ZM239.71,74.14l-25.64,92.28A24.06,24.06,0,0,1,191,184H92.16A24.06,24.06,0,0,1,69,166.42L33.92,40H16a8,8,0,0,1,0-16H40a8,8,0,0,1,7.71,5.86L57.19,64H232a8,8,0,0,1,7.71,10.14ZM221.47,80H61.64l22.81,82.14A8,8,0,0,0,92.16,168H191a8,8,0,0,0,7.71-5.86Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol>
+    <symbol id="i-signin" viewBox="0 0 256 256"><path d="M141.66,133.66l-40,40a8,8,0,0,1-11.32-11.32L116.69,136H24a8,8,0,0,1,0-16h92.69L90.34,93.66a8,8,0,0,1,11.32-11.32l40,40A8,8,0,0,1,141.66,133.66ZM200,32H136a8,8,0,0,0,0,16h56V208H136a8,8,0,0,0,0,16h64a8,8,0,0,0,8-8V40A8,8,0,0,0,200,32Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+    <symbol id="i-q" viewBox="0 0 256 256"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+    <symbol id="i-cl" viewBox="0 0 256 256"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
+    <symbol id="i-cu" viewBox="0 0 256 256"><path d="M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z"/></symbol>
+    <symbol id="i-ar" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 256 256"><path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 256 256"><path d="M209.66,122.34a8,8,0,0,1,0,11.32l-82.05,82a56,56,0,0,1-79.2-79.21L147.67,35.73a40,40,0,1,1,56.61,56.55L105,193A24,24,0,1,1,71,159L154.3,74.38A8,8,0,1,1,165.7,85.6L82.39,170.31a8,8,0,1,0,11.27,11.36L192.93,81A24,24,0,1,0,159,47L59.76,147.68a40,40,0,1,0,56.53,56.62l82.06-82A8,8,0,0,1,209.66,122.34Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 256 256"><path d="M247.42,117l-14-35A15.93,15.93,0,0,0,218.58,72H184V64a8,8,0,0,0-8-8H24A16,16,0,0,0,8,72V184a16,16,0,0,0,16,16H41a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,247.42,117ZM184,88h34.58l9.6,24H184ZM24,72H168v64H24ZM72,208a16,16,0,1,1,16-16A16,16,0,0,1,72,208Zm81-24H103a32,32,0,0,0-62,0H24V152H168v12.31A32.11,32.11,0,0,0,153,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,184,208Zm48-24H215a32.06,32.06,0,0,0-31-24V128h48Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 256 256"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
+  </svg>
+
+  <div class="topbn"><p><b>UP TO 77%</b> + 최대 10만원 쿠폰팩</p><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></div>
+  <header class="gnb">
+    <span class="logo">MIND BRIDGE</span>
+    <div class="menu" aria-hidden="true">
+      <span class="ko pt">블랙프라이데이</span><span class="ko">20% OFF</span><span>MEN</span><span>WOMEN</span><span>TODAY'S EDIT</span><span>JOURNAL</span><span>BRAND</span><i></i><span>OUTLET</span><span>STORES</span>
+    </div>
+    <div class="ico" aria-hidden="true">
+      <svg class="ic"><use href="#i-search"/></svg><svg class="ic"><use href="#i-cart"/></svg><svg class="ic"><use href="#i-user"/></svg><svg class="ic"><use href="#i-signin"/></svg>
+    </div>
+  </header>
+
+  <div class="pd-top">
+    <div class="pd-left">
+      <div class="pd-gal">
+        <div class="pd-thumbs" id="pdThumbs" aria-label="상품 이미지 선택"></div>
+        <div class="pd-frame">
+          <div class="pd-main" id="pdMain" tabindex="0" aria-label="상품 이미지">
+            <div class="sl"><img data-slot="301" src="img/g1.jpg" width="1000" height="1250" alt="코트 안에 니트를 입은 남성 모델 정면 컷"></div>
+            <div class="sl"><img data-slot="302" src="img/g2.jpg" width="1200" height="1500" alt="니트를 입고 바닥에 앉은 남성 모델" loading="lazy"></div>
+            <div class="sl"><img data-slot="303" src="img/g3.jpg" width="1000" height="1250" alt="니트를 입고 벽에 기대앉은 남성 모델" loading="lazy"></div>
+            <div class="sl"><img data-slot="304" src="img/g4.jpg" width="1000" height="1250" alt="코트와 니트를 레이어드한 남성 모델" loading="lazy"></div>
+            <div class="sl"><img data-slot="305" src="img/g5.jpg" width="1600" height="1067" alt="니트 조직 클로즈업" loading="lazy"></div>
+            <div class="sl"><img data-slot="325" src="img/g4.jpg" width="1000" height="1250" alt="상품 이미지 6번째 자리" loading="lazy"></div>
+            <div class="sl"><img data-slot="326" src="img/g3.jpg" width="1000" height="1250" alt="상품 이미지 7번째 자리" loading="lazy"></div>
+            <div class="sl"><img data-slot="327" src="img/g2.jpg" width="1200" height="1500" alt="상품 이미지 8번째 자리" loading="lazy"></div>
+            <div class="sl"><img data-slot="328" src="img/g1.jpg" width="1000" height="1250" alt="상품 이미지 9번째 자리" loading="lazy"></div>
+            <div class="sl"><img data-slot="329" src="img/g5.jpg" width="1600" height="1067" alt="상품 이미지 10번째 자리" loading="lazy"></div>
+          </div>
+          <span class="flag en" aria-hidden="true">N+</span>
+          <p class="pd-count en" aria-hidden="true"><b id="pdNo">1</b> / 10</p>
+        </div>
+      </div>
+
+      <div class="pd-rel">
+        <div class="tabh" id="relTabs" role="tablist">
+          <button type="button" role="tab" class="on" aria-selected="true">같이 코디된 상품</button>
+          <button type="button" role="tab" aria-selected="false">최근 인기가 많은 상품</button>
+        </div>
+        <div class="rel-row" id="relRow" data-prog="relProg">
+          <a class="pl"><span class="plimg"><img data-slot="306" src="img/rel_m1.jpg" width="520" height="650" alt="코트 착용 남성 모델" loading="lazy"><em class="flag s en">N+</em></span><b class="br">마인드브릿지</b><span class="nm">브랜드 상품명입니다. 최대 1줄까지 표시됩니다.</span><span class="pr en"><b>68,310</b><s>79,000</s><b>15%</b></span></a>
+          <a class="pl"><span class="plimg"><img data-slot="307" src="img/rel_m2.jpg" width="520" height="650" alt="롱 코트 착용 남성 모델" loading="lazy"><em class="flag s en">N+</em></span><b class="br">마인드브릿지</b><span class="nm">브랜드 상품명입니다. 최대 1줄까지 표시됩니다.</span><span class="pr en"><b>68,310</b><s>79,000</s><b>15%</b></span></a>
+          <a class="pl"><span class="plimg"><img data-slot="308" src="img/rel_m3.jpg" width="520" height="650" alt="점퍼 착용 남성 모델" loading="lazy"><em class="flag s en">N+</em></span><b class="br">마인드브릿지</b><span class="nm">브랜드 상품명입니다. 최대 1줄까지 표시됩니다.</span><span class="pr en"><b>68,310</b><s>79,000</s><b>15%</b></span></a>
+          <a class="pl"><span class="plimg"><img data-slot="309" src="img/rel_m5.jpg" width="520" height="650" alt="하프 코트 착용 남성 모델" loading="lazy"><em class="flag s en">N+</em></span><b class="br">마인드브릿지</b><span class="nm">브랜드 상품명입니다. 최대 1줄까지 표시됩니다.</span><span class="pr en"><b>68,310</b><s>79,000</s><b>15%</b></span></a>
+          <a class="pl"><span class="plimg"><img data-slot="310" src="img/rel_w1.jpg" width="520" height="650" alt="점퍼 착용 여성 모델" loading="lazy"><em class="flag s en">N+</em></span><b class="br">마인드브릿지</b><span class="nm">브랜드 상품명입니다. 최대 1줄까지 표시됩니다.</span><span class="pr en"><b>68,310</b><s>79,000</s><b>15%</b></span></a>
+          <a class="pl"><span class="plimg"><img data-slot="311" src="img/rel_w3.jpg" width="520" height="650" alt="다운 점퍼 착용 여성 모델" loading="lazy"><em class="flag s en">N+</em></span><b class="br">마인드브릿지</b><span class="nm">브랜드 상품명입니다. 최대 1줄까지 표시됩니다.</span><span class="pr en"><b>68,310</b><s>79,000</s><b>15%</b></span></a>
+        </div>
+        <div class="prog" aria-hidden="true"><i id="relProg"></i></div>
+      </div>
+    </div>
+
+    <div class="pd-info">
+      <div class="comp">
+        <p class="bc"><svg class="ic16" aria-hidden="true"><use href="#i-house"/></svg><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg><span>MEN</span><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg><span>아우터</span><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg><b>점퍼</b></p>
+        <p class="tags"><span>주문폭주</span><span>품절임박</span></p>
+        <div class="txt">
+          <div class="brandrow">
+            <span class="brand en">MIND BRIDGE<svg class="ic16" aria-hidden="true"><use href="#i-house"/></svg></span>
+            <span class="acts"><button type="button" id="pdHeart" aria-pressed="false" aria-label="찜하기"><svg class="ic24" aria-hidden="true"><use href="#i-heart"/></svg></button><svg class="ic24" aria-hidden="true"><use href="#i-share"/></svg></span>
+          </div>
+          <h2 class="pd-name">상품명 노출 영역<br>상품명은 최대 2줄까지 노출</h2>
+        </div>
+        <p class="meta"><svg class="ic16" aria-hidden="true"><use href="#i-star"/></svg><b class="en">5</b><u>리뷰 5개</u><i></i><span>상품코드</span><span class="en cd">RZTS3105</span></p>
+        <div class="price">
+          <div>
+            <p class="was"><s><span class="en">1,490,000</span>원</s></p>
+            <p class="now"><em class="en">20%</em><b class="en">1,490,000</b><span>원</span></p>
+          </div>
+          <button type="button" class="btn-s"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>재입고 알림</button>
+        </div>
+      </div>
+
+      <div class="bene">
+        <div class="bene-t" id="pdBene">
+          <button type="button" class="benefit" aria-expanded="false"><span>회원 혜택가</span><span><span>적용 가능 혜택가 <span class="en">1,242,000</span>원</span><svg class="ic24" aria-hidden="true"><use href="#i-cd"/></svg></span></button>
+          <div class="box-wrap"><div>
+            <div class="bene-box">
+              <dl class="b1">
+                <div><dt>정가</dt><dd class="en">1,380,000</dd></div>
+                <div><dt>판매가</dt><dd class="en">1,380,000</dd></div>
+                <div><dt>비회원가</dt><dd class="en">1,380,000</dd></div>
+                <div class="em"><dt>회원혜택가</dt><dd class="en">1,380,000</dd></div>
+              </dl>
+              <dl class="b2">
+                <div><dt>적립 마일리지</dt><dd>12,520 (상품12,420 + 회원 100)</dd></div>
+                <div><dt>등급별 회원 할인가</dt><dd><ul>
+                  <li><span>일반(10%)</span><b class="en">35,910</b></li>
+                  <li><span>FRIENDS(11%)</span><b class="en">35,520</b></li>
+                  <li><span>FAMILY (12%)</span><b class="en">35,120</b></li>
+                  <li><span>MANIA(13%)</span><b class="en">34,720</b></li>
+                  <li class="pt"><span>STAR(15%)</span><b class="en">35,910</b></li>
+                </ul></dd></div>
+              </dl>
+            </div>
+          </div></div>
+        </div>
+        <p class="addb"><span>추가혜택</span><u>카드사혜택안내</u><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg></p>
+      </div>
+      <hr>
+
+      <div class="ship">
+        <h3>배송방법</h3>
+        <dl>
+          <div><dt>일반배송</dt><dd>30,000원 미만 구매시 2,500원</dd></div>
+          <div><dt>빠른배송<svg class="ic16" aria-hidden="true"><use href="#i-q"/></svg></dt><dd>50,000원 미만 구매시 5,000원</dd></div>
+        </dl>
+        <div class="shipsel" id="pdShip">
+          <button type="button" aria-pressed="false" data-k="std">일반 배송</button>
+          <button type="button" class="fast on" aria-pressed="true" data-k="fast"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>빠른 배송</button>
+        </div>
+        <div class="shipmsg" data-k="fast">
+          <p>50,000원 미만 구매 시 배송비 2,500원</p>
+          <p>11.11(수) 도착 보장 (오늘 오후 2시 까지 결제 시)</p>
+        </div>
+        <div class="shipmsg" data-k="std" hidden>
+          <p>배송비 무료</p>
+        </div>
+        <p class="note">*구매혜택* 2장 이상 구매시 10% 자동 할인되는 상품입니다. (상품쿠폰 중복사용 불가)</p>
+      </div>
+      <hr>
+
+      <div class="opt">
+        <div class="lb"><b>컬러</b><span id="pdColor">그레이</span></div>
+        <div class="sw" id="pdSw">
+          <button type="button" aria-pressed="false" data-n="블랙" style="--c:var(--w-161616)" aria-label="블랙"></button>
+          <button type="button" class="on" aria-pressed="true" data-n="그레이" style="--c:var(--w-a9ba9d)" aria-label="그레이"></button>
+          <button type="button" aria-pressed="false" data-n="브라운" style="--c:var(--w-c8834f)" aria-label="브라운"></button>
+          <button type="button" aria-pressed="false" data-n="블루" style="--c:var(--w-cfdce8)" aria-label="블루"></button>
+          <button type="button" aria-pressed="false" data-n="옐로" style="--c:var(--w-ffe299)" aria-label="옐로"></button>
+          <button type="button" aria-pressed="false" data-n="라벤더" style="--c:var(--w-ded1f7)" aria-label="라벤더"></button>
+        </div>
+      </div>
+      <div class="opt">
+        <div class="lb"><b>사이즈</b></div>
+        <div>
+          <div class="sz en" id="pdSz">
+            <button type="button" disabled>085</button>
+            <button type="button" disabled>090</button>
+            <button type="button" class="on" aria-pressed="true">095</button>
+            <button type="button" aria-pressed="false">100</button>
+            <button type="button" aria-pressed="false">105</button>
+            <button type="button" aria-pressed="false">110</button>
+            <button type="button" aria-pressed="false">115</button>
+          </div>
+          <p class="lnk"><u>구매가능 매장찾기</u><svg class="ic16" aria-hidden="true"><use href="#i-cr"/></svg></p>
+        </div>
+      </div>
+      <button type="button" class="btn-w">고객님의 사이즈를 찾아보세요!</button>
+
+      <div class="sel">
+        <div class="row1">
+          <img data-slot="312" src="img/opt.jpg" width="120" height="120" alt="">
+          <p>본품의 시즌 정보 + 상품명 or 옵션 입니다 상품명 or 옵션 입니다 상품명 or 옵션 입니다.<br>최대 2줄 노출 됩니다.</p>
+          <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>
+        </div>
+        <div class="row2">
+          <div class="qty">
+            <button type="button" aria-label="수량 줄이기"><svg class="ic16" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <span class="en" aria-live="polite">2</span>
+            <button type="button" aria-label="수량 늘리기"><svg class="ic16" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <p class="lp"><b class="en">49,000</b>원</p>
+        </div>
+      </div>
+      <div class="sel">
+        <div class="row1">
+          <img data-slot="330" src="img/opt.jpg" width="120" height="120" alt="">
+          <p>본품의 시즌 정보 + 상품명 or 옵션 입니다 상품명 or 옵션 입니다 상품명 or 옵션 입니다.<br>최대 2줄 노출 됩니다.</p>
+          <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>
+        </div>
+        <div class="row2">
+          <div class="qty">
+            <button type="button" aria-label="수량 줄이기"><svg class="ic16" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <span class="en" aria-live="polite">1</span>
+            <button type="button" aria-label="수량 늘리기"><svg class="ic16" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <p class="lp"><b class="en">49,000</b>원</p>
+        </div>
+      </div>
+
+      <div class="total open" id="pdTotal">
+        <button type="button" class="hd" aria-expanded="true">
+          <span>총 합계 금액</span>
+          <span class="sum"><b class="en" id="pdSum">1,490,000</b><em>원</em><svg class="ic24" aria-hidden="true"><use href="#i-cd"/></svg></span>
+        </button>
+        <div class="box-wrap"><div>
+          <div class="box">
+            <p><span>총 상품 금액</span><b class="en" id="pdGoods">150,000</b></p>
+            <p><span>총 할인 금액</span><b class="en">-1,000</b></p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="cta">
+        <button type="button" class="npay en" aria-label="간편결제">N</button>
+        <button type="button" class="ghost">장바구니</button>
+        <button type="button" class="solid">바로구매</button>
+      </div>
+
+      <div class="bns">
+        <a class="bn"><img data-slot="331" src="img/pd_bn1.png" width="746" height="187" alt="신규 가입 쿠폰 배너" loading="lazy"></a>
+        <a class="bn"><img data-slot="332" src="img/pd_bn2.png" width="746" height="187" alt="신상품 할인 행사 배너" loading="lazy"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="pd-body">
+    <section class="psec" id="secDetail">
+      <div class="tabf" data-i="0"></div>
+      <div class="clip" id="pdClip">
+        <div class="phbox h200">상품 상세 공통정보</div>
+
+        <div class="detail">
+          <div class="blk b-lead">
+            <figure class="cell" data-el="S">
+              <span class="tag"><b>S</b>연출컷 · 제품 이미지</span>
+              <img data-slot="313" src="img/g2.jpg" width="1200" height="1500" alt="니트를 입고 바닥에 앉은 남성 모델" loading="lazy">
+            </figure>
+            <div class="cell lead-copy" data-el="I">
+              <span class="tag"><b>I</b>정보 그래픽</span>
+              <h3>셔츠 위에 레이어드하는<br>라운드넥 니트</h3>
+              <ul>
+                <li><b>소재</b><span>소재 정보 영역</span></li>
+                <li><b>핏</b><span>레귤러 핏</span></li>
+                <li><b>관리</b><span>관리 방법 영역</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="blk cell b-wide" data-el="P">
+            <span class="tag"><b>S</b>연출컷 · 제품 이미지</span>
+            <img data-slot="314" src="img/g5.jpg" width="1600" height="1067" alt="니트 조직 클로즈업" loading="lazy">
+          </figure>
+
+          <div class="blk cell b-three" data-el="M">
+            <span class="tag"><b>M</b>모델컷</span>
+            <img data-slot="315" src="img/g1.jpg" width="1000" height="1250" alt="코트 안에 니트를 입은 정면 컷" loading="lazy">
+            <img data-slot="316" src="img/g4.jpg" width="1000" height="1250" alt="코트와 니트를 레이어드한 컷" loading="lazy">
+            <img data-slot="317" src="img/g3.jpg" width="1000" height="1250" alt="니트를 입고 벽에 기대앉은 컷" loading="lazy">
+          </div>
+
+          <div class="blk cell b-video" data-el="V" id="pdVideo">
+            <span class="tag"><b>V</b>영상</span>
+            <img data-slot="318" src="img/g3.jpg" width="1000" height="1250" alt="영상 자리 대체 스틸" loading="lazy">
+            <button type="button" class="play" id="pdPlay" aria-pressed="false" aria-label="영상 자리 재생">
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            </button>
+            <p class="v-cap">영상 자리 · 스틸 대체</p>
+            <i class="v-bar" aria-hidden="true"></i>
+          </div>
+
+          <div class="blk cell b-care" data-el="I">
+            <span class="tag"><b>I</b>정보 그래픽</span>
+            <ul>
+              <li><b>세탁</b><span>세탁 방법 영역</span></li>
+              <li><b>건조</b><span>건조 방법 영역</span></li>
+              <li><b>보관</b><span>보관 방법 영역</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phbox h300">크리마핏</div>
+      </div>
+      <div class="more"><button type="button" id="pdMore" aria-expanded="false">더보기</button></div>
+    </section>
+
+    <section class="psec" id="secSpec">
+      <div class="tabf" data-i="1"></div>
+      <h3 class="ttl">상품고시정보</h3>
+      <dl class="igrid">
+        <div class="r full"><div><dt>상품 설명</dt><dd>부드러운 터치감의 스웨이드 무스탕 소재로 제작된 하이넥 점퍼입니다. 안감 전체에 인조 양털 FUR를 적용해 외부 찬바람을 효과적으로 막아주며, 포근한 착용감과 뛰어난 보온성을 더했습니다.<br>하이넥 디자인으로 목까지 따뜻하게 감싸주어 방풍 효과를 높였으며, 무스탕 특유의 따뜻한 느낌은 살리면서도 가볍게 착용할 수 있는 실용적인 겨울 아우터입니다.</dd></div></div>
+        <div class="r"><div class="w2"><dt>제품 주소재</dt><dd>CA겉감 표면 폴리에스터 100% 이면 폴리에스터 100% BK겉감 표면 코팅 폴리우레탄 표면 지조직 폴리에스터 100% 이면 폴리에스터 100%</dd></div><div><dt>색상</dt><dd>BLACK / CAMEL</dd></div><div><dt>제조국</dt><dd>중국</dd></div></div>
+        <div class="r"><div><dt>제조연월</dt><dd>2026-07</dd></div><div><dt>세탁방법 및 취급 시 주의사항</dt><dd>모피전문점세탁</dd></div><div><dt>자체상품코드</dt><dd class="en">M1JP8170</dd></div><div><dt>판매가</dt><dd>299,000원</dd></div></div>
+        <div class="r"><div><dt>정가</dt><dd>299,000원</dd></div><div><dt>제조사</dt><dd>본사</dd></div><div><dt>품질보증기준</dt><dd>관련법 및 소비자분쟁해결 규정에 따름</dd></div><div><dt>AS 책임자와 전화번호</dt><dd>TBH SHOP, 1668-2791</dd></div></div>
+      </dl>
+      <div class="acc open">
+        <button type="button" aria-expanded="true">실측 사이즈<svg class="ic24" aria-hidden="true"><use href="#i-cd"/></svg></button>
+        <div class="acc-body"><div><div class="phbox h300">실측사이즈</div></div></div>
+      </div>
+    </section>
+
+    <section class="psec" id="secReview">
+      <div class="tabf" data-i="2"></div>
+      <div class="phbox h300">크리마리뷰 기능</div>
+    </section>
+
+    <section class="psec" id="secQna">
+      <div class="tabf" data-i="3"></div>
+      <h3 class="ttl">자주 묻는 질문</h3>
+      <div class="faq">
+        <div class="acc fq"><button type="button" aria-expanded="false"><span><b class="en">Q</b>배송기간이 얼마나 걸릴까요?</span><svg class="ic24" aria-hidden="true"><use href="#i-cd"/></svg></button><div class="acc-body"><div><p class="ans">고객님 안녕하세요. 마인드브릿지입니다.<br>배송기간에 대해 안내해 드리겠습니다.<br>이하내용 생략...<br>이하내용 생략...</p></div></div></div>
+        <div class="acc fq open"><button type="button" aria-expanded="true"><span><b class="en">Q</b>배송기간이 얼마나 걸릴까요?</span><svg class="ic24" aria-hidden="true"><use href="#i-cd"/></svg></button><div class="acc-body"><div><p class="ans">고객님 안녕하세요. 마인드브릿지입니다.<br>배송기간에 대해 안내해 드리겠습니다.<br>이하내용 생략...<br>이하내용 생략...</p></div></div></div>
+        <div class="acc fq"><button type="button" aria-expanded="false"><span><b class="en">Q</b>배송기간이 얼마나 걸릴까요?</span><svg class="ic24" aria-hidden="true"><use href="#i-cd"/></svg></button><div class="acc-body"><div><p class="ans">고객님 안녕하세요. 마인드브릿지입니다.<br>배송기간에 대해 안내해 드리겠습니다.<br>이하내용 생략...<br>이하내용 생략...</p></div></div></div>
+        <div class="acc fq"><button type="button" aria-expanded="false"><span><b class="en">Q</b>배송기간이 얼마나 걸릴까요?</span><svg class="ic24" aria-hidden="true"><use href="#i-cd"/></svg></button><div class="acc-body"><div><p class="ans">고객님 안녕하세요. 마인드브릿지입니다.<br>배송기간에 대해 안내해 드리겠습니다.<br>이하내용 생략...<br>이하내용 생략...</p></div></div></div>
+      </div>
+      <h3 class="ttl mt">상품문의 총 N건</h3>
+      <ul class="inq">
+        <li><p class="st">답변대기</p><p class="q"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b class="qm en">N</b>상품문의합니다.<i class="en">(2)</i><svg class="ic clip" aria-hidden="true"><use href="#i-clip"/></svg></p><p class="who en">blac**** <i></i> 2026.12.31</p></li>
+        <li class="iq open"><p class="st done">답변완료</p><button type="button" class="q" aria-expanded="true"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b class="qm en">N</b>상품문의합니다.<i class="en">(2)</i><svg class="ic clip" aria-hidden="true"><use href="#i-clip"/></svg></button><p class="who en">blac**** <i></i> 2026.12.31</p>
+          <div class="box-wrap"><div>
+            <p class="iq-body">문의 내용 영역입니다. 문의 내용 영역입니다. 문의 내용 영역입니다.문의 내용 영역입니다. 문의 내용 영역입니다. 문의 내용 영역입니다.문의 내용 영역입니다. 문의 내용 영역입니다. 문의 내용 영역입니다.문의 내용 영역입니다. 문의 내용 영역입니다. 문의 내용 영역입니다.</p>
+            <div class="iq-re"><p class="rh"><b>관리자 답변</b><span class="en">2026.12.31</span></p><p>고객님 안녕하세요.<br>마인드브릿지입니다.<br><br>배송기간에 대해 안내해 드리겠습니다.<br>이하내용 생략...<br>이하내용 생략...</p></div>
+          </div></div>
+        </li>
+        <li><p class="st">답변대기</p><p class="q"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b class="qm en">N</b>상품문의합니다.<i class="en">(2)</i><svg class="ic clip" aria-hidden="true"><use href="#i-clip"/></svg></p><p class="who en">blac**** <i></i> 2026.12.31</p></li>
+        <li><p class="st">답변대기</p><p class="q"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b class="qm en">N</b>상품문의합니다.<i class="en">(2)</i><svg class="ic clip" aria-hidden="true"><use href="#i-clip"/></svg></p><p class="who en">blac**** <i></i> 2026.12.31</p></li>
+        <li><p class="st">답변대기</p><p class="q"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b class="qm en">N</b>상품문의합니다.<i class="en">(2)</i><svg class="ic clip" aria-hidden="true"><use href="#i-clip"/></svg></p><p class="who en">blac**** <i></i> 2026.12.31</p></li>
+      </ul>
+      <div class="ctr"><button type="button" class="btn-o">문의 더보기</button></div>
+    </section>
+
+    <section class="psec" id="secShip">
+      <div class="tabf" data-i="4"></div>
+      <div class="accs">
+        <div class="acc open"><button type="button" aria-expanded="true">배송안내<svg class="ic24" aria-hidden="true"><use href="#i-cd"/></svg></button><div class="acc-body"><div><div class="guide">&lt;기본 배송방식 및 지역&gt;<br>일반배송 : CJ대한통운, 빠른배송 : CJ대한통운 전국(일부 지역 제외)<br>&lt;배송기간&gt;<br>결제 완료 후 주말/공휴일 제외 3~5일의 기간 소요 (제주/산간지역 1~2일 추가 소요)<br>온라인 물류센터 재고 보유현황에 따라, 매장에서 발송되는 경우 배송 지연될 수 있습니다. 양해 부탁드립니다.<br>&lt;배송비&gt;<br>일반배송 : 2,500원 (3만원 이상 구매시 무료)<br>빠른배송 : 2,500원 (5만원 이상 구매시 무료)<br>일부 도서지역은 도선료가 부과될 수 있습니다.<br>&lt;배송정보&gt;<br>온/오프라인 동시 판매되는 상품으로 주문, 교환 시 재고 부족 등으로 인해 품절 발생되어 주문취소 처리될 수 있으며, 배송 시 분리 발송될 수 있습니다.<br>빠른배송 상품은 단독으로 주문해주셔야 당일 발송이 가능하며, 일반상품과 같이 구매 시 일반배송으로 발송되는 점 참고 바랍니다.<br>온라인에서 구매하신 상품은 별도의 선물 포장 및 포장재(쇼핑백, 케이스) 지급은 불가하오니 양해 부탁드립니다.<br>이월 상품의 경우 보관 및 매장 진열 과정에서 스크래치, 약간의 변색, 포장 부자재 누락이 있을 수 있습니다. 이미지 색상은 모니터 사양 또는 해상도에 따라 약간의 차이가 있을 수 있습니다.</div></div></div></div>
+        <div class="acc"><button type="button" aria-expanded="false">교환 · 반품 안내<svg class="ic24" aria-hidden="true"><use href="#i-cd"/></svg></button><div class="acc-body"><div><div class="guide">교환 · 반품 안내 본문 영역</div></div></div></div>
+        <div class="acc"><button type="button" aria-expanded="false">환불 안내<svg class="ic24" aria-hidden="true"><use href="#i-cd"/></svg></button><div class="acc-body"><div><div class="guide">환불 안내 본문 영역</div></div></div></div>
+        <div class="acc"><button type="button" aria-expanded="false">A/S 안내 (세탁방법 및 취급시 주의사항)<svg class="ic24" aria-hidden="true"><use href="#i-cd"/></svg></button><div class="acc-body"><div><div class="guide">A/S 안내 본문 영역</div></div></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="pd-plan">
+    <div class="tabh l" id="planTabs" role="tablist">
+      <button type="button" role="tab" class="on" aria-selected="true">연관 기획전(5)</button>
+      <button type="button" role="tab" aria-selected="false">관련 매거진(8)</button>
+    </div>
+    <div class="plan-row" id="planRow" data-prog="planProg">
+      <a class="pc"><img data-slot="319" src="img/pc1.jpg" width="640" height="800" alt="머플러를 두른 남성 모델" loading="lazy"><em>신상품</em><b>EDIT 02 · 저녁으로 이어지는 니트 최대 2줄</b><span class="en">2026.01.01 - 2026.12.31</span></a>
+      <a class="pc"><img data-slot="320" src="img/pc2.jpg" width="640" height="800" alt="코트 착용 여성 모델" loading="lazy"><em>베스트</em><b>EDIT 02 · 저녁으로 이어지는 니트 최대 2줄</b><span class="en">2026.01.01 - 2026.12.31</span></a>
+      <a class="pc"><img data-slot="321" src="img/pc3.jpg" width="640" height="800" alt="하프 코트 착용 여성 모델" loading="lazy"><em>스타일링</em><b>EDIT 02 · 저녁으로 이어지는 니트 최대 2줄</b><span class="en">2026.01.01 - 2026.12.31</span></a>
+      <a class="pc"><img data-slot="322" src="img/pc4.jpg" width="640" height="800" alt="소파에 앉은 여성 모델" loading="lazy"><em>신상품</em><b>EDIT 02 · 저녁으로 이어지는 니트 최대 2줄</b><span class="en">2026.01.01 - 2026.12.31</span></a>
+      <a class="pc"><img data-slot="323" src="img/pc5.jpg" width="640" height="800" alt="코트 차림으로 앉은 여성 모델" loading="lazy"><em>베스트</em><b>EDIT 02 · 저녁으로 이어지는 니트 최대 2줄</b><span class="en">2026.01.01 - 2026.12.31</span></a>
+      <a class="pc"><img data-slot="324" src="img/pc6.jpg" width="640" height="800" alt="니트 착용 여성 모델" loading="lazy"><em>스타일링</em><b>EDIT 02 · 저녁으로 이어지는 니트 최대 2줄</b><span class="en">2026.01.01 - 2026.12.31</span></a>
+    </div>
+    <div class="prog full" aria-hidden="true"><i id="planProg"></i></div>
+  </div>
+
+  <footer class="site-foot">
+    <div class="f-top">
+      <p class="f-links"><span>회사소개</span><span>서비스이용약관</span><span>개인정보처리방침</span><span>고객센터</span><span>매장안내</span></p>
+      <p class="f-btns"><span>AS접수</span><span>1:1문의</span><span>FAQ</span><span class="fam">패밀리 사이트<svg class="ic" aria-hidden="true"><use href="#i-cd"/></svg></span></p>
+    </div>
+    <div class="f-mid">
+      <div>
+        <span class="logo">MIND BRIDGE</span>
+        <p class="f-info">사업자 정보 영역</p>
+        <p class="f-copy en">© 2026 TBH Global Co. Ltd all rights reserved</p>
+      </div>
+      <div class="f-cs">
+        <b class="en">CS CENTER</b>
+        <p>고객센터 안내 영역</p>
+      </div>
+    </div>
+    <p class="f-note">시안용 화면 · 문구와 가격은 가안 · 리뉴얼 피그마 시안 '상세' 1920 기준</p>
+  </footer>
+</section>
+
+<!-- 08 마무리 -->
+<section class="screen end" id="close" aria-labelledby="en-h">
+  <figure class="en-ph l"><img data-slot="402" src="img/end_w.jpg" width="960" height="1080" alt="브이넥 니트를 입고 두 손을 모은 여성 모델 상반신" loading="lazy" decoding="async"></figure>
+  <figure class="en-ph r"><img data-slot="403" src="img/cover_p.jpg" width="900" height="1948" alt="셔츠 위에 니트를 레이어드하고 바닥에 기대앉은 남성 모델" loading="lazy" decoding="async"></figure>
+  <div class="en-tx">
+    <h2 id="en-h">다음 단계</h2>
+    <ol class="en-next">
+      <li><i>1</i>해외 레퍼런스 정밀 수집본 교체</li>
+      <li><i>2</i>니트 · 셔츠 4개 상품 적용</li>
+      <li><i>3</i>에딧 · 저널 상세 설계</li>
+    </ol>
+    <button type="button" class="en-top f-pill" id="enTop">처음으로</button>
+  </div>
+</section>
+
+</main>
+
+<button type="button" class="tagsw" id="tagSw" aria-pressed="true"><i aria-hidden="true"></i>엘리먼트 표시</button>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/site.js"></script>
+<script src="js/main.js"></script>
+<script src="js/list.js"></script>
+<script src="js/sub.js"></script>
+<script src="js/slots.js"></script>
+</body>
+</html>

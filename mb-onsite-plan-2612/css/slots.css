@@ -1,0 +1,10 @@
+/* 이미지 · 영상 자리 번호: 교체 지시용 표시. 웹시안 디자인과는 별개인 기획안 틀의 표시 */
+.slot-no{position:absolute;z-index:6;left:0;top:0;min-width:2.4em;padding:.42em .55em .4em;background:var(--paper);color:var(--f-head);
+  box-shadow:inset 0 0 0 1px var(--f-head);font:600 max(12px,1.6rem)/1 var(--font);
+  font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:0;text-align:center;white-space:nowrap;pointer-events:none}
+.no-slots .slot-no{display:none}
+/* 엘리먼트 화면: 큰 컷 출처 표기 앞(옆 열 컷 번호는 css/plan.css .sd-no) */
+.el-cap .el-slot{position:static;flex:none;margin:0;font-size:max(11px,1.3rem)}
+/* 번호 보기 전환: 웹시안 구간에서 엘리먼트 표시 전환 버튼 오른쪽에 같은 모양으로(390 은 위). 그 밖의 화면에서는 N 키 */
+.tagsw.slotsw{left:50%;right:auto;margin-left:-1px}
+@media (max-width:759px){.tagsw.slotsw{left:12px;margin-left:0;bottom:68px;gap:8px;font-size:12px}}
