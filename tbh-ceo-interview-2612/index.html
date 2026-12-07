@@ -53,12 +53,9 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .full .qn{font-size:13px;color:var(--mute);margin:40px 0 4px;padding-top:20px;border-top:1px solid var(--rule)}
 details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--ink);color:var(--bg);padding:20px 24px;font-size:17px;font-weight:700}
 details summary::-webkit-details-marker{display:none}
-.sum-a{font-size:14px;font-weight:600;white-space:nowrap}
-.sum-a::after{content:" +";}
-details .c{display:none}
-details[open] .o{display:none}
-details[open] .c{display:inline}
-details[open] .sum-a::after{content:" \2212";}
+.sum-a{font-size:30px;line-height:1;font-weight:700}
+.sum-a::after{content:"+"}
+details[open] .sum-a::after{content:"\2212"}
 details summary:hover{background:var(--sub)}
 details summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 details summary:active{background:var(--mute)}
@@ -125,7 +122,7 @@ dl,ol li{grid-template-columns:72px 1fr}
 
 <section class="full">
 <details>
-<summary><span class="sum-t">인터뷰 전문 국문 번역</span><span class="sum-a"><span class="o">펼쳐 읽기</span><span class="c">접기</span></span></summary>
+<summary><span class="sum-t">인터뷰 전문 보기 (국문)</span><span class="sum-a" aria-hidden="true"></span></summary>
 <div class="body">
 <p class="note">더월드폴리오에 게재된 영문 인터뷰 전문을 국문으로 옮겼습니다.</p>
 <p class="stand">마인드브릿지의 진화하는 워케이션 라이프스타일 아이덴티티부터 마크브릭의 중국 진출, 타임아웃의 글로벌 론칭까지. TBH글로벌은 브랜드와 생산 역량, 해외 파트너십을 강화하며 'Designed by Korea'를 지속 가능한 가치의 상징으로 만들어가고 있다.</p>
