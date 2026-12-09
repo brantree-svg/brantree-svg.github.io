@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>BH 27SS 촬영 · 시딩 OT</title>
+<style>
+/* VOICE work, an agency OT guide set in the brand-site format the client picked (Bagno:Gelasio), text kept to titles, specs and sources
+   IDEA a quiet fashion brand website: header, masthead hero, editorial pairs, photo rows, film strips
+   PICTURE the denim cut-out under the BASIC HOUSE masthead, then reference photos at their own ratios that open large
+   COLOUR paper white and hero grey, ink #20201e, stone frames #efeee9, greys #555555 and #737373 only
+   TYPE Pretendard for Hangul and Latin, 400 text and 600 headings, letter-spacing 0, nothing under 13px
+   LAYOUT laptop: sticky header over a one-screen hero, then full-width sections; phone: stacked, two-column photo columns, swipe strips */
+@font-face{font-family:'Pretendard';src:url(fonts/pretendard-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url(fonts/pretendard-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Pretendard';src:url(fonts/pretendard-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{color-scheme:light;--paper:#ffffff;--hero:#f3f2f2;--editorial:#f4f2f3;--stone:#efeee9;--ink:#20201e;--ink2:#222222;--cap:#555555;--muted:#737373;--rule:#e6e6e6;--capbg:rgba(255,255,255,.9);--sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--hh:64px;--ml:max(32px,env(safe-area-inset-left,0px));--mr:max(32px,env(safe-area-inset-right,0px))}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--paper);color:var(--ink);letter-spacing:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:41}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+main{padding-bottom:clamp(72px,8vw,120px)}
+.u-link{position:relative;display:inline-flex;align-items:center}
+.u-link::after{content:"";position:absolute;left:0;right:0;bottom:calc(50% - 12px);height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .2s ease}
+.u-link:hover::after,.u-link:focus-visible::after,.u-link.on::after{transform:scaleX(1);transform-origin:left center}
+.text-link{display:inline-flex;align-items:center;min-height:44px;font:400 13px/20px var(--sans);color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:color .18s ease;white-space:nowrap}
+.text-link:hover,.text-link:focus-visible,.text-link[aria-expanded=true]{color:var(--ink)}
+
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;height:var(--hh);padding:0 var(--mr) 0 var(--ml);background:var(--paper);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid transparent;transition:border-color .2s ease}
+.hd.is-scrolled{border-bottom-color:var(--rule)}
+.logo{justify-self:start;display:flex;align-items:center;min-height:44px}
+.logo img{height:15px;width:auto}
+.nav{display:flex;gap:48px}
+.nav a{font:400 13px/20px var(--sans);color:var(--muted);min-height:44px;transition:color .18s ease;white-space:nowrap}
+.nav a.on,.nav a:hover{color:var(--ink)}
+.tools{justify-self:end;display:flex;align-items:center;gap:28px}
+.tools .text-link{color:var(--ink);text-decoration:none}
+.count{font:400 13px/20px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.count b{font-weight:400;color:var(--ink)}
+
+.hero{position:relative;height:calc(100svh - var(--hh));min-height:560px;max-height:1040px;background:var(--hero);overflow:hidden}
+.mast{position:absolute;left:var(--ml);right:var(--mr);top:clamp(28px,5vh,56px);z-index:1}
+.mast img{width:100%;height:auto}
+.cut{position:absolute;left:50%;bottom:0;height:92%;width:auto;max-width:none;transform:translateX(-50%);z-index:2;transform-origin:50% 100%}
+.js .hero .cut{transform:translateX(-50%) scale(1.04)}
+.js .hero.in .cut{transform:translateX(-50%) scale(1);transition:transform 1.4s cubic-bezier(.16,1,.3,1) .15s}
+.hero-cap{position:absolute;left:var(--ml);bottom:28px;z-index:3;width:min(360px,calc(100% - 64px));padding:16px 20px;background:var(--capbg);border-radius:4px}
+.hero-cap h1{font:600 20px/28px var(--sans);color:var(--ink)}
+.hero-cap p{margin-top:4px;font:400 13px/20px var(--sans);color:var(--cap)}
+
+.sec{scroll-margin-top:var(--hh);padding:clamp(72px,8vw,120px) var(--mr) 0 var(--ml)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 32px;margin-bottom:24px}
+.st{font:600 24px/32px var(--sans);color:var(--ink)}
+.meta{display:flex;align-items:center;gap:24px;justify-self:end}
+.kw{font:400 13px/20px var(--sans);color:var(--cap)}
+.memo{margin-top:16px;max-width:920px;padding:16px 20px;background:var(--stone);border-radius:4px;font:400 14px/24px var(--sans);color:var(--ink)}
+
+.rows{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:16px;align-items:flex-start}
+.fr{position:relative;display:block;background:var(--stone);overflow:hidden;cursor:zoom-in}
+.row .fr{flex:var(--r) 1 0%;aspect-ratio:var(--r)}
+.fr img{width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
+.fr:hover img,.fr:focus-visible img{opacity:.88}
+.fr,.fr img{-webkit-user-drag:none;user-select:none}
+.play{position:absolute;left:10px;bottom:10px;width:28px;height:28px;border-radius:50%;background:var(--capbg);color:var(--ink);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.play svg{margin-left:2px}
+.nav-btn{position:absolute;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.08);opacity:0;transition:opacity .2s ease}
+.nav-btn[disabled]{opacity:0!important;pointer-events:none}
+
+.strip-wrap{position:relative;--sh:clamp(320px,56vh,600px)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 calc(-1*var(--mr)) 0 calc(-1*var(--ml));padding:0 var(--mr) 0 var(--ml);scroll-padding-left:var(--ml)}
+.strip::-webkit-scrollbar{display:none}
+.strip .fr{flex:0 0 auto;height:var(--sh);aspect-ratio:var(--r);scroll-snap-align:start}
+.strip.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.strip.drag .fr{cursor:grabbing}
+.strip-wrap .nav-btn{top:calc(var(--sh)/2 - 22px)}
+.strip-wrap .s-prev{left:12px}
+.strip-wrap .s-next{right:12px}
+.strip-wrap:hover .nav-btn,.strip-wrap .nav-btn:focus-visible{opacity:1}
+.strip-bar{position:relative;margin-top:16px;height:2px;background:var(--rule);overflow:hidden}
+.strip-bar i{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--ink)}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.pair-media{display:block;height:clamp(440px,64vh,688px);background:var(--editorial);overflow:hidden;cursor:zoom-in}
+.pair-media img{width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
+.pair-media:hover img,.pair-media:focus-visible img{opacity:.88}
+.pair.rev .pair-media{order:2}
+.story{padding:64px clamp(0px,3vw,56px) 0}
+.pair.rev .story{padding-left:0}
+.eh{font:600 24px/32px var(--sans)}
+.spec{margin-top:24px;display:grid;grid-template-columns:112px minmax(0,1fr);max-width:600px;border-top:1px solid var(--rule)}
+.spec dt,.spec dd{padding:12px 0;border-bottom:1px solid var(--rule)}
+.spec dt{font:400 13px/28px var(--sans);color:var(--muted)}
+.spec dd{font:400 18px/28px var(--sans)}
+.state{font:400 clamp(30px,3.2vw,44px)/1.3 var(--sans);color:var(--ink2);max-width:640px}
+.story .act{margin-top:16px;display:flex;gap:24px;align-items:center}
+
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--rule);padding-top:24px}
+.col h3{font:600 17px/24px var(--sans);margin-bottom:16px}
+.col dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px}
+.col dt{font:400 13px/28px var(--sans);color:var(--muted);white-space:nowrap}
+.col dd{font:400 16px/28px var(--sans)}
+
+.lb{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.985);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(12px,env(safe-area-inset-top,0px)) var(--mr) max(12px,env(safe-area-inset-bottom,0px)) var(--ml)}
+.lb-top,.lb-bot{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px}
+.lb-x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink);margin-right:-10px}
+.lb .nav-btn{top:50%;margin-top:-22px;opacity:1}
+.lb .lb-prev{left:var(--ml)}
+.lb .lb-next{right:var(--mr)}
+.lb-stage img{cursor:pointer}
+.lb-count{font:400 13px/20px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.lb-stage{display:flex;align-items:center;justify-content:center;height:100%;min-height:0;padding:8px 0;touch-action:pan-y}
+.lb-stage img,.lb-stage video{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:var(--stone)}
+.lb-cap{flex:1;text-align:center;font:400 13px/20px var(--sans);color:var(--cap)}
+.js .lb-stage>*{animation:fadein .28s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+@media (max-width:1050px){
+.nav{gap:24px}
+.tools{gap:16px}
+.pair-media{height:clamp(400px,56vh,560px)}
+.spec dd{font-size:16px}
+}
+@media (max-width:720px){
+:root{--hh:56px;--ml:max(16px,env(safe-area-inset-left,0px));--mr:max(16px,env(safe-area-inset-right,0px))}
+.hd{grid-template-columns:1fr auto}
+.nav{display:none}
+.hero{height:auto;min-height:0;max-height:none;aspect-ratio:3/4.2}
+.cut{height:auto;width:100%;max-width:460px}
+.hero-cap{left:16px;right:16px;bottom:16px;width:auto}
+.sh{grid-template-columns:minmax(0,1fr)}
+.meta{justify-self:start;flex-wrap:wrap;gap:4px 20px}
+.rows{display:block;columns:2;column-gap:8px}
+.row{display:contents}
+.row .fr{width:100%;margin-bottom:8px;break-inside:avoid}
+.strip-wrap{--sh:340px}
+.pair{grid-template-columns:minmax(0,1fr)}
+.pair.rev .pair-media{order:0}
+.pair-media{height:420px}
+.story,.pair.rev .story{padding:24px 0 0}
+.spec{grid-template-columns:84px minmax(0,1fr)}
+.cols{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media (hover:none){
+.nav-btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+.js .hero .cut,.js .hero.in .cut{transform:translateX(-50%);transition:none}
+.fr img,.pair-media img{transition:none}
+.js .lb-stage>*{animation:none}
+}
+
+</style>
+</head>
+<body>
+<header class="hd"><a class="logo" href="#p01" aria-label="처음으로"><img src="m/logo.png" alt="BASIC HOUSE" width="1200" height="146"></a>
+<nav class="nav" aria-label="장 이동"><a class="u-link" href="#p02" data-nav="overview">개요</a><a class="u-link" href="#p03" data-nav="lookbook">룩북</a><a class="u-link" href="#p07" data-nav="film">영상</a><a class="u-link" href="#p10" data-nav="seeding">시딩</a></nav>
+<div class="tools"><button type="button" class="text-link" id="memo-all" aria-expanded="false">참고 전체</button><span class="count"><b id="cur">01</b> / 12</span></div></header>
+<main>
+<section class="hero" id="p01" data-p data-nav="top" aria-label="표지">
+<div class="mast"><img src="m/logo.png" alt="BASIC HOUSE" width="1200" height="146"></div>
+<img class="cut" src="m/cover.webp" alt="@gap · GAP 2026 데님 스튜디오 호리존 · 배경 제거" width="1200" height="1600">
+<div class="hero-cap"><h1>BH 27SS 촬영 · 시딩 OT</h1><p>내부 참고용 · 외부 게재 금지</p></div>
+</section>
+<section class="sec" id="p02" data-p data-nav="overview" aria-labelledby="h-p02"><div class="pair">
+<a class="pair-media" href="m/p03-01.jpg" data-g="p02" data-i="0" aria-label="크게 보기 @arketofficial · ARKET 2026 니트 소매 · 손 디테일"><img src="m/p03-01.jpg" alt="@arketofficial · ARKET 2026 니트 소매 · 손 디테일" loading="lazy"></a>
+<div class="story"><h2 class="eh" id="h-p02">의뢰 개요</h2><dl class="spec"><dt>브랜드</dt><dd>베이직하우스 · 에센셜 SPA</dd><dt>시즌 주력</dt><dd>패키지 2팩 · 3팩 · 데님팬츠</dd><dt>PART 1</dt><dd>스튜디오 룩북 촬영 + 영상</dd><dt>PART 2</dt><dd>시딩</dd><dt>일정</dt><dd>1월 촬영 · 2월 시딩</dd></dl><div class="act"><button type="button" class="text-link memo-btn" aria-expanded="false" aria-controls="memo-p02">참고</button></div><div class="memo" id="memo-p02" hidden>수량 · 일정 · 예산은 OT 협의 후 확정</div></div></div></section>
+<section class="sec" id="p03" data-p data-nav="lookbook" aria-labelledby="h-p03"><div class="pair rev">
+<a class="pair-media" href="m/p03-02.jpg" data-g="p03" data-i="0" aria-label="크게 보기 @asket · ASKET SS26"><img src="m/p03-02.jpg" alt="@asket · ASKET SS26" loading="lazy"></a>
+<div class="story"><h2 class="state" id="h-p03">배경을 덜어낸 스튜디오, 스타일링이 주인공</h2><div class="act"><button type="button" class="text-link memo-btn" aria-expanded="false" aria-controls="memo-p03">참고</button></div><div class="memo" id="memo-p03" hidden>남녀 커플 컷 필수(유니섹스 아이템) · 스타일링은 쉽게, 셔츠 레이어드 활용</div></div></div></section>
+<section class="sec" id="p04" data-p data-nav="lookbook" aria-labelledby="h-p04"><div class="pair">
+<a class="pair-media" href="m/p05-05.jpg" data-g="p04" data-i="0" aria-label="크게 보기 @gap · 남녀 20대 · 데님 · 해변 · 아이 레벨"><img src="m/p05-05.jpg" alt="@gap · 남녀 20대 · 데님 · 해변 · 아이 레벨" loading="lazy"></a>
+<div class="story"><h2 class="eh" id="h-p04">촬영 산출물 · 사양</h2><dl class="spec"><dt>촬영</dt><dd>1월 · 스튜디오</dd><dt>착장</dt><dd>최소 15착장</dd><dt>모델</dt><dd>남녀 각 1명 · 커플 컷</dd><dt>스틸</dt><dd>전신 · 상반신 · 디테일</dd><dt>영상</dt><dd>룩북 영상 · 데님 특화영상</dd></dl><div class="act"><button type="button" class="text-link memo-btn" aria-expanded="false" aria-controls="memo-p04">참고</button></div><div class="memo" id="memo-p04" hidden>호리존 중심 스튜디오 · 재킷 없이. 사용처 자사몰 · 외부몰 상세 · 메타 광고 · 인스타그램, 모델 초상 · 2차 활용 범위와 기간 협의. 컷 수 · 영상 편수 · 일정은 에스팀 제안 후 확정</div></div></div></section>
+<section class="sec" id="p05" data-p data-nav="lookbook" aria-label="스튜디오 촬영 레퍼런스"><div class="sh"><h2 class="st">스튜디오 촬영 레퍼런스</h2><div class="meta"><p class="kw">무드 · 커플 컷 · 포즈</p><button type="button" class="text-link memo-btn" aria-expanded="false" aria-controls="memo-p05">참고</button></div></div><div class="rows"><div class="row"><a class="fr" href="m/p05-01.jpg" draggable="false" data-g="p05" data-i="0" style="--r:0.8889" aria-label="크게 보기 @gap · GAP 2026 데님 셋업 전신"><img src="m/p05-01.jpg" alt="@gap · GAP 2026 데님 셋업 전신" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p05-02.jpg" draggable="false" data-g="p05" data-i="1" style="--r:0.7500" aria-label="크게 보기 @gap · GAP 2026 브라운 데님 전신"><img src="m/p05-02.jpg" alt="@gap · GAP 2026 브라운 데님 전신" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p05-03.jpg" draggable="false" data-g="p05" data-i="2" style="--r:0.7500" aria-label="크게 보기 @gap · GAP 2026 화이트 티 · 데님"><img src="m/p05-03.jpg" alt="@gap · GAP 2026 화이트 티 · 데님" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p05-04.jpg" draggable="false" data-g="p05" data-i="3" style="--r:0.7500" aria-label="크게 보기 @gap · GAP 2026 니트 · 데님"><img src="m/p05-04.jpg" alt="@gap · GAP 2026 니트 · 데님" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p05-05.jpg" draggable="false" data-g="p05" data-i="4" style="--r:0.8889" aria-label="크게 보기 @gap · 남녀 20대 · 데님 · 해변 · 아이 레벨"><img src="m/p05-05.jpg" alt="@gap · 남녀 20대 · 데님 · 해변 · 아이 레벨" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p05-06.jpg" draggable="false" data-g="p05" data-i="5" style="--r:0.7500" aria-label="크게 보기 @gap · Gap × Awake NY · 남녀 · 데님 셋업 · 화이트 배경"><img src="m/p05-06.jpg" alt="@gap · Gap × Awake NY · 남녀 · 데님 셋업 · 화이트 배경" loading="lazy" decoding="async" draggable="false"></a></div><div class="row"><a class="fr" href="m/p05-07.jpg" draggable="false" data-g="p05" data-i="6" style="--r:0.6658" aria-label="크게 보기 @hm · 착석 · 스툴 · 화이트 티와 데님"><img src="m/p05-07.jpg" alt="@hm · 착석 · 스툴 · 화이트 티와 데님" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p05-08.jpg" draggable="false" data-g="p05" data-i="7" style="--r:0.6684" aria-label="크게 보기 @isaacawrda · 와이드 · 화이트 스튜디오"><img src="m/p05-08.jpg" alt="@isaacawrda · 와이드 · 화이트 스튜디오" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p05-09.jpg" draggable="false" data-g="p05" data-i="8" style="--r:0.8016" aria-label="크게 보기 @massimodutti · 착석 · 스툴 · 흑백"><img src="m/p05-09.jpg" alt="@massimodutti · 착석 · 스툴 · 흑백" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p05-10.jpg" draggable="false" data-g="p05" data-i="9" style="--r:0.7520" aria-label="크게 보기 @morjasshoes · 착석 · 스툴 · 크림 니트와 데님"><img src="m/p05-10.jpg" alt="@morjasshoes · 착석 · 스툴 · 크림 니트와 데님" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p05-11.jpg" draggable="false" data-g="p05" data-i="10" style="--r:0.7990" aria-label="크게 보기 @gray01 · 과감한 포즈 · 흑백 · 화이트 티 · 스툴 대각 포즈"><img src="m/p05-11.jpg" alt="@gray01 · 과감한 포즈 · 흑백 · 화이트 티 · 스툴 대각 포즈" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p05-12.jpg" draggable="false" data-g="p05" data-i="11" style="--r:0.8042" aria-label="크게 보기 @TailorsMind · 바닥 착석 · 베이지 맨투맨"><img src="m/p05-12.jpg" alt="@TailorsMind · 바닥 착석 · 베이지 맨투맨" loading="lazy" decoding="async" draggable="false"></a></div></div><div class="memo" id="memo-p05" hidden>심플 배경 스튜디오 · 커플 컷은 GAP 공식</div></section>
+<section class="sec" id="p06" data-p data-nav="lookbook" aria-label="스튜디오 촬영 레퍼런스"><div class="sh"><h2 class="st">스튜디오 촬영 레퍼런스</h2><div class="meta"><p class="kw">스타일링 · 디테일</p><button type="button" class="text-link memo-btn" aria-expanded="false" aria-controls="memo-p06">참고</button></div></div><div class="rows"><div class="row"><a class="fr" href="m/p06-01.jpg" draggable="false" data-g="p06" data-i="0" style="--r:0.8886" aria-label="크게 보기 FILIPPA K 2026 흑백 블레이저"><img src="m/p06-01.jpg" alt="FILIPPA K 2026 흑백 블레이저" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p06-02.jpg" draggable="false" data-g="p06" data-i="1" style="--r:0.7486" aria-label="크게 보기 FILIPPA K 2026 핀스트라이프 · 데님"><img src="m/p06-02.jpg" alt="FILIPPA K 2026 핀스트라이프 · 데님" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p06-03.jpg" draggable="false" data-g="p06" data-i="2" style="--r:0.8886" aria-label="크게 보기 @asket · ASKET 2026 화이트 티 클로즈업"><img src="m/p06-03.jpg" alt="@asket · ASKET 2026 화이트 티 클로즈업" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p06-04.jpg" draggable="false" data-g="p06" data-i="3" style="--r:0.7486" aria-label="크게 보기 @asket · ASKET 2026 화이트 셔츠 · 데님"><img src="m/p06-04.jpg" alt="@asket · ASKET 2026 화이트 셔츠 · 데님" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p06-05.jpg" draggable="false" data-g="p06" data-i="4" style="--r:0.8886" aria-label="크게 보기 LVIR 2026 그레이 니트 폴로"><img src="m/p06-05.jpg" alt="LVIR 2026 그레이 니트 폴로" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p06-06.jpg" draggable="false" data-g="p06" data-i="5" style="--r:0.7514" aria-label="크게 보기 LVIR 2026 화이트 셔츠 · 스튜디오"><img src="m/p06-06.jpg" alt="LVIR 2026 화이트 셔츠 · 스튜디오" loading="lazy" decoding="async" draggable="false"></a></div><div class="row"><a class="fr" href="m/p06-07.jpg" draggable="false" data-g="p06" data-i="6" style="--r:0.7494" aria-label="크게 보기 @kith · 정면 · 화이트 티와 데님 · 재킷 어깨에"><img src="m/p06-07.jpg" alt="@kith · 정면 · 화이트 티와 데님 · 재킷 어깨에" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p06-08.jpg" draggable="false" data-g="p06" data-i="7" style="--r:0.6684" aria-label="크게 보기 @maximillian1901 · 측면 · 화이트 티와 인디고 데님"><img src="m/p06-08.jpg" alt="@maximillian1901 · 측면 · 화이트 티와 인디고 데님" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p06-09.jpg" draggable="false" data-g="p06" data-i="8" style="--r:0.8000" aria-label="크게 보기 @atemporubato · 움직임 · 화이트 티와 화이트 데님"><img src="m/p06-09.jpg" alt="@atemporubato · 움직임 · 화이트 티와 화이트 데님" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p06-10.jpg" draggable="false" data-g="p06" data-i="9" style="--r:0.8000" aria-label="크게 보기 @zara · 상반신 · 화이트 티 · 팔짱"><img src="m/p06-10.jpg" alt="@zara · 상반신 · 화이트 티 · 팔짱" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p06-11.jpg" draggable="false" data-g="p06" data-i="10" style="--r:0.6658" aria-label="크게 보기 @diadmg4 · 디테일 크롭 · 맨투맨 어깨"><img src="m/p06-11.jpg" alt="@diadmg4 · 디테일 크롭 · 맨투맨 어깨" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p06-12.jpg" draggable="false" data-g="p06" data-i="11" style="--r:0.6709" aria-label="크게 보기 @tobiasdierl · 상반신 · 블루 맨투맨"><img src="m/p06-12.jpg" alt="@tobiasdierl · 상반신 · 블루 맨투맨" loading="lazy" decoding="async" draggable="false"></a></div></div><div class="memo" id="memo-p06" hidden>셔츠 레이어드 · 화이트 티와 데님 · 소재감 디테일</div></section>
+<section class="sec" id="p07" data-p data-nav="film" aria-label="룩북 영상 레퍼런스"><div class="sh"><h2 class="st">룩북 영상 레퍼런스</h2><div class="meta"><button type="button" class="text-link memo-btn" aria-expanded="false" aria-controls="memo-p07">참고</button></div></div><div class="strip-wrap"><div class="strip" tabindex="0" role="region" aria-label="룩북 영상"><a class="fr" href="m/p07-01.jpg" draggable="false" data-g="p07" data-i="0" style="--r:0.8030" aria-label="크게 보기 @cosstores · COS 런웨이 · 화이트 세트 · 남성 화이트 셋업 · 8초 · 영상"><img src="m/p07-01.jpg" alt="@cosstores · COS 런웨이 · 화이트 세트 · 남성 화이트 셋업 · 8초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-02.jpg" draggable="false" data-g="p07" data-i="1" style="--r:0.5636" aria-label="크게 보기 @cosstores · COS 남성 · 캐시미어 니트 · 그레이 스튜디오 · 11초 · 영상"><img src="m/p07-02.jpg" alt="@cosstores · COS 남성 · 캐시미어 니트 · 그레이 스튜디오 · 11초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-03.jpg" draggable="false" data-g="p07" data-i="2" style="--r:0.5636" aria-label="크게 보기 @cosstores · COS 남성 · 스트라이프 셔츠 · 창측광 스튜디오 · 21초 · 영상"><img src="m/p07-03.jpg" alt="@cosstores · COS 남성 · 스트라이프 셔츠 · 창측광 스튜디오 · 21초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-04.jpg" draggable="false" data-g="p07" data-i="3" style="--r:0.5636" aria-label="크게 보기 @cosstores · COS 남성 · 퍼널넥 재킷 · 그레이 스튜디오 · 10초 · 영상"><img src="m/p07-04.jpg" alt="@cosstores · COS 남성 · 퍼널넥 재킷 · 그레이 스튜디오 · 10초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-05.jpg" draggable="false" data-g="p07" data-i="4" style="--r:0.5636" aria-label="크게 보기 @cosstores · COS 남성 · 셔츠 2인 · 다크 스튜디오 · 15초 · 영상"><img src="m/p07-05.jpg" alt="@cosstores · COS 남성 · 셔츠 2인 · 다크 스튜디오 · 15초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-06.jpg" draggable="false" data-g="p07" data-i="5" style="--r:0.5636" aria-label="크게 보기 @cosstores · COS SS26 LOOK 02 · 레더 셔츠 · 화이트 스튜디오 · 8초 · 영상"><img src="m/p07-06.jpg" alt="@cosstores · COS SS26 LOOK 02 · 레더 셔츠 · 화이트 스튜디오 · 8초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-07.jpg" draggable="false" data-g="p07" data-i="6" style="--r:0.5636" aria-label="크게 보기 @cosstores · COS 남성 · 터틀넥 클로즈업 · 라이트 그레이 배경 · 15초 · 영상"><img src="m/p07-07.jpg" alt="@cosstores · COS 남성 · 터틀넥 클로즈업 · 라이트 그레이 배경 · 15초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-08.jpg" draggable="false" data-g="p07" data-i="7" style="--r:0.5636" aria-label="크게 보기 @cosstores · COS AW26 워드로브 · 화이트 몰딩 실내 · 니트 머플러 · 데님 · 19초 · 영상"><img src="m/p07-08.jpg" alt="@cosstores · COS AW26 워드로브 · 화이트 몰딩 실내 · 니트 머플러 · 데님 · 19초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-09.jpg" draggable="false" data-g="p07" data-i="8" style="--r:0.5606" aria-label="크게 보기 @cosstores · COS 남성 · 리넨 수트 · 베이지 배경 클로즈업 · 12초 · 영상"><img src="m/p07-09.jpg" alt="@cosstores · COS 남성 · 리넨 수트 · 베이지 배경 클로즈업 · 12초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-10.jpg" draggable="false" data-g="p07" data-i="9" style="--r:0.8758" aria-label="크게 보기 @cosstores · COS 런웨이 · 화이트 세트 · 크림 롱코트 · 8초 · 영상"><img src="m/p07-10.jpg" alt="@cosstores · COS 런웨이 · 화이트 세트 · 크림 롱코트 · 8초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-11.jpg" draggable="false" data-g="p07" data-i="10" style="--r:0.6364" aria-label="크게 보기 @cosstores · COS SS26 LOOK 10 · 리넨 트렌치 · 라이트 그레이 · 12초 · 영상"><img src="m/p07-11.jpg" alt="@cosstores · COS SS26 LOOK 10 · 리넨 트렌치 · 라이트 그레이 · 12초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-12.jpg" draggable="false" data-g="p07" data-i="11" style="--r:0.6364" aria-label="크게 보기 @cosstores · COS 여성 · 트렌치 칼라 클로즈업 · 그레이 배경 · 29초 · 영상"><img src="m/p07-12.jpg" alt="@cosstores · COS 여성 · 트렌치 칼라 클로즈업 · 그레이 배경 · 29초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-13.jpg" draggable="false" data-g="p07" data-i="12" style="--r:0.6364" aria-label="크게 보기 @cosstores · COS 여성 · 브라운 니트 원피스 · 그레이 스튜디오 · 7초 · 영상"><img src="m/p07-13.jpg" alt="@cosstores · COS 여성 · 브라운 니트 원피스 · 그레이 스튜디오 · 7초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-14.jpg" draggable="false" data-g="p07" data-i="13" style="--r:0.6364" aria-label="크게 보기 @cosstores · COS 여성 · 창측광 로프트 · 화이트 니트 · 10초 · 영상"><img src="m/p07-14.jpg" alt="@cosstores · COS 여성 · 창측광 로프트 · 화이트 니트 · 10초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-15.jpg" draggable="false" data-g="p07" data-i="14" style="--r:0.6364" aria-label="크게 보기 @cosstores · COS 여성 2인 · 그레이 니트 · 스튜디오 클로즈업 · 26초 · 영상"><img src="m/p07-15.jpg" alt="@cosstores · COS 여성 2인 · 그레이 니트 · 스튜디오 클로즈업 · 26초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-16.jpg" draggable="false" data-g="p07" data-i="15" style="--r:0.6364" aria-label="크게 보기 @revsolutn · COS 남성 · 레더 재킷 · 다크 실내 · 43초 · 영상"><img src="m/p07-16.jpg" alt="@revsolutn · COS 남성 · 레더 재킷 · 다크 실내 · 43초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p07-17.jpg" draggable="false" data-g="p07" data-i="16" style="--r:0.6333" aria-label="크게 보기 @cosstores · COS 패키지 · 손 연출 · 베이지 톤 · 29초 · 영상"><img src="m/p07-17.jpg" alt="@cosstores · COS 패키지 · 손 연출 · 베이지 톤 · 29초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a></div><button type="button" class="nav-btn s-prev" aria-label="이전"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="nav-btn s-next" aria-label="다음"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="strip-bar" aria-hidden="true"><i></i></div></div><div class="memo" id="memo-p07" hidden>룩북 영상은 스튜디오 워킹 · 클로즈업 숏폼 · COS 톤의 자연스러운 움직임 · 세로 9:16 중심</div></section>
+<section class="sec" id="p08" data-p data-nav="film" aria-label="데님 소재 · 디테일 영상"><div class="sh"><h2 class="st">데님 소재 · 디테일 영상</h2></div><div class="strip-wrap"><div class="strip" tabindex="0" role="region" aria-label="데님 소재 · 디테일 영상"><a class="fr" href="m/p08-02.jpg" draggable="false" data-g="p08" data-i="0" style="--r:0.5619" aria-label="크게 보기 @forever21 · 데님 재킷과 데님 · 16초 · 영상"><img src="m/p08-02.jpg" alt="@forever21 · 데님 재킷과 데님 · 16초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p08-03.jpg" draggable="false" data-g="p08" data-i="1" style="--r:0.5627" aria-label="크게 보기 @020724sailingda · ARKET · 더 뉴 데님 · 6초 · 영상"><img src="m/p08-03.jpg" alt="@020724sailingda · ARKET · 더 뉴 데님 · 6초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p08-04.jpg" draggable="false" data-g="p08" data-i="2" style="--r:0.5614" aria-label="크게 보기 @arketofficial · ARKET · 데님 클로즈업 · 6초 · 영상"><img src="m/p08-04.jpg" alt="@arketofficial · ARKET · 데님 클로즈업 · 6초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p08-05.jpg" draggable="false" data-g="p08" data-i="3" style="--r:0.5621" aria-label="크게 보기 포터리 · AW26 데님 에디토리얼 · 영상"><img src="m/p08-05.jpg" alt="포터리 · AW26 데님 에디토리얼 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p08-06.jpg" draggable="false" data-g="p08" data-i="4" style="--r:0.5620" aria-label="크게 보기 블루브릭 · 데님 스타일 소개 · 영상"><img src="m/p08-06.jpg" alt="블루브릭 · 데님 스타일 소개 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p08-07.jpg" draggable="false" data-g="p08" data-i="5" style="--r:0.5619" aria-label="크게 보기 블루브릭 · 같은 데님 키별 핏 비교 · 영상"><img src="m/p08-07.jpg" alt="블루브릭 · 같은 데님 키별 핏 비교 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p08-01.jpg" draggable="false" data-g="p08" data-i="6" style="--r:1.4298" aria-label="크게 보기 @bradleycreditdp · 데님 원단과 원사 · 3초 · 영상"><img src="m/p08-01.jpg" alt="@bradleycreditdp · 데님 원단과 원사 · 3초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p08-08.jpg" draggable="false" data-g="p08" data-i="7" style="--r:1.1846" aria-label="크게 보기 @jacobbryanhale · 데님 재킷 · 6초 · 영상"><img src="m/p08-08.jpg" alt="@jacobbryanhale · 데님 재킷 · 6초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a></div><button type="button" class="nav-btn s-prev" aria-label="이전"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="nav-btn s-next" aria-label="다음"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="strip-bar" aria-hidden="true"><i></i></div></div></section>
+<section class="sec" id="p09" data-p data-nav="film" aria-label="데님 핏 영상"><div class="sh"><h2 class="st">데님 핏 영상</h2><div class="meta"><p class="kw">핏 · 뒤태 · 포켓</p><button type="button" class="text-link memo-btn" aria-expanded="false" aria-controls="memo-p09">참고</button></div></div><div class="strip-wrap"><div class="strip" tabindex="0" role="region" aria-label="데님 핏 영상"><a class="fr" href="m/p09-01.jpg" draggable="false" data-g="p09" data-i="0" style="--r:0.5627" aria-label="크게 보기 @jules · 남성 스트레이트 진 · 스튜디오 워킹 · 10초 · 영상"><img src="m/p09-01.jpg" alt="@jules · 남성 스트레이트 진 · 스튜디오 워킹 · 10초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p09-02.jpg" draggable="false" data-g="p09" data-i="1" style="--r:0.5627" aria-label="크게 보기 @wrangler · 하이라이즈 와이드 핏 설명 · 22초 · 영상"><img src="m/p09-02.jpg" alt="@wrangler · 하이라이즈 와이드 핏 설명 · 22초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p09-03.jpg" draggable="false" data-g="p09" data-i="2" style="--r:0.7104" aria-label="크게 보기 @mytheresa_com · 남성 와이드 진 워킹 · 9초 · 영상"><img src="m/p09-03.jpg" alt="@mytheresa_com · 남성 와이드 진 워킹 · 9초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p09-04.jpg" draggable="false" data-g="p09" data-i="3" style="--r:0.7104" aria-label="크게 보기 @jcrew · 데님 뒤태 핏 클로즈업 · 8초 · 영상"><img src="m/p09-04.jpg" alt="@jcrew · 데님 뒤태 핏 클로즈업 · 8초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p09-05.jpg" draggable="false" data-g="p09" data-i="4" style="--r:0.7079" aria-label="크게 보기 @reissfashion · 데님 셋업 · 포켓 클로즈업 · 9초 · 영상"><img src="m/p09-05.jpg" alt="@reissfashion · 데님 셋업 · 포켓 클로즈업 · 9초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p09-06.jpg" draggable="false" data-g="p09" data-i="5" style="--r:0.7104" aria-label="크게 보기 @madewell · 다크 데님 뒷포켓 · 7초 · 영상"><img src="m/p09-06.jpg" alt="@madewell · 다크 데님 뒷포켓 · 7초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p09-07.jpg" draggable="false" data-g="p09" data-i="6" style="--r:0.7104" aria-label="크게 보기 @jcrew · 핏별 데님 라인업 · 14초 · 영상"><img src="m/p09-07.jpg" alt="@jcrew · 핏별 데님 라인업 · 14초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p09-08.jpg" draggable="false" data-g="p09" data-i="7" style="--r:0.7079" aria-label="크게 보기 @ofiless · 2인 데님 핏 비교 · 5초 · 영상"><img src="m/p09-08.jpg" alt="@ofiless · 2인 데님 핏 비교 · 5초 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a></div><button type="button" class="nav-btn s-prev" aria-label="이전"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="nav-btn s-next" aria-label="다음"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="strip-bar" aria-hidden="true"><i></i></div></div><div class="memo" id="memo-p09" hidden>핏별 전신과 뒤태 · 포켓 클로즈업 · 원단 재질감</div></section>
+<section class="sec" id="p10" data-p data-nav="seeding" aria-label="시딩 운영안"><div class="sh"><h2 class="st">시딩 운영안</h2><div class="meta"><button type="button" class="text-link memo-btn" aria-expanded="false" aria-controls="memo-p10">참고</button></div></div><div class="cols"><div class="col"><h3>일반</h3><dl><dt>규모(월)</dt><dd>10-15명</dd><dt>콘텐츠</dt><dd>피드 착장 컷</dd><dt>협찬</dt><dd>무가 · 유가</dd></dl></div><div class="col"><h3>릴스</h3><dl><dt>규모(월)</dt><dd>1-5명</dd><dt>콘텐츠</dt><dd>데님 리뷰 릴스</dd><dt>협찬</dt><dd>유가</dd></dl></div><div class="col"><h3>공통</h3><dl><dt>인물</dt><dd>20대-30대 중후반 일상형 · 여성 · 커플 포함</dd><dt>기간</dt><dd>연간 상시 진행 예정 (무신사 무진장 연 2회 포커스)</dd></dl></div></div><div class="memo" id="memo-p10" hidden>얼굴 노출 필수 아님 · 배경은 계단 · 벽 · 책장 정도, 서촌 · 북촌 선호(성수 카페형 배경 제외) · 상업적 워딩 제외 · 광고 · 협찬 표시 준수(무가 포함) · 월 단위 선정 · 출고 · 게시 · 점검(제품은 BH 협찬 출고) · 리포트는 월간 게시 수 · 도달 · 저장 · 공유, 반응 상위 1-2건은 파트너십 광고 활용(2차 활용 동의). 인플루언서 후보 · 월 운영 일정 · 리포트 양식은 에스팀 제안 요청</div></section>
+<section class="sec" id="p11" data-p data-nav="seeding" aria-label="시딩 레퍼런스"><div class="sh"><h2 class="st">시딩 레퍼런스</h2><div class="meta"><p class="kw">데님 리뷰 릴스 · 일상 착용 컷</p><button type="button" class="text-link memo-btn" aria-expanded="false" aria-controls="memo-p11">참고</button></div></div><div class="rows"><div class="row"><a class="fr" href="m/p11-01.jpg" draggable="false" data-g="p11" data-i="0" style="--r:0.5627" aria-label="크게 보기 인스타그램 데님 리뷰 릴스 표지 2026. 1. 20"><img src="m/p11-01.jpg" alt="인스타그램 데님 리뷰 릴스 표지 2026. 1. 20" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p11-02.jpg" draggable="false" data-g="p11" data-i="1" style="--r:0.5627" aria-label="크게 보기 인스타그램 데님 리뷰 릴스 표지 2026. 8. 31"><img src="m/p11-02.jpg" alt="인스타그램 데님 리뷰 릴스 표지 2026. 8. 31" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p11-03.jpg" draggable="false" data-g="p11" data-i="2" style="--r:0.5627" aria-label="크게 보기 인스타그램 데님 리뷰 릴스 영상 2026. 7. 16"><img src="m/p11-03.jpg" alt="인스타그램 데님 리뷰 릴스 영상 2026. 7. 16" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p11-04.jpg" draggable="false" data-g="p11" data-i="3" style="--r:0.5627" aria-label="크게 보기 인스타그램 데님 리뷰 릴스 영상 2026. 8. 20"><img src="m/p11-04.jpg" alt="인스타그램 데님 리뷰 릴스 영상 2026. 8. 20" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p11-05.jpg" draggable="false" data-g="p11" data-i="4" style="--r:0.5627" aria-label="크게 보기 인스타그램 데님 리뷰 릴스 2026. 9. 24 · 영상"><img src="m/p11-05.jpg" alt="인스타그램 데님 리뷰 릴스 2026. 9. 24 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p11-06.jpg" draggable="false" data-g="p11" data-i="5" style="--r:0.5627" aria-label="크게 보기 인스타그램 데님 리뷰 릴스 2026. 7. 8 · 영상"><img src="m/p11-06.jpg" alt="인스타그램 데님 리뷰 릴스 2026. 7. 8 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p11-07.jpg" draggable="false" data-g="p11" data-i="6" style="--r:0.5627" aria-label="크게 보기 인스타그램 데님 리뷰 릴스 2026. 8. 15 · 영상"><img src="m/p11-07.jpg" alt="인스타그램 데님 리뷰 릴스 2026. 8. 15 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><a class="fr" href="m/p11-08.jpg" draggable="false" data-g="p11" data-i="7" style="--r:0.5627" aria-label="크게 보기 인스타그램 데님 리뷰 릴스 2026. 9. 30 · 영상"><img src="m/p11-08.jpg" alt="인스타그램 데님 리뷰 릴스 2026. 9. 30 · 영상" loading="lazy" decoding="async" draggable="false"><span class="play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a></div><div class="row"><a class="fr" href="m/p11-09.jpg" draggable="false" data-g="p11" data-i="8" style="--r:0.5651" aria-label="크게 보기 PREF 시딩 · 벤치 착석 컷"><img src="m/p11-09.jpg" alt="PREF 시딩 · 벤치 착석 컷" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p11-10.jpg" draggable="false" data-g="p11" data-i="9" style="--r:0.5619" aria-label="크게 보기 MUSINSA STANDARD 시딩 · 엘리베이터 미러 셀피"><img src="m/p11-10.jpg" alt="MUSINSA STANDARD 시딩 · 엘리베이터 미러 셀피" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p11-11.jpg" draggable="false" data-g="p11" data-i="10" style="--r:0.5651" aria-label="크게 보기 JOYGRYSON 시딩 · 옐로 니트 · 계단 착석 컷"><img src="m/p11-11.jpg" alt="JOYGRYSON 시딩 · 옐로 니트 · 계단 착석 컷" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p11-12.jpg" draggable="false" data-g="p11" data-i="11" style="--r:0.5651" aria-label="크게 보기 BRISA 시딩 · 그레이 블루종 · 벽돌 벽 전신"><img src="m/p11-12.jpg" alt="BRISA 시딩 · 그레이 블루종 · 벽돌 벽 전신" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p11-13.jpg" draggable="false" data-g="p11" data-i="12" style="--r:0.7524" aria-label="크게 보기 포터리 시딩 · @stutterboy"><img src="m/p11-13.jpg" alt="포터리 시딩 · @stutterboy" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p11-14.jpg" draggable="false" data-g="p11" data-i="13" style="--r:0.7524" aria-label="크게 보기 지오다노 시딩 · @leehwan_"><img src="m/p11-14.jpg" alt="지오다노 시딩 · @leehwan_" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p11-15.jpg" draggable="false" data-g="p11" data-i="14" style="--r:0.8000" aria-label="크게 보기 던스트 시딩 · @chaaemonie"><img src="m/p11-15.jpg" alt="던스트 시딩 · @chaaemonie" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p11-16.jpg" draggable="false" data-g="p11" data-i="15" style="--r:0.7968" aria-label="크게 보기 에잇세컨즈 시딩 · @jsk__u"><img src="m/p11-16.jpg" alt="에잇세컨즈 시딩 · @jsk__u" loading="lazy" decoding="async" draggable="false"></a></div></div><div class="memo" id="memo-p11" hidden>윗줄 데님 리뷰 릴스(체형 고민형 · 핏 정보형 · 착용 후기), 아랫줄 브랜드 시딩 컷(벤치 · 계단 · 벽 배경, 미러 셀피). 워딩은 상업적 표현과 유행 축약어 제외, 정제된 표현</div></section>
+<section class="sec" id="p12" data-p data-nav="seeding" aria-label="시딩 사례"><div class="sh"><h2 class="st">시딩 사례</h2><div class="meta"><p class="kw">마인드브릿지 EQL 팝업 · 방문 인플루언서 25인 · 에스팀 협업</p><button type="button" class="text-link memo-btn" aria-expanded="false" aria-controls="memo-p12">참고</button></div></div><div class="rows"><div class="row"><a class="fr" href="m/p12-01.jpg" draggable="false" data-g="p12" data-i="0" style="--r:0.7018" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @parkseokrnin · 모델"><img src="m/p12-01.jpg" alt="EQL 팝업 방문 인플루언서 @parkseokrnin · 모델" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-02.jpg" draggable="false" data-g="p12" data-i="1" style="--r:0.7018" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @youjustcallmejun · 모델"><img src="m/p12-02.jpg" alt="EQL 팝업 방문 인플루언서 @youjustcallmejun · 모델" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-03.jpg" draggable="false" data-g="p12" data-i="2" style="--r:0.7123" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @mmm.ticket · 모델"><img src="m/p12-03.jpg" alt="EQL 팝업 방문 인플루언서 @mmm.ticket · 모델" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-04.jpg" draggable="false" data-g="p12" data-i="3" style="--r:0.7018" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @thisishesieveryday · 모델"><img src="m/p12-04.jpg" alt="EQL 팝업 방문 인플루언서 @thisishesieveryday · 모델" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-05.jpg" draggable="false" data-g="p12" data-i="4" style="--r:0.7404" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @d0ngj00n · 모델"><img src="m/p12-05.jpg" alt="EQL 팝업 방문 인플루언서 @d0ngj00n · 모델" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-06.jpg" draggable="false" data-g="p12" data-i="5" style="--r:0.7123" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @ps.perfext · 아카데미"><img src="m/p12-06.jpg" alt="EQL 팝업 방문 인플루언서 @ps.perfext · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-07.jpg" draggable="false" data-g="p12" data-i="6" style="--r:0.7193" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @tommytyk · 아카데미"><img src="m/p12-07.jpg" alt="EQL 팝업 방문 인플루언서 @tommytyk · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-08.jpg" draggable="false" data-g="p12" data-i="7" style="--r:1.1789" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @t.lv_dlj · 아카데미"><img src="m/p12-08.jpg" alt="EQL 팝업 방문 인플루언서 @t.lv_dlj · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-09.jpg" draggable="false" data-g="p12" data-i="8" style="--r:0.7076" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @we_are_happy_forever_ · 아카데미"><img src="m/p12-09.jpg" alt="EQL 팝업 방문 인플루언서 @we_are_happy_forever_ · 아카데미" loading="lazy" decoding="async" draggable="false"></a></div><div class="row"><a class="fr" href="m/p12-10.jpg" draggable="false" data-g="p12" data-i="9" style="--r:0.7220" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @yuusang_ · 아카데미"><img src="m/p12-10.jpg" alt="EQL 팝업 방문 인플루언서 @yuusang_ · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-11.jpg" draggable="false" data-g="p12" data-i="10" style="--r:0.7184" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @kozzx_ · 아카데미"><img src="m/p12-11.jpg" alt="EQL 팝업 방문 인플루언서 @kozzx_ · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-12.jpg" draggable="false" data-g="p12" data-i="11" style="--r:0.7726" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @bosngheo · 아카데미"><img src="m/p12-12.jpg" alt="EQL 팝업 방문 인플루언서 @bosngheo · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-13.jpg" draggable="false" data-g="p12" data-i="12" style="--r:0.7112" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @mxnx__ii · 아카데미"><img src="m/p12-13.jpg" alt="EQL 팝업 방문 인플루언서 @mxnx__ii · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-14.jpg" draggable="false" data-g="p12" data-i="13" style="--r:0.7112" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @dooongjun_ · 아카데미"><img src="m/p12-14.jpg" alt="EQL 팝업 방문 인플루언서 @dooongjun_ · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-15.jpg" draggable="false" data-g="p12" data-i="14" style="--r:0.7076" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @7i_6ix · 아카데미"><img src="m/p12-15.jpg" alt="EQL 팝업 방문 인플루언서 @7i_6ix · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-16.jpg" draggable="false" data-g="p12" data-i="15" style="--r:1.2960" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @sungnhyun · 아카데미"><img src="m/p12-16.jpg" alt="EQL 팝업 방문 인플루언서 @sungnhyun · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-17.jpg" draggable="false" data-g="p12" data-i="16" style="--r:0.7087" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @lyughc · 아카데미"><img src="m/p12-17.jpg" alt="EQL 팝업 방문 인플루언서 @lyughc · 아카데미" loading="lazy" decoding="async" draggable="false"></a></div><div class="row"><a class="fr" href="m/p12-18.jpg" draggable="false" data-g="p12" data-i="17" style="--r:0.7087" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @noir__kim · 아카데미"><img src="m/p12-18.jpg" alt="EQL 팝업 방문 인플루언서 @noir__kim · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-19.jpg" draggable="false" data-g="p12" data-i="18" style="--r:0.7087" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @do_lee.h · 아카데미"><img src="m/p12-19.jpg" alt="EQL 팝업 방문 인플루언서 @do_lee.h · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-20.jpg" draggable="false" data-g="p12" data-i="19" style="--r:0.7205" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @doyeon5832 · 아카데미"><img src="m/p12-20.jpg" alt="EQL 팝업 방문 인플루언서 @doyeon5832 · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-21.jpg" draggable="false" data-g="p12" data-i="20" style="--r:0.7008" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @levikbane · 아카데미"><img src="m/p12-21.jpg" alt="EQL 팝업 방문 인플루언서 @levikbane · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-22.jpg" draggable="false" data-g="p12" data-i="21" style="--r:0.7087" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @seungyeee · 아카데미"><img src="m/p12-22.jpg" alt="EQL 팝업 방문 인플루언서 @seungyeee · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-23.jpg" draggable="false" data-g="p12" data-i="22" style="--r:0.7205" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @jeexxng · 아카데미"><img src="m/p12-23.jpg" alt="EQL 팝업 방문 인플루언서 @jeexxng · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-24.jpg" draggable="false" data-g="p12" data-i="23" style="--r:0.7087" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @wan_gue · 아카데미"><img src="m/p12-24.jpg" alt="EQL 팝업 방문 인플루언서 @wan_gue · 아카데미" loading="lazy" decoding="async" draggable="false"></a><a class="fr" href="m/p12-25.jpg" draggable="false" data-g="p12" data-i="24" style="--r:1.2126" aria-label="크게 보기 EQL 팝업 방문 인플루언서 @sondongxn · 아카데미"><img src="m/p12-25.jpg" alt="EQL 팝업 방문 인플루언서 @sondongxn · 아카데미" loading="lazy" decoding="async" draggable="false"></a></div></div><div class="memo" id="memo-p12" hidden>27SS 진행 시 여성 · 커플 인물 포함(당시 마인드브릿지 남성만 진행)</div></section>
+</main>
+<div class="lb" role="dialog" aria-modal="true" aria-label="크게 보기" hidden><div class="lb-top"><span class="lb-count"></span><button type="button" class="lb-x lb-close" aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div><div class="lb-stage"></div><div class="lb-bot"><p class="lb-cap"></p></div><button type="button" class="nav-btn lb-prev" aria-label="이전"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="nav-btn lb-next" aria-label="다음"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+<script type="application/json" id="lb-data">{"p02": [{"s": "m/p03-01.jpg", "v": null, "a": "@arketofficial · ARKET 2026 니트 소매 · 손 디테일", "c": "@arketofficial"}], "p03": [{"s": "m/p03-02.jpg", "v": null, "a": "@asket · ASKET SS26", "c": "@asket"}], "p04": [{"s": "m/p05-05.jpg", "v": null, "a": "@gap · 남녀 20대 · 데님 · 해변 · 아이 레벨", "c": "@gap"}], "p05": [{"s": "m/p05-01.jpg", "v": null, "a": "@gap · GAP 2026 데님 셋업 전신", "c": "@gap"}, {"s": "m/p05-02.jpg", "v": null, "a": "@gap · GAP 2026 브라운 데님 전신", "c": "@gap"}, {"s": "m/p05-03.jpg", "v": null, "a": "@gap · GAP 2026 화이트 티 · 데님", "c": "@gap"}, {"s": "m/p05-04.jpg", "v": null, "a": "@gap · GAP 2026 니트 · 데님", "c": "@gap"}, {"s": "m/p05-05.jpg", "v": null, "a": "@gap · 남녀 20대 · 데님 · 해변 · 아이 레벨", "c": "@gap"}, {"s": "m/p05-06.jpg", "v": null, "a": "@gap · Gap × Awake NY · 남녀 · 데님 셋업 · 화이트 배경", "c": "@gap"}, {"s": "m/p05-07.jpg", "v": null, "a": "@hm · 착석 · 스툴 · 화이트 티와 데님", "c": "@hm"}, {"s": "m/p05-08.jpg", "v": null, "a": "@isaacawrda · 와이드 · 화이트 스튜디오", "c": "@isaacawrda"}, {"s": "m/p05-09.jpg", "v": null, "a": "@massimodutti · 착석 · 스툴 · 흑백", "c": "@massimodutti"}, {"s": "m/p05-10.jpg", "v": null, "a": "@morjasshoes · 착석 · 스툴 · 크림 니트와 데님", "c": "@morjasshoes"}, {"s": "m/p05-11.jpg", "v": null, "a": "@gray01 · 과감한 포즈 · 흑백 · 화이트 티 · 스툴 대각 포즈", "c": "@gray01"}, {"s": "m/p05-12.jpg", "v": null, "a": "@TailorsMind · 바닥 착석 · 베이지 맨투맨", "c": "@TailorsMind"}], "p06": [{"s": "m/p06-01.jpg", "v": null, "a": "FILIPPA K 2026 흑백 블레이저", "c": "FILIPPA K 2026"}, {"s": "m/p06-02.jpg", "v": null, "a": "FILIPPA K 2026 핀스트라이프 · 데님", "c": "FILIPPA K 2026"}, {"s": "m/p06-03.jpg", "v": null, "a": "@asket · ASKET 2026 화이트 티 클로즈업", "c": "@asket"}, {"s": "m/p06-04.jpg", "v": null, "a": "@asket · ASKET 2026 화이트 셔츠 · 데님", "c": "@asket"}, {"s": "m/p06-05.jpg", "v": null, "a": "LVIR 2026 그레이 니트 폴로", "c": "LVIR 2026"}, {"s": "m/p06-06.jpg", "v": null, "a": "LVIR 2026 화이트 셔츠 · 스튜디오", "c": "LVIR 2026"}, {"s": "m/p06-07.jpg", "v": null, "a": "@kith · 정면 · 화이트 티와 데님 · 재킷 어깨에", "c": "@kith"}, {"s": "m/p06-08.jpg", "v": null, "a": "@maximillian1901 · 측면 · 화이트 티와 인디고 데님", "c": "@maximillian1901"}, {"s": "m/p06-09.jpg", "v": null, "a": "@atemporubato · 움직임 · 화이트 티와 화이트 데님", "c": "@atemporubato"}, {"s": "m/p06-10.jpg", "v": null, "a": "@zara · 상반신 · 화이트 티 · 팔짱", "c": "@zara"}, {"s": "m/p06-11.jpg", "v": null, "a": "@diadmg4 · 디테일 크롭 · 맨투맨 어깨", "c": "@diadmg4"}, {"s": "m/p06-12.jpg", "v": null, "a": "@tobiasdierl · 상반신 · 블루 맨투맨", "c": "@tobiasdierl"}], "p07": [{"s": "m/p07-01.jpg", "v": "m/p07-01.mp4", "a": "@cosstores · COS 런웨이 · 화이트 세트 · 남성 화이트 셋업 · 8초 · 영상", "c": "@cosstores"}, {"s": "m/p07-02.jpg", "v": "m/p07-02.mp4", "a": "@cosstores · COS 남성 · 캐시미어 니트 · 그레이 스튜디오 · 11초 · 영상", "c": "@cosstores"}, {"s": "m/p07-03.jpg", "v": "m/p07-03.mp4", "a": "@cosstores · COS 남성 · 스트라이프 셔츠 · 창측광 스튜디오 · 21초 · 영상", "c": "@cosstores"}, {"s": "m/p07-04.jpg", "v": "m/p07-04.mp4", "a": "@cosstores · COS 남성 · 퍼널넥 재킷 · 그레이 스튜디오 · 10초 · 영상", "c": "@cosstores"}, {"s": "m/p07-05.jpg", "v": "m/p07-05.mp4", "a": "@cosstores · COS 남성 · 셔츠 2인 · 다크 스튜디오 · 15초 · 영상", "c": "@cosstores"}, {"s": "m/p07-06.jpg", "v": "m/p07-06.mp4", "a": "@cosstores · COS SS26 LOOK 02 · 레더 셔츠 · 화이트 스튜디오 · 8초 · 영상", "c": "@cosstores"}, {"s": "m/p07-07.jpg", "v": "m/p07-07.mp4", "a": "@cosstores · COS 남성 · 터틀넥 클로즈업 · 라이트 그레이 배경 · 15초 · 영상", "c": "@cosstores"}, {"s": "m/p07-08.jpg", "v": "m/p07-08.mp4", "a": "@cosstores · COS AW26 워드로브 · 화이트 몰딩 실내 · 니트 머플러 · 데님 · 19초 · 영상", "c": "@cosstores"}, {"s": "m/p07-09.jpg", "v": "m/p07-09.mp4", "a": "@cosstores · COS 남성 · 리넨 수트 · 베이지 배경 클로즈업 · 12초 · 영상", "c": "@cosstores"}, {"s": "m/p07-10.jpg", "v": "m/p07-10.mp4", "a": "@cosstores · COS 런웨이 · 화이트 세트 · 크림 롱코트 · 8초 · 영상", "c": "@cosstores"}, {"s": "m/p07-11.jpg", "v": "m/p07-11.mp4", "a": "@cosstores · COS SS26 LOOK 10 · 리넨 트렌치 · 라이트 그레이 · 12초 · 영상", "c": "@cosstores"}, {"s": "m/p07-12.jpg", "v": "m/p07-12.mp4", "a": "@cosstores · COS 여성 · 트렌치 칼라 클로즈업 · 그레이 배경 · 29초 · 영상", "c": "@cosstores"}, {"s": "m/p07-13.jpg", "v": "m/p07-13.mp4", "a": "@cosstores · COS 여성 · 브라운 니트 원피스 · 그레이 스튜디오 · 7초 · 영상", "c": "@cosstores"}, {"s": "m/p07-14.jpg", "v": "m/p07-14.mp4", "a": "@cosstores · COS 여성 · 창측광 로프트 · 화이트 니트 · 10초 · 영상", "c": "@cosstores"}, {"s": "m/p07-15.jpg", "v": "m/p07-15.mp4", "a": "@cosstores · COS 여성 2인 · 그레이 니트 · 스튜디오 클로즈업 · 26초 · 영상", "c": "@cosstores"}, {"s": "m/p07-16.jpg", "v": "m/p07-16.mp4", "a": "@revsolutn · COS 남성 · 레더 재킷 · 다크 실내 · 43초 · 영상", "c": "@revsolutn"}, {"s": "m/p07-17.jpg", "v": "m/p07-17.mp4", "a": "@cosstores · COS 패키지 · 손 연출 · 베이지 톤 · 29초 · 영상", "c": "@cosstores"}], "p08": [{"s": "m/p08-02.jpg", "v": "m/p08-02.mp4", "a": "@forever21 · 데님 재킷과 데님 · 16초 · 영상", "c": "@forever21"}, {"s": "m/p08-03.jpg", "v": "m/p08-03.mp4", "a": "@020724sailingda · ARKET · 더 뉴 데님 · 6초 · 영상", "c": "@020724sailingda"}, {"s": "m/p08-04.jpg", "v": "m/p08-04.mp4", "a": "@arketofficial · ARKET · 데님 클로즈업 · 6초 · 영상", "c": "@arketofficial"}, {"s": "m/p08-05.jpg", "v": "m/p08-05.mp4", "a": "포터리 · AW26 데님 에디토리얼 · 영상", "c": "포터리"}, {"s": "m/p08-06.jpg", "v": "m/p08-06.mp4", "a": "블루브릭 · 데님 스타일 소개 · 영상", "c": "블루브릭"}, {"s": "m/p08-07.jpg", "v": "m/p08-07.mp4", "a": "블루브릭 · 같은 데님 키별 핏 비교 · 영상", "c": "블루브릭"}, {"s": "m/p08-01.jpg", "v": "m/p08-01.mp4", "a": "@bradleycreditdp · 데님 원단과 원사 · 3초 · 영상", "c": "@bradleycreditdp"}, {"s": "m/p08-08.jpg", "v": "m/p08-08.mp4", "a": "@jacobbryanhale · 데님 재킷 · 6초 · 영상", "c": "@jacobbryanhale"}], "p09": [{"s": "m/p09-01.jpg", "v": "m/p09-01.mp4", "a": "@jules · 남성 스트레이트 진 · 스튜디오 워킹 · 10초 · 영상", "c": "@jules"}, {"s": "m/p09-02.jpg", "v": "m/p09-02.mp4", "a": "@wrangler · 하이라이즈 와이드 핏 설명 · 22초 · 영상", "c": "@wrangler"}, {"s": "m/p09-03.jpg", "v": "m/p09-03.mp4", "a": "@mytheresa_com · 남성 와이드 진 워킹 · 9초 · 영상", "c": "@mytheresa_com"}, {"s": "m/p09-04.jpg", "v": "m/p09-04.mp4", "a": "@jcrew · 데님 뒤태 핏 클로즈업 · 8초 · 영상", "c": "@jcrew"}, {"s": "m/p09-05.jpg", "v": "m/p09-05.mp4", "a": "@reissfashion · 데님 셋업 · 포켓 클로즈업 · 9초 · 영상", "c": "@reissfashion"}, {"s": "m/p09-06.jpg", "v": "m/p09-06.mp4", "a": "@madewell · 다크 데님 뒷포켓 · 7초 · 영상", "c": "@madewell"}, {"s": "m/p09-07.jpg", "v": "m/p09-07.mp4", "a": "@jcrew · 핏별 데님 라인업 · 14초 · 영상", "c": "@jcrew"}, {"s": "m/p09-08.jpg", "v": "m/p09-08.mp4", "a": "@ofiless · 2인 데님 핏 비교 · 5초 · 영상", "c": "@ofiless"}], "p11": [{"s": "m/p11-01.jpg", "v": null, "a": "인스타그램 데님 리뷰 릴스 표지 2026. 1. 20", "c": "인스타그램 데님 리뷰 릴스 2026"}, {"s": "m/p11-02.jpg", "v": null, "a": "인스타그램 데님 리뷰 릴스 표지 2026. 8. 31", "c": "인스타그램 데님 리뷰 릴스 2026"}, {"s": "m/p11-03.jpg", "v": "m/p11-03.mp4", "a": "인스타그램 데님 리뷰 릴스 영상 2026. 7. 16", "c": "인스타그램 데님 리뷰 릴스 2026"}, {"s": "m/p11-04.jpg", "v": "m/p11-04.mp4", "a": "인스타그램 데님 리뷰 릴스 영상 2026. 8. 20", "c": "인스타그램 데님 리뷰 릴스 2026"}, {"s": "m/p11-05.jpg", "v": "m/p11-05.mp4", "a": "인스타그램 데님 리뷰 릴스 2026. 9. 24 · 영상", "c": "인스타그램 데님 리뷰 릴스 2026"}, {"s": "m/p11-06.jpg", "v": "m/p11-06.mp4", "a": "인스타그램 데님 리뷰 릴스 2026. 7. 8 · 영상", "c": "인스타그램 데님 리뷰 릴스 2026"}, {"s": "m/p11-07.jpg", "v": "m/p11-07.mp4", "a": "인스타그램 데님 리뷰 릴스 2026. 8. 15 · 영상", "c": "인스타그램 데님 리뷰 릴스 2026"}, {"s": "m/p11-08.jpg", "v": "m/p11-08.mp4", "a": "인스타그램 데님 리뷰 릴스 2026. 9. 30 · 영상", "c": "인스타그램 데님 리뷰 릴스 2026"}, {"s": "m/p11-09.jpg", "v": null, "a": "PREF 시딩 · 벤치 착석 컷", "c": "PREF"}, {"s": "m/p11-10.jpg", "v": null, "a": "MUSINSA STANDARD 시딩 · 엘리베이터 미러 셀피", "c": "MUSINSA STANDARD"}, {"s": "m/p11-11.jpg", "v": null, "a": "JOYGRYSON 시딩 · 옐로 니트 · 계단 착석 컷", "c": "JOYGRYSON"}, {"s": "m/p11-12.jpg", "v": null, "a": "BRISA 시딩 · 그레이 블루종 · 벽돌 벽 전신", "c": "BRISA"}, {"s": "m/p11-13.jpg", "v": null, "a": "포터리 시딩 · @stutterboy", "c": "포터리 · @stutterboy"}, {"s": "m/p11-14.jpg", "v": null, "a": "지오다노 시딩 · @leehwan_", "c": "지오다노 · @leehwan_"}, {"s": "m/p11-15.jpg", "v": null, "a": "던스트 시딩 · @chaaemonie", "c": "던스트 · @chaaemonie"}, {"s": "m/p11-16.jpg", "v": null, "a": "에잇세컨즈 시딩 · @jsk__u", "c": "에잇세컨즈 · @jsk__u"}], "p12": [{"s": "m/p12-01.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @parkseokrnin · 모델", "c": "@parkseokrnin"}, {"s": "m/p12-02.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @youjustcallmejun · 모델", "c": "@youjustcallmejun"}, {"s": "m/p12-03.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @mmm.ticket · 모델", "c": "@mmm.ticket"}, {"s": "m/p12-04.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @thisishesieveryday · 모델", "c": "@thisishesieveryday"}, {"s": "m/p12-05.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @d0ngj00n · 모델", "c": "@d0ngj00n"}, {"s": "m/p12-06.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @ps.perfext · 아카데미", "c": "@ps.perfext"}, {"s": "m/p12-07.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @tommytyk · 아카데미", "c": "@tommytyk"}, {"s": "m/p12-08.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @t.lv_dlj · 아카데미", "c": "@t.lv_dlj"}, {"s": "m/p12-09.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @we_are_happy_forever_ · 아카데미", "c": "@we_are_happy_forever_"}, {"s": "m/p12-10.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @yuusang_ · 아카데미", "c": "@yuusang_"}, {"s": "m/p12-11.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @kozzx_ · 아카데미", "c": "@kozzx_"}, {"s": "m/p12-12.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @bosngheo · 아카데미", "c": "@bosngheo"}, {"s": "m/p12-13.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @mxnx__ii · 아카데미", "c": "@mxnx__ii"}, {"s": "m/p12-14.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @dooongjun_ · 아카데미", "c": "@dooongjun_"}, {"s": "m/p12-15.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @7i_6ix · 아카데미", "c": "@7i_6ix"}, {"s": "m/p12-16.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @sungnhyun · 아카데미", "c": "@sungnhyun"}, {"s": "m/p12-17.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @lyughc · 아카데미", "c": "@lyughc"}, {"s": "m/p12-18.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @noir__kim · 아카데미", "c": "@noir__kim"}, {"s": "m/p12-19.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @do_lee.h · 아카데미", "c": "@do_lee.h"}, {"s": "m/p12-20.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @doyeon5832 · 아카데미", "c": "@doyeon5832"}, {"s": "m/p12-21.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @levikbane · 아카데미", "c": "@levikbane"}, {"s": "m/p12-22.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @seungyeee · 아카데미", "c": "@seungyeee"}, {"s": "m/p12-23.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @jeexxng · 아카데미", "c": "@jeexxng"}, {"s": "m/p12-24.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @wan_gue · 아카데미", "c": "@wan_gue"}, {"s": "m/p12-25.jpg", "v": null, "a": "EQL 팝업 방문 인플루언서 @sondongxn · 아카데미", "c": "@sondongxn"}]}</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const behave=reduce?'auto':'smooth';
+document.documentElement.classList.add('js');
+const hero=$('.hero');
+requestAnimationFrame(()=>{if(hero)hero.classList.add('in');});
+const hd=$('.hd');
+const onScroll=()=>{hd.classList.toggle('is-scrolled',window.scrollY>8);};
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+const secs=$$('[data-p]');
+const total=secs.length;
+const cur=$('#cur');
+const navs=$$('.nav a');
+let idx=0;
+const setIdx=i=>{
+  idx=i;
+  cur.textContent=String(i+1).padStart(2,'0');
+  const g=secs[i].dataset.nav;
+  navs.forEach(a=>a.classList.toggle('on',a.dataset.nav===g));
+};
+const secObserver=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){setIdx(secs.indexOf(e.target));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>secObserver.observe(s));
+
+const memoBtns=$$('.memo-btn');
+const setMemo=(b,open)=>{
+  const m=document.getElementById(b.getAttribute('aria-controls'));
+  if(!m)return;
+  m.hidden=!open;
+  b.setAttribute('aria-expanded',String(open));
+};
+memoBtns.forEach(b=>b.addEventListener('click',()=>setMemo(b,b.getAttribute('aria-expanded')!=='true')));
+const allBtn=$('#memo-all');
+allBtn.addEventListener('click',()=>{
+  const open=allBtn.getAttribute('aria-expanded')!=='true';
+  memoBtns.forEach(b=>setMemo(b,open));
+  allBtn.setAttribute('aria-expanded',String(open));
+});
+
+$$('.strip-wrap').forEach(w=>{
+  const s=$('.strip',w);
+  const prev=$('.s-prev',w),next=$('.s-next',w),bar=$('.strip-bar i',w);
+  const update=()=>{
+    const max=s.scrollWidth-s.clientWidth;
+    prev.disabled=s.scrollLeft<=2;
+    next.disabled=s.scrollLeft>=max-2;
+    const wr=Math.min(1,s.clientWidth/Math.max(1,s.scrollWidth));
+    bar.style.width=(wr*100)+'%';
+    bar.style.left=(max>0?(s.scrollLeft/max)*(1-wr)*100:0)+'%';
+  };
+  const go=d=>{s.scrollBy({left:d*Math.max(240,s.clientWidth*0.8),behavior:behave});};
+  prev.addEventListener('click',()=>go(-1));
+  next.addEventListener('click',()=>go(1));
+  s.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();go(1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();go(-1);}
+  });
+  let down=false,moved=false,sx=0,sl=0;
+  s.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;sx=e.clientX;sl=s.scrollLeft;});
+  window.addEventListener('pointermove',e=>{
+    if(!down)return;
+    const dx=e.clientX-sx;
+    if(!moved&&Math.abs(dx)>6){moved=true;s.classList.add('drag');}
+    if(moved)s.scrollLeft=sl-dx;
+  });
+  window.addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved)s.classList.remove('drag');});
+  s.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+  s.addEventListener('dragstart',e=>e.preventDefault());
+  s.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
+  window.addEventListener('resize',update,{passive:true});
+  update();
+});
+
+let data={};
+try{data=JSON.parse($('#lb-data').textContent);}catch(err){data={};}
+const lb=$('.lb');
+const stage=$('.lb-stage');
+const lbCount=$('.lb-count');
+const lbCap=$('.lb-cap');
+let g=null,i=0,lastFocus=null;
+const show=()=>{
+  const list=data[g]||[];
+  const it=list[i];
+  if(!it)return;
+  stage.textContent='';
+  let el;
+  if(it.v){
+    el=document.createElement('video');
+    el.src=it.v;el.poster=it.s;el.controls=true;el.playsInline=true;el.preload='auto';
+    stage.appendChild(el);
+    const p=el.play();
+    if(p&&p.catch){p.catch(()=>{el.muted=true;const q=el.play();if(q&&q.catch)q.catch(()=>{});});}
+  }else{
+    el=document.createElement('img');
+    el.src=it.s;el.alt=it.a;
+    stage.appendChild(el);
+  }
+  lbCount.textContent=String(i+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+  lbCap.textContent=it.c||it.a;
+};
+const openLb=(gid,k,from)=>{
+  if(!data[gid])return;
+  g=gid;i=k;lastFocus=from;
+  lb.hidden=false;
+  document.body.style.overflow='hidden';
+  show();
+  $('.lb-close').focus({preventScroll:true});
+};
+const closeLb=()=>{
+  const v=$('video',stage);
+  if(v){v.pause();v.removeAttribute('src');v.load();}
+  stage.textContent='';
+  lb.hidden=true;
+  document.body.style.overflow='';
+  if(lastFocus)lastFocus.focus({preventScroll:true});
+};
+const move=d=>{const n=(data[g]||[]).length;if(!n)return;i=(i+d+n)%n;show();};
+$$('.fr,.pair-media').forEach(f=>f.addEventListener('click',e=>{e.preventDefault();openLb(f.dataset.g,Number(f.dataset.i),f);}));
+$('.lb-close').addEventListener('click',closeLb);
+$('.lb-prev').addEventListener('click',()=>move(-1));
+$('.lb-next').addEventListener('click',()=>move(1));
+let x0=null,swipeT=0;
+const justSwiped=()=>performance.now()-swipeT<450;
+lb.addEventListener('click',e=>{if(justSwiped())return;if(e.target===lb||e.target===stage)closeLb();});
+stage.addEventListener('pointerdown',e=>{x0=e.clientX;});
+stage.addEventListener('pointerup',e=>{
+  if(x0===null)return;
+  const dx=e.clientX-x0;x0=null;
+  if(Math.abs(dx)>40&&e.target.tagName!=='VIDEO'){swipeT=performance.now();move(dx<0?1:-1);}
+});
+stage.addEventListener('click',e=>{
+  if(justSwiped()||e.target.tagName!=='IMG')return;
+  const r=e.target.getBoundingClientRect();
+  move(e.clientX<r.left+r.width*0.3?-1:1);
+});
+
+window.addEventListener('keydown',e=>{
+  if(!lb.hidden){
+    if(e.key==='Escape'){closeLb();}
+    else if(e.key==='ArrowRight'){e.preventDefault();move(1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}
+    return;
+  }
+  if(e.target.closest&&e.target.closest('input,textarea,select,video'))return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();
+    const n=Math.max(0,Math.min(total-1,idx+(e.key==='ArrowRight'?1:-1)));
+    secs[n].scrollIntoView({behavior:behave,block:'start'});
+  }
+});
+}
+
+</script>
+</body>
+</html>
