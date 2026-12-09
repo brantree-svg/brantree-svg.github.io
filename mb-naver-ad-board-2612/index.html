@@ -1,0 +1,81 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>네이버 상품광고 메타 캐러셀 소재 보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--ink:#121110;--mute:#77736C;--line:#E4E1DC;--bg:#fff}
+*{box-sizing:border-box;letter-spacing:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;line-height:1.55;word-break:keep-all}
+.wrap{padding:32px 32px 80px;max-width:1920px;margin:0 auto}
+h1{font-size:28px;font-weight:700;margin:0 0 20px}
+dl.sum{display:grid;grid-template-columns:120px 1fr;gap:6px 16px;margin:0 0 28px;max-width:960px}
+dl.sum dt{color:var(--mute);font-size:12px}dl.sum dd{margin:0;overflow-wrap:anywhere}
+a{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .grp{display:flex;gap:4px}
+button{font:inherit;font-size:12px;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:5px 10px;cursor:pointer;border-radius:0}
+button.on,button.pri{background:var(--ink);color:#fff}
+button.cp{border-color:var(--line);padding:2px 8px;font-size:11px}
+.jump{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+.jump a{font-size:12px;text-decoration:none;border:1px solid var(--line);padding:3px 8px}
+.camp{border-top:2px solid var(--ink);margin-top:36px;padding-top:14px}
+.ch{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ch h2{font-size:15px;margin:0;font-weight:700}
+.meta{color:var(--mute);font-size:12px;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:28px}
+.fields dt{font-size:12px;color:var(--mute);margin-top:12px;display:flex;gap:8px;align-items:center}
+.fields dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.card img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;cursor:zoom-in;background:#f3f3f3}
+.card .cn{font-size:11px;color:var(--mute);margin-top:4px;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.cards.flat{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+#lb{position:fixed;inset:0;background:rgba(18,17,16,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:9}
+#lb img{max-height:86vh;max-width:92vw}
+#lb .acts{display:flex;gap:8px}#lb button{background:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;font-size:12px;display:none;z-index:10}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.wrap{padding:20px 16px 60px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}dl.sum{grid-template-columns:90px 1fr}}
+</style></head><body><div class="wrap">
+<h1>네이버 상품광고 메타 캐러셀 소재 보드</h1>
+<dl class="sum">
+<dt>구성</dt><dd>캠페인 6 · 소재 6개(캐러셀) · 카드 36장 · 1080x1350</dd>
+<dt>구분</dt><dd>여성 4 · 남성 2</dd>
+<dt>여성 랜딩</dt><dd><a href="https://brand.naver.com/mindbridge/shoppingstory/detail?id=5003189789&page=1" target="_blank">스타일링 공개 | 인플들의 겨울 아우터 데일리룩 WOMEN</a></dd>
+<dt>남성 랜딩</dt><dd><a href="https://brand.naver.com/mindbridge/shoppingstory/detail?id=5003189844&page=1" target="_blank">스타일링 공개 | 박의찬의 겨울 아우터 데일리룩 MEN</a></dd>
+</dl>
+<div class="bar"><div class="grp" id="view"><button data-v="c" class="on">캠페인별 6</button><button data-v="f">카드별 36</button></div>
+<div class="grp" id="flt"><button data-f="A" class="on">전체</button><button data-f="W">여성</button><button data-f="M">남성</button></div>
+<button class="pri" id="all">전체 zip 다운로드</button><div class="jump" id="jump"></div></div>
+<div id="main"></div></div>
+<div id="lb"><img alt=""><div class="acts"><button id="lbd">원본 다운로드</button><button id="lbc">닫기</button></div></div><div class="toast" id="t"></div>
+<script>
+const D=[{"code": "M1JK8202", "g": "W", "name": "하이넥 시어링 퍼 집업 자켓", "ig": "@mmang_xxi · @dananakick · @leehwan_", "adname": "MB_네이버상품광고_M1JK8202_캐러셀", "body": "스타일링 공개\n인플들의 겨울 아우터 데일리룩\n\n목선까지 감싸는,\n시어링 퍼 집업 자켓.\n엉덩이 위로 떨어지는 짧은 기장이라\n미니스커트에도, 와이드 데님에도 잘 어울려요.\n\n■ 하이넥 시어링 퍼 집업 자켓\n■ 아이보리 · 그레이 2color\n\n네이버 쇼핑스토리에서\n인플루언서 스타일링을 확인해보세요.", "head": "하이넥 시어링 퍼 집업 자켓", "desc": "스타일링 공개 WOMEN", "cta": "쇼핑하기", "url": "https://brand.naver.com/mindbridge/shoppingstory/detail?id=5003189789&page=1", "imgs": ["M1JK8202_01.jpg", "M1JK8202_02.jpg", "M1JK8202_03.jpg", "M1JK8202_04.jpg", "M1JK8202_05.jpg", "M1JK8202_06.jpg"]}, {"code": "M1JP7202", "g": "W", "name": "코듀로이 카라 퀼팅 점퍼", "ig": "@sofainbed", "adname": "MB_네이버상품광고_M1JP7202_캐러셀", "body": "스타일링 공개\n인플들의 겨울 아우터 데일리룩\n\n코듀로이 카라를 더한,\n퀼팅 점퍼.\n다이아몬드 퀼팅 점퍼라\n니트 위에 걸치기 좋아요.\n\n■ 코듀로이 카라 퀼팅 점퍼\n■ 라이트베이지 · 2color\n\n네이버 쇼핑스토리에서\n인플루언서 스타일링을 확인해보세요.", "head": "코듀로이 카라 퀼팅 점퍼", "desc": "스타일링 공개 WOMEN", "cta": "쇼핑하기", "url": "https://brand.naver.com/mindbridge/shoppingstory/detail?id=5003189789&page=1", "imgs": ["M1JP7202_01.jpg", "M1JP7202_02.jpg", "M1JP7202_03.jpg", "M1JP7202_04.jpg", "M1JP7202_05.jpg", "M1JP7202_06.jpg"]}, {"code": "M1JK8205", "g": "W", "name": "리버시블 스웨이드 무스탕 자켓", "ig": "@leehwan_", "adname": "MB_네이버상품광고_M1JK8205_캐러셀", "body": "스타일링 공개\n인플들의 겨울 아우터 데일리룩\n\n뒤집어 입는,\n스웨이드 퍼 무스탕.\n스웨이드 면을 겉으로 입으면\n퍼 칼라가 포인트가 돼요.\n\n■ 리버시블 스웨이드 무스탕 자켓\n■ 베이지 · 2color\n\n네이버 쇼핑스토리에서\n인플루언서 스타일링을 확인해보세요.", "head": "리버시블 스웨이드 무스탕 자켓", "desc": "스타일링 공개 WOMEN", "cta": "쇼핑하기", "url": "https://brand.naver.com/mindbridge/shoppingstory/detail?id=5003189789&page=1", "imgs": ["M1JK8205_01.jpg", "M1JK8205_02.jpg", "M1JK8205_03.jpg", "M1JK8205_04.jpg", "M1JK8205_05.jpg", "M1JK8205_06.jpg"]}, {"code": "M1JK8207", "g": "W", "name": "하이넥 버클 퍼 코트", "ig": "@leehwan_", "adname": "MB_네이버상품광고_M1JK8207_캐러셀", "body": "스타일링 공개\n인플들의 겨울 아우터 데일리룩\n\n버클 하나로 여미는,\n하이넥 퍼 코트.\n스탠드 칼라를 버클로 여며서\n목선이 정돈돼 보여요.\n\n■ 하이넥 버클 퍼 코트\n■ 그레이 · 2color\n\n네이버 쇼핑스토리에서\n인플루언서 스타일링을 확인해보세요.", "head": "하이넥 버클 퍼 코트", "desc": "스타일링 공개 WOMEN", "cta": "쇼핑하기", "url": "https://brand.naver.com/mindbridge/shoppingstory/detail?id=5003189789&page=1", "imgs": ["M1JK8207_01.jpg", "M1JK8207_02.jpg", "M1JK8207_03.jpg", "M1JK8207_04.jpg", "M1JK8207_05.jpg", "M1JK8207_06.jpg"]}, {"code": "M1JP81A1", "g": "M", "name": "숏 패딩 점퍼", "ig": "@ruripark", "adname": "MB_네이버상품광고_M1JP81A1_캐러셀", "body": "스타일링 공개\n박의찬의 겨울 아우터 데일리룩\n\n허리선에서 끝나는,\n숏 패딩 점퍼.\n숏 기장이라\n와이드 팬츠 핏이 그대로 보여요.\n\n■ 숏 패딩 점퍼\n■ 라이트그레이 · 3color\n\n네이버 쇼핑스토리에서\n@ruripark 스타일링을 확인해보세요.", "head": "숏 패딩 점퍼", "desc": "스타일링 공개 MEN", "cta": "쇼핑하기", "url": "https://brand.naver.com/mindbridge/shoppingstory/detail?id=5003189844&page=1", "imgs": ["M1JP81A1_01.jpg", "M1JP81A1_02.jpg", "M1JP81A1_03.jpg", "M1JP81A1_04.jpg", "M1JP81A1_05.jpg", "M1JP81A1_06.jpg"]}, {"code": "M1JP81A2", "g": "M", "name": "숏 패딩 후드 점퍼", "ig": "@ruripark", "adname": "MB_네이버상품광고_M1JP81A2_캐러셀", "body": "스타일링 공개\n박의찬의 겨울 아우터 데일리룩\n\n후드까지 갖춘,\n블랙 숏 패딩 점퍼.\n블랙 와이드 팬츠로 톤을 맞추면\n출근룩으로도 단정해요.\n\n■ 숏 패딩 후드 점퍼\n■ 블랙 · 3color\n\n네이버 쇼핑스토리에서\n@ruripark 스타일링을 확인해보세요.", "head": "숏 패딩 후드 점퍼", "desc": "스타일링 공개 MEN", "cta": "쇼핑하기", "url": "https://brand.naver.com/mindbridge/shoppingstory/detail?id=5003189844&page=1", "imgs": ["M1JP81A2_01.jpg", "M1JP81A2_02.jpg", "M1JP81A2_03.jpg", "M1JP81A2_04.jpg", "M1JP81A2_05.jpg", "M1JP81A2_06.jpg"]}];let V='c',F='A';
+const $=s=>document.querySelector(s);const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const enc=s=>esc(s).replace(/"/g,'&quot;').replace(/\n/g,'&#10;');
+function cp(t){navigator.clipboard.writeText(t).then(()=>{const e=$('#t');e.textContent='복사됨';e.style.display='block';setTimeout(()=>e.style.display='none',1000)})}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvOf(list){const h=['캠페인','소재명','카드','이미지','기본 텍스트','헤드라인','설명','CTA','URL'];const r=[h];list.forEach(d=>d.imgs.forEach((f,i)=>r.push([d.code,d.adname,i+1,f,d.body,d.head,d.desc,d.cta,d.url])));return '﻿'+r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+async function zip(list,name){const z=new JSZip();for(const d of list){const fo=z.folder(d.code+'_'+d.name);for(const f of d.imgs){fo.file(f,await fetch(f).then(r=>r.blob()))}fo.file('_광고문구_'+d.code+'.txt','소재명\n'+d.adname+'\n\n기본 텍스트\n'+d.body+'\n\n헤드라인\n'+d.head+'\n\n설명\n'+d.desc+'\n\nCTA\n'+d.cta+'\n\nURL\n'+d.url+'\n')}z.file('소재매핑표.csv',csvOf(list));dl(await z.generateAsync({type:'blob'}),name)}
+function list(){return D.filter(d=>F==='A'||d.g===F)}
+function render(){const L=list();$('#jump').style.display=V==='c'?'flex':'none';$('#jump').innerHTML=L.map(d=>`<a href="#c-${d.code}">${d.code} ${esc(d.name)}</a>`).join('');
+if(V==='f'){$('#main').innerHTML='<div class="cards flat" style="margin-top:24px">'+L.flatMap(d=>d.imgs.map((f,i)=>`<div class="card"><img src="${f}" alt="${d.code} ${i+1}" data-f="${f}" loading="lazy"><div class="cn"><span>${f}</span><span>${d.g==='W'?'여성':'남성'}</span></div></div>`)).join('')+'</div>';return}
+$('#main').innerHTML=L.map(d=>`<section class="camp" id="c-${d.code}"><div class="ch"><h2>${d.code} ${esc(d.name)} <button class="cp" data-copy="${enc(d.adname)}">소재명 복사</button></h2><button data-zip="${d.code}">zip 다운로드</button></div>
+<div class="meta">${d.g==='W'?'여성':'남성'} · 캐러셀 카드 ${d.imgs.length}장 · ${esc(d.ig)}</div><div class="grid"><dl class="fields">
+<dt>소재명 <button class="cp" data-copy="${enc(d.adname)}">복사</button></dt><dd>${esc(d.adname)}</dd>
+<dt>기본 텍스트 <button class="cp" data-copy="${enc(d.body)}">복사</button></dt><dd>${esc(d.body)}</dd>
+<dt>헤드라인 <button class="cp" data-copy="${enc(d.head)}">복사</button></dt><dd>${esc(d.head)}</dd>
+<div class="two"><div><dt>설명</dt><dd>${esc(d.desc)}</dd></div><div><dt>CTA</dt><dd>${d.cta}</dd></div></div>
+<dt>URL <button class="cp" data-copy="${enc(d.url)}">복사</button></dt><dd><a href="${d.url}" target="_blank">${esc(d.url)}</a></dd></dl>
+<div class="cards">${d.imgs.map((f,i)=>`<div class="card"><img src="${f}" alt="${d.code} 카드 ${i+1}" data-f="${f}" loading="lazy"><div class="cn"><span>카드 ${i+1}</span></div></div>`).join('')}</div></div></section>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('button,img');if(!b)return;
+if(b.dataset.copy!==undefined)cp(b.dataset.copy);
+if(b.dataset.v){V=b.dataset.v;document.querySelectorAll('#view button').forEach(x=>x.classList.toggle('on',x===b));render()}
+if(b.dataset.f&&b.tagName==='BUTTON'){F=b.dataset.f;document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x===b));render()}
+if(b.dataset.zip){const d=D.find(x=>x.code===b.dataset.zip);b.textContent='생성 중';zip([d],'MB_네이버상품광고_'+d.code+'.zip').then(()=>b.textContent='zip 다운로드')}
+if(b.id==='all'){b.textContent='생성 중';zip(list(),'MB_네이버상품광고_메타캐러셀_'+(F==='A'?'전체':F==='W'?'여성':'남성')+'.zip').then(()=>b.textContent='전체 zip 다운로드')}
+if(b.tagName==='IMG'&&b.dataset.f){$('#lb img').src=b.dataset.f;$('#lb').dataset.f=b.dataset.f;$('#lb').style.display='flex'}
+if(b.id==='lbc')$('#lb').style.display='none';
+if(b.id==='lbd'){const f=$('#lb').dataset.f;fetch(f).then(r=>r.blob()).then(x=>dl(x,f))}});
+render();
+</script></body></html>
