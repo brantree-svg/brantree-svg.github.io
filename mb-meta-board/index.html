@@ -1,5 +1,18 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 .card.car{grid-column:1/-1}
+.slider{max-width:420px;display:flex;flex-direction:column;gap:10px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:4px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.slide .thumb{display:block;width:100%;padding:0;border:0;background:none}
+.slide .thumb img{display:block;width:100%;height:auto}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots .dot{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
+.dots .dot.on{background:var(--strong)}
+.snav{display:flex;align-items:center;gap:8px}
+.snav .pos{min-width:56px;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.snav .dl{margin-left:auto}
+.snav .btn:disabled{opacity:.35;cursor:default}
 .sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .sheet{display:flex;flex-direction:column;gap:6px;min-width:0}
 .sheet .thumb{position:relative}
@@ -244,16 +257,29 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   function carCard(set){
     const r0 = set[0]; const c = el("article","card car");
-    const sh = el("div","sheets"); sh.setAttribute("aria-label","캐러셀 " + set.length + "장");
+    const sl = el("div","slider"); sl.setAttribute("aria-label","캐러셀 " + set.length + "장");
+    const tr = el("div","track");
     set.forEach((r,i) => {
-      const s = el("div","sheet");
+      const s = el("div","slide");
       const a = el("button","thumb"); a.type="button"; a.setAttribute("aria-label", `확대 ${i+1}/${set.length} ${r.name || ""}`);
-      const im = new Image(); im.src = r.image; im.alt = r.name || ""; im.loading = "lazy";
-      a.append(im, el("span","cnt",`${i+1}/${set.length}`)); a.addEventListener("click", () => openLb(r, set, i));
-      const ft = el("div","sfoot"); ft.append(el("span","no",String(i+1).padStart(2,"0")), dlBtn(r));
-      s.append(a, ft); sh.append(s);
+      const im = new Image(); im.src = r.image; im.alt = r.name || ""; im.loading = i ? "lazy" : "eager";
+      a.append(im); a.addEventListener("click", () => openLb(r, set, i));
+      s.append(a); tr.append(s);
     });
-    c.append(sh);
+    const nav = el("div","snav");
+    const pv = el("button","btn","이전"); pv.type="button";
+    const pos = el("span","pos",`1 / ${set.length}`);
+    const nx = el("button","btn","다음"); nx.type="button";
+    const dots = el("div","dots"); set.forEach((_,i) => { const d = el("button","dot" + (i ? "" : " on")); d.type="button"; d.setAttribute("aria-label", `${i+1}번째 장`); d.addEventListener("click", () => go(i)); dots.append(d); });
+    const dl = el("button","btn dl","이 장 다운로드"); dl.type="button";
+    let idx = 0;
+    const go = i => { idx = Math.max(0, Math.min(set.length-1, i)); tr.scrollTo({left: idx * tr.clientWidth, behavior:"smooth"}); };
+    const upd = () => { idx = Math.round(tr.scrollLeft / Math.max(1,tr.clientWidth)); pos.textContent = `${idx+1} / ${set.length}`; [...dots.children].forEach((d,k) => d.classList.toggle("on", k === idx)); pv.disabled = idx === 0; nx.disabled = idx === set.length-1; };
+    tr.addEventListener("scroll", () => { clearTimeout(tr._t); tr._t = setTimeout(upd, 60); });
+    pv.addEventListener("click", () => go(idx-1)); nx.addEventListener("click", () => go(idx+1));
+    dl.addEventListener("click", () => saveImage(set[idx]));
+    nav.append(pv, pos, nx, dl);
+    sl.append(tr, dots, nav); c.append(sl); setTimeout(upd, 0);
     const tags = el("div","tags"); [r0.channel, `캐러셀 ${set.length}장`, "4:5"].forEach(t => tags.append(el("span","tag",t))); c.append(tags);
     const body = el("div","carbody"); const L = el("div","col"), R = el("div","col");
     L.append(field("소재명", r0.set, {b:true}), field(`기본 텍스트 (${set.length}장 공통)`, r0.text), field("CTA", r0.cta, {copy:false}), field("랜딩 URL", r0.url));
