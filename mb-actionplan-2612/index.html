@@ -547,7 +547,7 @@ function renderSheet(t){
  const fr=(t.fu&&t.fu.rows)||[];
  const rows=t.rows.map((r,i)=>`<div class="r"><div class="t">${fr.includes(i)?'<em class="fu-t">후속</em>':''}${r.g?`<small>${E(r.g)}</small>`:''}${E(r.t)}</div><div class="d">${E(r.p)}</div><div class="d">${E(r.q)}</div><div class="d"><b style="color:#111">${E(r.x)}</b></div>${r.n?`<div class="n">${E(r.n)}</div>`:''}</div>`).join('');
  const su=t.sum, rng=(a,b)=>a&&b&&a!==b?a+' - '+b:(a||b||'미정');
- const SI=t.slotimg||[], NS=Math.min(7,Math.max((t.refimg||[]).length,SI.length)), GP=['s1','w2','s1','s1','l1'];
+ const SI=t.slotimg||[], NS=SI.filter(im=>im&&img(im.k)).length, GP=['s1','w2','s1','s1','l1'];
  const YT=t.yt||[], PG=t.pages||[], YO=YT.length+PG.length;
  const slot=i=>{const n=String(i+1+YO).padStart(2,'0'), im=SI[i]; if(im&&img(im.k)){const r=im.w/im.h; return `<figure class="${r>=1.3?'w2':'s1'}" data-k="${im.k}" data-c="${E(im.c||'')}"><div class="ph" style="aspect-ratio:${im.w}/${im.h}"><img alt="${E(im.c||'')}" src="${img(im.k)}"></div><figcaption><b>${n}</b><span>${E(im.c||'레퍼런스 이미지')}</span></figcaption></figure>`}
   return `<figure class="slot ${GP[i%5]}"><div class="ph"></div><figcaption><b>${n}</b><span>레퍼런스 이미지</span></figcaption></figure>`};
