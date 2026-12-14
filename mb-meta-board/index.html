@@ -63,6 +63,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:16px}
 .dayhead h2{font-size:18px;font-weight:700;margin:0;font-variant-numeric:tabular-nums}
 .dayhead .meta{color:var(--muted);font-size:12px}
+.dayhead .period{display:inline-flex;align-items:baseline;gap:8px;padding:4px 10px;border:1px solid var(--strong);border-radius:4px;font-size:14px;font-variant-numeric:tabular-nums}
+.dayhead .period .pk{font-size:12px;color:var(--muted)}
+.dayhead .period strong{font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 24px}
 .card{display:flex;flex-direction:column;gap:10px;min-width:0}
 .card.new .thumb{outline:2px solid var(--strong);outline-offset:-2px}
@@ -370,6 +373,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     const sec = el("section","day"); sec.id = "d-"+d;
     const h = el("div","dayhead");
     h.append(el("h2",null,fmtDay(d)));
+    { const ps = [...new Set(items.map(r => r.period || (r.start && r.end ? `${r.start}-${r.end}` : "")).filter(Boolean))]; if (ps.length){ const pe = el("span","period"); pe.append(el("span","pk","광고 게시기간"), el("strong",null,ps.join(" / "))); h.append(pe); } }
     if (isGrouped(items)){
       const groups = new Map(); items.forEach(r => { const k = r.grp || "기타"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
       h.append(el("span","meta",`광고 캠페인 ${new Set(items.flatMap(r => (r.camps||[]).map(c=>c.code))).size}개 · 소재 ${unitCount(items)}종`));
