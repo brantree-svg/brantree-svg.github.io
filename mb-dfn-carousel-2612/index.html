@@ -75,6 +75,7 @@ h1{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px;font-weight:
 .di b{display:block;color:var(--ink);font-weight:600;font-size:12px}
 a.di:hover{border-color:#0095f6}
 .dbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;background:var(--panel)}
+.capx{margin-top:8px}.capx summary{font-size:15px;font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}.capx summary::-webkit-details-marker{display:none}.capx summary::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}.capx[open] summary::after{transform:rotate(-135deg) translateY(-1px)}.capx .box{margin-top:6px}
 </style>
 
 </head><body><main class="band">
@@ -115,12 +116,14 @@ a.di:hover{border-color:#0095f6}
     <h2>다운로드</h2>
     <p class="sub" id="dlNote">가공용 원본 리소스</p>
     <div id="dl"></div>
-    <h2>캡션 예시</h2>
-    <div class="box">
-      <pre id="capTxt"></pre>
-      <button class="copy" id="copy">캡션 복사</button>
-      <p class="note" id="note"></p>
-    </div>
+    <details class="capx">
+      <summary>캡션 예시</summary>
+      <div class="box">
+        <pre id="capTxt"></pre>
+        <button class="copy" id="copy">캡션 복사</button>
+        <p class="note" id="note"></p>
+      </div>
+    </details>
   </aside>
 </div>
 </main>
