@@ -1,0 +1,206 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DFN 캐러셀 미리보기</title>
+<meta name="claude:search" content="데일리패션뉴스 인스타그램 캐러셀 게시물을 실제 피드처럼 넘겨 보는 시안 미리보기 페이지. 6장 캐러셀(이미지 5장, 영상 1편)을 휴대폰 화면 비율의 게시물 카드에서 좌우로 넘기고, 캡션 전문을 확인하고 복사할 수 있다. 인스타그램 피드 목업, 게시 전 확인용 시뮬레이션.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>img{max-width:100%}[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#efefef,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#dcdcdc,#2a2a2a);--panel:light-dark(#fff,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.post{margin:0 auto}}
+.draft{font-size:13px;color:var(--mute);margin:0 0 6px}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px;font-weight:700}
+.lead{color:var(--mute);margin:0 0 22px;max-width:46ch}
+/* IG post */
+.post{width:100%;max-width:470px;background:#fff;color:#000;border:1px solid #dbdbdb;border-radius:8px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Malgun Gothic",sans-serif}
+.hd{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.av{width:34px;height:34px;border-radius:50%;padding:2px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);flex:none}
+.av span{display:block;width:100%;height:100%;border-radius:50%;background:#d9d9d9;border:2px solid #fff}
+.vf{display:inline-block;vertical-align:-2px;margin-left:3px}
+.who{flex:1;line-height:1.25}
+.who b{font-size:14px;font-weight:600}
+.who small{display:block;font-size:12px;color:#737373}
+.dots3{font-size:20px;line-height:1;color:#000;padding:4px}
+.stage{position:relative;background:#000}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center;position:relative;aspect-ratio:4/5}
+.sl img,.sl video{width:100%;height:100%;object-fit:cover;display:block}
+.cnt{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;padding:3px 8px;border-radius:12px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.nav[hidden]{display:none}
+.prev{left:10px}.next{right:10px}
+.snd{position:absolute;right:12px;bottom:12px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;cursor:pointer}
+.ft{padding:6px 12px 14px}
+.act{display:flex;align-items:center;gap:14px;padding:4px 0 2px;position:relative}
+.act svg{width:24px;height:24px;display:block}
+.act .sv{margin-left:auto}
+.pg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:4px}
+.pg i{width:6px;height:6px;border-radius:50%;background:#c7c7c7}
+.pg i.on{background:#0095f6}
+.cap{font-size:14px;line-height:1.45;margin:8px 0 0;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.cap.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cap b{font-weight:600}
+.cap a{color:#00376b;text-decoration:none}
+.more{background:none;border:0;padding:0;color:#737373;font:inherit;font-size:14px;cursor:pointer}
+.date{font-size:11px;color:#737373;margin-top:8px}
+/* side */
+.side h2{font-size:15px;font-weight:600;margin:0 0 12px}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:28px}
+@media(max-width:520px){.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.th{border:2px solid transparent;border-radius:6px;padding:0;background:none;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.th img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px}
+.th span{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.th.on{border-color:#0095f6}
+.th:focus-visible,.nav:focus-visible,.snd:focus-visible,button:focus-visible{outline:2px solid #0095f6;outline-offset:2px}
+.spec{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:28px}
+.spec td{border-top:1px solid var(--line);padding:9px 0;vertical-align:top}
+.spec td:first-child{color:var(--mute);width:6.5em}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.box pre{margin:0 0 12px;white-space:pre-wrap;font:14px/1.6 Pretendard,"Malgun Gothic",sans-serif;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.sub{font-size:13px;color:var(--mute);margin:-6px 0 12px}.sub:empty{display:none}
+.dg{margin-bottom:22px}
+.dg h3{font-size:13px;font-weight:600;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dg h3 a,.dg h3 span{font-weight:500}
+.dlist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.dlist{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.di{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.di img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--line)}
+.di span{display:block;font-size:11px;line-height:1.35;padding:6px 7px;color:var(--mute);overflow-wrap:anywhere}
+.di b{display:block;color:var(--ink);font-weight:600;font-size:12px}
+a.di:hover{border-color:#0095f6}
+.dbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;background:var(--panel)}
+</style>
+
+</head><body><main class="band">
+<div class="wrap">
+  <div>
+    <h1>데일리패션뉴스 캐러셀</h1>
+    <p class="lead">게시 예정 12/21(월) 18:00</p>
+    <article class="post" aria-label="인스타그램 게시물 미리보기">
+      <div class="hd">
+        <div class="av"><span aria-hidden="true"></span></div>
+        <div class="who"><b>dailyfashion_news</b><svg class="vf" width="13" height="13" viewBox="0 0 40 40" aria-label="인증됨"><path fill="#0095f6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/><path fill="#fff" d="m17.2 27.6-6.6-6.6 2.5-2.5 4.1 4.1 9.7-9.7 2.5 2.5z"/></svg><small>mindbridge_kr 님과 함께하는 유료 광고</small></div>
+        <div class="dots3" aria-hidden="true">···</div>
+      </div>
+      <div class="stage">
+        <div class="track" id="track" tabindex="0" aria-label="캐러셀"></div>
+        <div class="cnt" id="cnt">1/6</div>
+        <button class="nav prev" id="prev" aria-label="이전" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="nav next" id="next" aria-label="다음"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 18l6-6-6-6"/></svg></button>
+        <button class="snd" id="snd" aria-label="소리 켜기" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path id="snx" d="M23 9l-6 6M17 9l6 6"/></svg></button>
+      </div>
+      <div class="ft">
+        <div class="act">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9"><path d="M20.7 16.5A9 9 0 1 0 17 20l4 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9"><path d="M22 3L9.2 10.1M22 3l-7 18-4.8-10.9L2 8.5z"/></svg>
+          <div class="pg" id="pg"></div>
+          <svg class="sv" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9"><path d="M19 21l-7-5-7 5V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1z"/></svg>
+        </div>
+        <p class="cap clip" id="cap"></p>
+        <button class="more" id="more">더 보기</button>
+        <div class="date">12월 21일 오후 6:00</div>
+      </div>
+    </article>
+  </div>
+
+  <aside class="side">
+    <h2>순서</h2>
+    <div class="thumbs" id="thumbs"></div>
+    <h2>다운로드</h2>
+    <p class="sub" id="dlNote">가공용 원본 리소스</p>
+    <div id="dl"></div>
+    <h2>캡션 예시</h2>
+    <div class="box">
+      <pre id="capTxt"></pre>
+      <button class="copy" id="copy">캡션 복사</button>
+      <p class="note" id="note"></p>
+    </div>
+  </aside>
+</div>
+</main>
+
+<script>
+{
+const S=[
+ {t:'img',src:'slide1.jpg',n:'01 커버'},
+ {t:'img',src:'slide2.jpg',n:'02 룩북 남성'},
+ {t:'img',src:'slide3.jpg',n:'03 룩북 여성'},
+ {t:'img',src:'slide4.jpg',n:'04 현장'},
+ {t:'vid',src:'film.mp4',poster:'film.jpg',n:'05 영상'},
+ {t:'img',src:'slide5.jpg',n:'06 일정 · 장소'}
+];
+const CAP=`#광고 MIND BRIDGE IN SHIBUYA 마인드브릿지, 도쿄 시부야 데뷔 🗼📍Tokyo, Japan
+
+마인드브릿지가 도쿄 시부야에서 일본 첫 팝업을 엽니다 👀
+일본 고객의 구매 데이터로 브랜드를 엄선한 무신사 도쿄 연말 팝업스토어
+그 리스트에 마인드브릿지가 이름을 올렸습니다
+
+팝업이 열린 곳은 시부야역과 바로 연결된 도큐플라자 시부야
+일본의 러브콜에 마인드브릿지가 시부야로 답했습니다!
+
+가벼운 볼륨의 패딩부터 스웨이드와 퍼를 오가는 리버시블 무스탕까지
+서울의 겨울 무드를 담은 아우터를 데패뉴가 전해드립니다 🔍
+
+🗼MUSINSA Tokyo Pop-Up Store 2026 in Tokyu Plaza Shibuya
+@musinsa_japan
+
+📍도큐플라자 시부야 4층 (JR 시부야역 연결)
+🗓️ 2026년 12월 15일(화)부터 27일(일)까지
+▪️무신사 일본 팝업 역대 최다인 98개 브랜드 참여
+▪️일본 고객 구매 데이터를 바탕으로 브랜드와 상품을 큐레이션
+▪️무신사 글로벌(일본) 최대 30% 쿠폰 및 무료 배송 혜택
+
+📌MIND BRIDGE
+@mindbridge_kr @mindbridge_women
+
+#MINDBRIDGE #마인드브릿지 #마인드브릿지우먼
+#MUSINSA #무신사 #시부야팝업 #도쿄팝업
+
+📷 @mindbridge_kr, 무신사`;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const track=document.getElementById('track'),cnt=document.getElementById('cnt'),pg=document.getElementById('pg'),prev=document.getElementById('prev'),next=document.getElementById('next'),snd=document.getElementById('snd'),thumbs=document.getElementById('thumbs');
+track.innerHTML=S.map((s,i)=>`<div class="sl" data-i="${i}">${s.t==='img'?`<img src="${s.src}" alt="${s.n}" ${i?'loading="lazy"':''}>`:`<video src="${s.src}" poster="${s.poster}" muted loop playsinline preload="metadata"></video>`}</div>`).join('');
+pg.innerHTML=S.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+thumbs.innerHTML=S.map((s,i)=>`<button class="th ${i?'':'on'}" data-i="${i}"><img src="${s.t==='img'?s.src:s.poster}" alt=""><span>${s.n}</span></button>`).join('');
+const capEl=document.getElementById('cap');
+capEl.innerHTML='<b>dailyfashion_news</b> '+esc(CAP).replace(/([#@][^\s#@]+)/g,'<a>$1</a>');
+document.getElementById('capTxt').textContent=CAP;
+const DL=[{"g": "all", "n": "맨_M1DP0153DG_코트_커버.jpg", "f": "dl/m_coat_cover.jpg", "s": 480266, "w": 2061, "h": 2576, "k": "01 커버", "th": "dl/th/m_coat_cover.jpg"}, {"g": "all", "n": "맨_M1JP7151GR_중경량시어쉘패딩후드점퍼_05.jpg", "f": "dl/m_sheershell_05.jpg", "s": 932693, "w": 2400, "h": 3000, "k": "02 맨", "th": "dl/th/m_sheershell_05.jpg"}, {"g": "all", "n": "우먼_M1JK8205BE_리버시블무스탕자켓_03.jpg", "f": "dl/w_mustang_03.jpg", "s": 736577, "w": 2400, "h": 3000, "k": "03 우먼", "th": "dl/th/w_mustang_03.jpg"}, {"g": "all", "n": "현장_MB매대_무신사제공.jpg", "f": "dl/site_mb_booth.jpg", "s": 1303054, "w": 3000, "h": 2001, "k": "04 매대", "th": "dl/th/site_mb_booth.jpg"}, {"g": "all", "k": "05 영상", "n": "MB_무신사도쿄팝업_영상_1080x1350.mp4", "f": "dl/mb_shibuya_film_1080x1350.mp4", "s": 9218257, "th": "film.jpg"}, {"g": "all", "n": "현장_참여브랜드월_무신사제공.jpg", "f": "dl/site_brand_wall.jpg", "s": 1390449, "w": 3000, "h": 2001, "k": "06 브랜드 월", "th": "dl/th/site_brand_wall.jpg"}],LIVE=true;
+const kb=b=>b>1048576?(b/1048576).toFixed(1)+'MB':Math.round(b/1024)+'KB';
+const groups=[['all','']];
+document.getElementById('dl').innerHTML=groups.map(([g,label])=>{const L=DL.filter(d=>d.g===g);if(!L.length)return'';
+ return `<div class="dg"><div class="dlist">${L.map(d=>{const inner=`<img src="${d.th}" alt="" loading="lazy"><span><b>${esc(d.k)}</b>${kb(d.s)}</span>`;
+  return LIVE?`<a class="di" href="${d.f}" download="${esc(d.n)}">${inner}</a>`:`<div class="di">${inner}</div>`;}).join('')}</div></div>`;}).join('')
+ +(LIVE?'<p><a class="dbtn" href="dl/MB_shibuya_originals.zip" download="MB_무신사도쿄팝업_원본이미지.zip">이미지 5장 ZIP</a></p>':'');
+
+const more=document.getElementById('more');
+more.onclick=()=>{capEl.classList.remove('clip');more.hidden=true;};
+const vid=track.querySelector('video');
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));track.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});};
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+thumbs.addEventListener('click',e=>{const b=e.target.closest('.th');if(b)go(+b.dataset.i);});
+const upd=i=>{
+  if(i===cur&&cnt.textContent===`${i+1}/${S.length}`)return;
+  cur=i;cnt.textContent=`${i+1}/${S.length}`;
+  [...pg.children].forEach((d,k)=>d.className=k===i?'on':'');
+  [...thumbs.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  prev.hidden=i===0;next.hidden=i===S.length-1;
+  const isV=S[i].t==='vid';snd.hidden=!isV;
+  if(vid){if(isV){vid.play().catch(()=>{});}else{vid.pause();}}
+};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>0.6)upd(+e.target.dataset.i);});},{root:track,threshold:[0.6]});
+[...track.children].forEach(c=>io.observe(c));
+snd.onclick=()=>{if(!vid)return;vid.muted=!vid.muted;document.getElementById('snx').style.display=vid.muted?'':'none';snd.setAttribute('aria-label',vid.muted?'소리 켜기':'소리 끄기');if(vid.paused)vid.play().catch(()=>{});};
+document.getElementById('copy').onclick=async()=>{const n=document.getElementById('note');try{await navigator.clipboard.writeText(CAP);n.textContent='캡션을 복사했습니다.';}catch(e){n.textContent='복사가 막혀 있습니다. 위 캡션을 직접 선택해 복사해 주세요.';}};
+}
+</script>
+</body></html>
