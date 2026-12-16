@@ -40,6 +40,7 @@ h1{font-size:15px;font-weight:700;margin:0 12px 0 0}
 main{padding-block:8px 80px}
 section{margin-top:24px}
 h2{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 10px}
+.mh{font-size:20px;font-weight:700;margin:36px 0 0;padding-top:16px;border-top:1px solid var(--line)}.mh:first-child{margin-top:8px;border-top:0;padding-top:0}.mh span{font-size:14px;font-weight:500;color:var(--mute);margin-left:6px}
 h2 b{color:var(--ink);font-size:16px;margin-right:10px}
 .grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px}
 .card{position:relative;background:var(--panel);cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -77,7 +78,7 @@ h2 b{color:var(--ink);font-size:16px;margin-right:10px}
     <span class="count"><strong id="nSel">0</strong>선택 / <span id="nAll">0</span>컷</span>
   </div>
   <div class="row ctl">
-    <button id="vAll" class="on">전체</button><button id="vSel">선택본만</button>
+    <button id="vSel">셀렉 보기</button>
     <span class="sp"></span>
     <button id="copy">목록 복사</button>
   </div>
@@ -109,29 +110,33 @@ const ALL={},TAB={};
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,1600)}
 function bgOf(x){const r=D.rows[x.sp],c=x.j%6,ro=Math.floor(x.j/6);return{img:`url("${x.sp}.jpg")`,size:`600% ${r*100}%`,pos:`${c*20}% ${r>1?ro/(r-1)*100:0}%`}}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,b=bgOf(list[+el.parentNode.dataset.i]);el.style.backgroundImage=b.img;el.style.backgroundSize=b.size;el.style.backgroundPosition=b.pos;io.unobserve(el)}}),{rootMargin:'800px 0px'});
-function filtered(){let a=ALL[tab].filter(x=>(look==='all'||x.look===look)&&(!mkt||x.mkt)&&(view==='all'||S[tab][x.id]));if(view==='sel'&&sortBy==='order')a=a.slice().sort((p,q)=>S[tab][p.id]-S[tab][q.id]);return a}
-function counts(){for(const t of D.tabs)$('t_'+t.key).textContent=Object.keys(S[t.key]).length;$('nSel').textContent=Object.keys(S[tab]).length;$('nAll').textContent=ALL[tab].length.toLocaleString();
-  document.querySelectorAll('h2[data-look]').forEach(h=>{const L=h.dataset.look;h.querySelector('span').textContent=`${list.filter(y=>y.look===L).length}컷 · 선택 ${ALL[tab].filter(y=>y.look===L&&S[tab][y.id]).length}`})}
-function chips(){return;$('chips').innerHTML=['all',...TAB[tab].looks.map(L=>L.dir)].map(L=>`<button data-look="${esc(L)}" class="${look===L?'on':''}">${L==='all'?'전체 착장':'착장 '+esc(L)}<i hidden></i></button>`).join('')}
-function card(x,i){const on=!!S[tab][x.id];return `<div class="card${on?' sel':''}" tabindex="0" data-i="${i}"><div class="ph" role="img" aria-label="${esc(x.f)}">${x.mkt?'<span class="mk">MKT</span>':''}<span class="ck">${on?'✓':''}</span><button class="zm" aria-label="확대">⤢</button></div><div class="nm"><span>${esc(x.f.replace(/\.[^.]+$/,''))}</span><span>${esc(x.look)}</span></div></div>`}
+function filtered(){if(view==='sel')return[...ALL.m,...ALL.w].filter(x=>S[x.k][x.id]);return ALL[tab]}
+function counts(){for(const t of D.tabs)$('t_'+t.key).textContent=Object.keys(S[t.key]).length;const tot=Object.keys(S.m).length+Object.keys(S.w).length;
+  if(view==='sel'){$('nSel').textContent=tot;$('nAll').textContent=(ALL.m.length+ALL.w.length).toLocaleString()}else{$('nSel').textContent=Object.keys(S[tab]).length;$('nAll').textContent=ALL[tab].length.toLocaleString()}
+  $('vSel').textContent=`셀렉 보기 ${tot}`;
+  document.querySelectorAll('h2[data-look]').forEach(h=>{const k=h.dataset.k,L=h.dataset.look;const n=ALL[k].filter(y=>y.look===L&&S[k][y.id]).length;h.querySelector('span').textContent=view==='sel'?`${n}컷`:`${ALL[k].filter(y=>y.look===L).length}컷 · 선택 ${n}`})}
+function chips(){}
+function card(x,i){const on=!!S[x.k][x.id];return `<div class="card${on?' sel':''}" tabindex="0" data-i="${i}"><div class="ph" role="img" aria-label="${esc(x.f)}">${x.mkt?'<span class="mk">MKT</span>':''}<span class="ck">${on?'✓':''}</span><button class="zm" aria-label="확대">⤢</button></div><div class="nm"><span>${esc(x.f.replace(/\.[^.]+$/,''))}</span><span>${esc(x.look)}</span></div></div>`}
 function render(){
   list=filtered();last=null;io.disconnect();const m=$('main');
-  if(!list.length){m.innerHTML=`<div class="empty">${view==='sel'?'선택한 컷이 없습니다':'표시할 컷이 없습니다'}</div>`;counts();return}
-  const flat=view==='sel'&&sortBy==='order';let h='',cur=null;
-  list.forEach((x,i)=>{if(flat?i===0:x.look!==cur){if(i)h+='</div></section>';cur=x.look;h+=flat?`<section><h2><b>선택순</b>${list.length}컷</h2><div class="grid">`:`<section><h2 data-look="${esc(cur)}"><b>착장 ${esc(cur)}</b><span></span></h2><div class="grid">`}h+=card(x,i)});
-  m.innerHTML=h+'</div></section>';m.querySelectorAll('.ph').forEach(p=>io.observe(p));counts();
+  if(!list.length){m.innerHTML=`<div class="empty">${view==='sel'?'셀렉한 컷이 없습니다':'표시할 컷이 없습니다'}</div>`;counts();return}
+  let h='',cur=null,curK=null;
+  list.forEach((x,i)=>{if(view==='sel'&&x.k!==curK){if(i)h+='</div></section>';curK=x.k;cur=null;const n=list.filter(y=>y.k===x.k).length;h+=`<h3 class="mh">${esc(TAB[x.k].label)} · ${esc(TAB[x.k].model)} <span>${n}컷</span></h3><section style="display:none"><div>`}
+    if(x.look!==cur){h+='</div></section>';cur=x.look;h+=`<section><h2 data-k="${x.k}" data-look="${esc(cur)}"><b>착장 ${esc(cur)}</b><span></span></h2><div class="grid">`}h+=card(x,i)});
+  m.innerHTML=(h+'</div></section>').replace(/^<\/div><\/section>/,'');m.querySelectorAll('.ph').forEach(p=>io.observe(p));counts();
 }
-function setSel(x,on){if(on){if(!S[tab][x.id])S[tab][x.id]=++seq}else delete S[tab][x.id]}
-function paint(i){const el=document.querySelector(`.card[data-i="${i}"]`);if(!el)return;const on=!!S[tab][list[i].id];el.classList.toggle('sel',on);el.querySelector('.ck').textContent=on?'✓':''}
-function toggle(i,shift){if(shift&&last!==null){const on=!!S[tab][list[last].id];for(let k=Math.min(last,i);k<=Math.max(last,i);k++){setSel(list[k],on);paint(k)}}else{setSel(list[i],!S[tab][list[i].id]);paint(i)}last=i;save();counts()}
+function setSel(x,on){if(on){if(!S[x.k][x.id])S[x.k][x.id]=++seq}else delete S[x.k][x.id]}
+function paint(i){const el=document.querySelector(`.card[data-i="${i}"]`);if(!el)return;const on=!!S[list[i].k][list[i].id];el.classList.toggle('sel',on);el.querySelector('.ck').textContent=on?'✓':''}
+function toggle(i,shift){if(shift&&last!==null){const on=!!S[list[last].k][list[last].id];for(let k=Math.min(last,i);k<=Math.max(last,i);k++){setSel(list[k],on);paint(k)}}else{setSel(list[i],!S[list[i].k][list[i].id]);paint(i)}last=i;save();counts()}
 function openLb(i){if(document.activeElement)document.activeElement.blur();li=i;$('lb').hidden=false;document.body.style.overflow='hidden';showLb()}
 function showLb(){const x=list[li],b=bgOf(x),g=$('big');g.style.backgroundImage=b.img;g.style.backgroundSize=b.size;g.style.backgroundPosition=b.pos;g.setAttribute('aria-label',x.f);
-  $('lbT').innerHTML=`<b>${esc(x.f)}</b>${esc(TAB[tab].model)} · 착장 ${esc(x.look)}${x.mkt?' · MKT':''}`;$('lbI').textContent=`${li+1} / ${list.length}`;const on=!!S[tab][x.id];$('selBtn').textContent=on?'✓ 선택됨':'선택 Space';$('selBtn').className=on?'on':''}
+  $('lbT').innerHTML=`<b>${esc(x.f)}</b>${esc(TAB[x.k].model)} · 착장 ${esc(x.look)}${x.mkt?' · MKT':''}`;$('lbI').textContent=`${li+1} / ${list.length}`;const on=!!S[x.k][x.id];$('selBtn').textContent=on?'✓ 선택됨':'선택 Space';$('selBtn').className=on?'on':''}
 function closeLb(){$('lb').hidden=true;document.body.style.overflow='';const el=document.querySelector(`.card[data-i="${li}"]`);if(el){el.scrollIntoView({block:'nearest'});el.focus({preventScroll:true})}}
 function step(d){const n=li+d;if(n>=0&&n<list.length){li=n;showLb()}}
 function exportText(){const o=[];for(const t of D.tabs){const sel=ALL[t.key].filter(x=>S[t.key][x.id]);o.push(`[${t.label} · ${t.model}] 선택 ${sel.length}컷`);t.looks.forEach(L=>{const s=sel.filter(x=>x.look===L.dir);if(s.length){o.push(`· 착장 ${L.dir} (${s.length})`);o.push('  '+s.map(x=>x.f).join(', '))}});o.push('')}return o.join('\n').trim()}
-function setView(v){view=v;$('vAll').classList.toggle('on',v==='all');$('vSel').classList.toggle('on',v==='sel');render();scrollTo(0,0)}
-function setTab(k){tab=k;look='all';document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});chips();render();scrollTo(0,0)}
+function tabOn(){document.querySelectorAll('#tabs button').forEach(b=>{const on=view==='all'&&b.dataset.tab===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('vSel').classList.toggle('on',view==='sel')}
+function setView(v){view=v;tabOn();render();scrollTo(0,0)}
+function setTab(k){tab=k;view='all';tabOn();render();scrollTo(0,0)}
 
 $('main').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i;if(e.target.closest('.zm'))openLb(i);else toggle(i,e.shiftKey)});
 $('main').addEventListener('dblclick',e=>{const c=e.target.closest('.card');if(c){const i=+c.dataset.i;toggle(i,false);openLb(i)}});
@@ -139,12 +144,12 @@ $('main').addEventListener('keydown',e=>{if(!$('lb').hidden)return;const c=e.tar
 document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(li,false);showLb()}});
 let tx=null;$('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('stage').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1);tx=null});
 $('lbP').onclick=()=>step(-1);$('lbN').onclick=()=>step(1);$('lbX').onclick=closeLb;$('selBtn').onclick=()=>{toggle(li,false);showLb()};
-$('vAll').onclick=()=>setView('all');$('vSel').onclick=()=>setView('sel');
+$('vSel').onclick=()=>setView('sel');
 $('copy').onclick=()=>{const t=exportText();$('outT').value=t;const show=()=>{$('out').hidden=false;$('outT').select()};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('선택 목록을 복사했습니다'),show)}else show()};
 $('outX').onclick=()=>$('out').hidden=true;
 
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;
-  for(const t of D.tabs){TAB[t.key]=t;ALL[t.key]=[];t.looks.forEach(L=>L.items.forEach(([f,mk,si,j])=>ALL[t.key].push({id:L.dir+'/'+f,f,look:L.dir,mkt:mk,sp:`${t.key}_${String(si).padStart(3,'0')}`,j})))}
+  for(const t of D.tabs){TAB[t.key]=t;ALL[t.key]=[];t.looks.forEach(L=>L.items.forEach(([f,mk,si,j])=>ALL[t.key].push({k:t.key,id:L.dir+'/'+f,f,look:L.dir,mkt:mk,sp:`${t.key}_${String(si).padStart(3,'0')}`,j})))}
   $('tabs').innerHTML=D.tabs.map(t=>`<button role="tab" data-tab="${t.key}">${esc(t.label)}<b id="t_${t.key}">0</b></button>`).join('');
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.tab)};
   setTab('m');
