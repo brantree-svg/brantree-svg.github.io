@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>2026년 본사 인스타그램 운영 성과분석</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--paper:#ffffff;--surface:#f7f6f6;--ink:#191919;--rule-strong:#111111;--muted:#767676;--soft:#999999;--mid:#c4c4c4;--rule:#dddddd;--rule-light:#eeeeee;
+--font-ko:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--font-serif:'Tinos',Georgia,serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html,body{height:100%;background:var(--paper);color:var(--ink);font-family:var(--font-ko);letter-spacing:0;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+i{font-style:normal}
+
+/* viewer: one slide per snap stop */
+.deck{display:flex;width:100%;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none;overscroll-behavior:contain}
+.deck::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center}
+.st{width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;background:var(--paper)}
+.slide{--u:calc(100cqw/1920);
+--f-run:calc(18*var(--u));--f-title:calc(56*var(--u));--f-sum:calc(24*var(--u));--f-zone:calc(22*var(--u));--f-lab:calc(20*var(--u));--f-cap:calc(18*var(--u));--f-val:calc(20*var(--u));--f-mid:calc(28*var(--u));--f-big:calc(40*var(--u));
+position:absolute;inset:0;background:var(--paper);padding:calc(54*var(--u)) calc(66.6*var(--u)) calc(58*var(--u));display:flex;flex-direction:column;overflow:hidden}
+
+/* fixed controls: arrows in the side margins, fullscreen in the corner */
+.ui{position:fixed;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none}
+.ui-st{width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;container-type:inline-size;position:relative}
+.ui-in{--u:calc(100cqw/1920);--a:max(44px,calc(52*var(--u)));--f:max(44px,calc(44*var(--u)));position:absolute;inset:0}
+.ui button{position:absolute;display:grid;place-items:center;pointer-events:auto;color:var(--ink);transition:border-color 150ms ease-out,color 150ms ease-out,opacity 200ms ease-out,background-color 150ms ease-out}
+.ui svg{width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
+.ui-a{top:50%;width:var(--a);height:var(--a);margin-top:calc(var(--a)/-2);border:1px solid var(--ink);background:rgba(255,255,255,.96)}
+.ui-a:hover,.ui-a:active{background:var(--ink);color:var(--paper)}
+.ui-a[disabled]{opacity:0;pointer-events:none}
+.ui-prev{left:max(4px,calc(calc(33.3*var(--u)) - var(--a)/2))}
+.ui-next{right:max(4px,calc(calc(33.3*var(--u)) - var(--a)/2))}
+.ui-fs{right:max(4px,calc(calc(33.3*var(--u)) - var(--f)/2));bottom:max(4px,calc(10*var(--u)));width:var(--f);height:var(--f);border:1px solid var(--rule);background:rgba(255,255,255,.96)}
+.ui-fs:hover{border-color:var(--ink)}
+.ui-fs[hidden]{display:none}
+.ui-fs .i-out,.fs-on .ui-fs .i-in{display:none}
+.fs-on .ui-fs .i-out{display:block}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(calc(7*var(--u)))}}
+.ui-next.hint{animation:nudge 900ms cubic-bezier(.4,0,.2,1) 600ms 3;background:var(--ink);color:var(--paper)}
+.prog{position:absolute;left:0;bottom:0;height:calc(2*var(--u));background:var(--rule-strong)}
+
+/* cover */
+.slide--cover{justify-content:center;align-items:center}
+.brand{position:absolute;top:calc(54*var(--u));left:calc(66.6*var(--u));display:block}
+.brand img{height:calc(17*var(--u));width:auto;display:block}
+.cv-m{overflow:hidden;padding:.06em 0}
+.cv-t{font-weight:500;font-size:calc(118*var(--u));line-height:1.2;text-align:center;text-wrap:balance}
+
+/* running header and title block */
+.rh{display:flex;align-items:center;justify-content:space-between;gap:calc(24*var(--u));margin-bottom:calc(34*var(--u));flex-shrink:0}
+.rh-t{font-weight:500;font-size:var(--f-run);line-height:1.4;color:var(--muted)}
+.rh-c{font-family:var(--font-serif);font-size:var(--f-run);line-height:1.4;letter-spacing:.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rh-c .total{color:var(--muted)}
+.rh-c .k{font-family:var(--font-ko);letter-spacing:0;margin-right:.3em}
+.sh{position:relative;display:flex;flex-direction:column;gap:calc(8*var(--u));padding-bottom:calc(26*var(--u));margin-bottom:calc(40*var(--u));flex-shrink:0}
+.sh::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rule-strong);transform-origin:left center}
+.sh-m{overflow:hidden}
+.sh-t{font-weight:500;font-size:var(--f-title);line-height:1.2}
+.sh-s{font-size:var(--f-sum);line-height:1.5;color:var(--muted)}
+.sh-s strong{font-weight:600;color:var(--ink)}
+.sh-s .sep{margin:0 .55em;color:var(--mid)}
+
+/* body grid and zones */
+.sb{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1.05fr) minmax(0,1fr);column-gap:calc(62*var(--u));align-items:stretch}
+.sb--g{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.05fr)}
+.sb--c{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr)}
+.sb--o{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr)}
+.sb--1{display:flex;flex-direction:column}
+.zone{display:flex;flex-direction:column;min-height:0;min-width:0}
+.zh{display:flex;align-items:baseline;justify-content:space-between;gap:calc(16*var(--u));padding-bottom:calc(16*var(--u));margin-bottom:calc(24*var(--u));border-bottom:1px solid var(--rule-light);flex-shrink:0}
+.zt{font-weight:500;font-size:var(--f-zone);line-height:1.35;min-width:0}
+.zc{color:var(--muted);font-weight:400;margin-right:.6em}
+.lg{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:calc(4*var(--u)) calc(16*var(--u));font-size:var(--f-cap);line-height:1.5;color:var(--muted)}
+.lg span{display:inline-flex;align-items:center;gap:.4em;white-space:nowrap}
+.lg i{width:calc(9*var(--u));height:calc(9*var(--u));display:inline-block;flex-shrink:0;background:var(--ink)}
+.lg i.m{background:var(--mid)}.lg i.l{background:var(--rule-light)}.lg i.r{background:var(--rule)}.lg i.s{background:var(--soft)}.lg i.w{background:var(--paper);border:1px solid var(--rule)}
+.acc{font-size:var(--f-lab);line-height:1.4;font-weight:600}
+.acc .note{font-weight:400;color:var(--muted);margin-left:.4em}
+.avg{font-size:var(--f-cap);line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.avg strong{font-weight:600;color:var(--ink)}
+.avg .dot{margin:0 .45em;color:var(--mid)}
+.stack{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:calc(28*var(--u))}
+.meta{display:flex;align-items:baseline;justify-content:space-between;gap:calc(12*var(--u));margin-bottom:calc(10*var(--u))}
+
+/* trend line */
+.tr-c{position:relative;width:100%;aspect-ratio:669/200}
+.tr-c svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.pt{position:absolute;width:calc(9*var(--u));height:calc(9*var(--u));margin:calc(-4.5*var(--u)) 0 0 calc(-4.5*var(--u));border-radius:50%;background:var(--ink)}
+.pl{position:absolute;transform:translate(-50%,-100%);margin-top:calc(-10*var(--u));font-size:var(--f-val);line-height:1.4;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pl.e{transform:translate(-100%,-100%);margin-left:calc(12*var(--u))}
+.tr-x{position:relative;height:1.5em;margin-top:calc(8*var(--u));font-size:var(--f-cap);line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
+.tr-x span{position:absolute;transform:translateX(-50%)}
+.tr-x .on{color:var(--ink);font-weight:600}.tr-x .off{color:var(--mid)}
+
+/* donut */
+.dng{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:calc(10*var(--u)) 0}
+.dng + .dng{border-top:1px solid var(--rule-light)}
+.dng .meta{margin-bottom:calc(18*var(--u))}
+.cnt{font-size:var(--f-cap);line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
+.dnp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(24*var(--u))}
+.dnc{display:flex;flex-direction:column;align-items:center;gap:calc(12*var(--u))}
+.dn{position:relative;width:calc(156*var(--u));aspect-ratio:1;flex-shrink:0}
+.dn svg{width:100%;height:100%;display:block}
+.dn b{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(32*var(--u));line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.dnl{font-size:var(--f-cap);line-height:1.5;color:var(--muted);text-align:center}
+
+/* ranked bars */
+.rk{flex:1;min-height:0;list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+.rk li{display:flex;flex-direction:column;gap:calc(14*var(--u));padding:calc(16*var(--u)) 0;border-bottom:1px solid var(--rule-light)}
+.rk li:first-child{padding-top:calc(4*var(--u))}
+.rk li:last-child{border-bottom:0;padding-bottom:calc(4*var(--u))}
+.rk-r{display:grid;grid-template-columns:calc(30*var(--u)) minmax(0,1fr) auto;align-items:baseline;column-gap:calc(12*var(--u))}
+.rk-n{font-family:var(--font-serif);font-size:var(--f-lab);line-height:1;color:var(--muted)}
+.rk li:first-child .rk-n{color:var(--ink);font-weight:700}
+.rk-t{font-size:var(--f-lab);line-height:1.4;font-weight:500}
+.rk-v{font-size:var(--f-lab);line-height:1.4;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.rk-b{width:100%;height:calc(3*var(--u));min-height:2px;background:var(--rule-light);overflow:hidden}
+.rk-b i{display:block;height:100%;background:#555555;transform-origin:left center}
+.rk li:first-child .rk-b i{background:var(--ink)}
+
+/* waterfall */
+.wf{position:relative;width:100%;aspect-ratio:var(--ar);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:calc(14*var(--u));border-bottom:1px solid var(--rule)}
+.wf-c{position:relative}
+.wf-c i{position:absolute;left:0;right:0;background:var(--ink)}
+.wf-c i.m{background:var(--mid)}.wf-c i.l{background:var(--rule-light)}
+.wf-c span{position:absolute;left:0;right:0;text-align:center;margin-bottom:calc(6*var(--u));font-size:var(--f-val);line-height:1.4;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wf-x{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:calc(14*var(--u));margin-top:calc(8*var(--u));font-size:var(--f-cap);line-height:1.5;color:var(--muted);text-align:center}
+
+/* funnel */
+.fn{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) calc(150*var(--u));column-gap:calc(24*var(--u));grid-template-rows:auto 1fr auto 1fr auto 1fr;align-items:center}
+.fn-h{font-size:var(--f-lab);line-height:1.4;font-weight:600;text-align:center;padding-bottom:calc(14*var(--u))}
+.fn-h.w{text-align:right}
+.fn-s{align-self:stretch;justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4*var(--u));min-height:calc(112*var(--u));clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
+.fn-s.s1{width:100%;background:var(--ink);color:var(--paper)}
+.fn-s.s2{width:78%;background:var(--mid)}
+.fn-s.s3{width:58%;background:var(--rule-light)}
+.fn-s span{font-size:var(--f-cap);line-height:1.5}
+.fn-s b{font-size:var(--f-big);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.fn-w{font-size:var(--f-mid);line-height:1.2;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.fn-r{font-size:var(--f-cap);line-height:1.5;color:var(--muted);text-align:center;padding:calc(12*var(--u)) 0;font-variant-numeric:tabular-nums}
+.fn-r strong{font-weight:600;color:var(--ink);margin-left:.35em}
+.fn-r.w{text-align:right}
+
+/* multiples table */
+.ht{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto repeat(4,minmax(0,1fr));gap:calc(10*var(--u));align-items:stretch}
+.ht-h{text-align:center;padding-bottom:calc(6*var(--u))}
+.ht-h b{display:block;font-size:var(--f-lab);line-height:1.4;font-weight:600}
+.ht-h span{display:block;font-size:var(--f-cap);line-height:1.5;color:var(--muted)}
+.ht-n{align-self:center;font-size:var(--f-lab);line-height:1.4;font-weight:500}
+.hc{display:grid;place-items:center;min-height:calc(72*var(--u));font-size:var(--f-big);line-height:1;font-weight:600;font-variant-numeric:tabular-nums;background:var(--rule-light)}
+.hc.k{background:var(--ink);color:var(--paper)}
+.hc.w{background:var(--paper);border:1px solid var(--rule);color:var(--muted)}
+.ht-l{margin-top:calc(20*var(--u));justify-content:flex-start}
+
+/* follower dots */
+.lp{flex:1;min-height:0;list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+.lp li{display:grid;grid-template-columns:calc(176*var(--u)) minmax(0,1fr) calc(92*var(--u));align-items:center;column-gap:calc(14*var(--u));font-size:var(--f-cap);line-height:1.4;color:var(--muted)}
+.lp li.me{color:var(--ink);font-weight:600}
+.lp-t{display:block;position:relative;height:calc(9*var(--u));min-height:6px}
+.lp-t i{position:absolute;left:0;top:50%;height:1px;background:var(--mid)}
+.lp-t i::after{content:'';position:absolute;right:calc(-4.5*var(--u));top:50%;width:calc(9*var(--u));height:calc(9*var(--u));margin-top:calc(-4.5*var(--u));border-radius:50%;background:var(--soft)}
+.lp li.me .lp-t i{background:var(--ink);height:2px;margin-top:-1px}
+.lp li.me .lp-t i::after{background:var(--ink)}
+.lp-v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* product versus celebrity dots on a log scale */
+.db{flex:1;min-height:0;list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+.db li{display:grid;grid-template-columns:calc(176*var(--u)) minmax(0,1fr);align-items:center;column-gap:calc(14*var(--u));padding:calc(6*var(--u)) 0;border-bottom:1px solid var(--rule-light);font-size:var(--f-lab);line-height:1.4}
+.db li.me .db-n{font-weight:600}
+.db li.ax{border-bottom:0;padding-top:calc(10*var(--u));font-size:var(--f-cap);color:var(--muted)}
+.db-k{position:relative;height:calc(44*var(--u));min-height:30px}
+.db-i{position:absolute;left:calc(66*var(--u));right:calc(96*var(--u));top:0;bottom:0}
+.db-i u{position:absolute;top:50%;height:1px;background:var(--soft)}
+.db-i i{position:absolute;top:50%;width:calc(11*var(--u));height:calc(11*var(--u));margin:calc(-5.5*var(--u)) 0 0 calc(-5.5*var(--u));border-radius:50%;background:var(--ink)}
+.db-i i.p{background:var(--paper);border:2px solid var(--soft)}
+.db-i span{position:absolute;top:50%;transform:translateY(-50%);font-size:var(--f-cap);line-height:1;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.db-i span.p{font-weight:400;color:var(--muted)}
+.db li.ax .db-k{height:1.5em;min-height:0}
+.db li.ax span{top:0;transform:translateX(-50%);font-weight:400;line-height:1.5}
+
+/* post type mix */
+.mx{flex:1;min-height:0;list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+.mx li{display:grid;grid-template-columns:calc(176*var(--u)) minmax(0,1fr) calc(84*var(--u));align-items:center;column-gap:calc(14*var(--u));padding:calc(6*var(--u)) 0;border-bottom:1px solid var(--rule-light);font-size:var(--f-lab);line-height:1.4}
+.mx li:last-child{border-bottom:0}
+.mx li.me{font-weight:600}
+.mx li.hd{border-bottom:0;padding:0 0 calc(4*var(--u));font-size:var(--f-cap);color:var(--muted)}
+.mx-b{display:flex;height:calc(26*var(--u));min-height:16px;background:var(--surface)}
+.mx-b i{display:block;height:100%;background:var(--ink)}
+.mx-b i.m{background:var(--mid)}.mx-b i.l{background:var(--rule)}
+.mx-b i b{display:block;padding:0 calc(8*var(--u));font-size:var(--f-cap);line-height:calc(26*var(--u));font-weight:600;color:var(--paper);font-variant-numeric:tabular-nums}
+.mx-v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* sponsorship tiers */
+.py{display:grid;grid-template-columns:calc(200*var(--u)) minmax(0,1fr);column-gap:calc(28*var(--u));row-gap:calc(8*var(--u));align-items:center}
+.py-s{height:calc(76*var(--u));min-height:44px;justify-self:center;background:var(--ink)}
+.py-s.t1{width:44%;clip-path:polygon(34% 0,66% 0,100% 100%,0 100%);background:var(--rule)}
+.py-s.t2{width:62%;clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);background:var(--mid)}
+.py-s.t3{width:81%;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);background:var(--muted)}
+.py-s.t4{width:100%;clip-path:polygon(9.5% 0,90.5% 0,100% 100%,0 100%)}
+.py-l b{display:block;font-size:var(--f-lab);line-height:1.4;font-weight:600}
+.py-l span{display:block;font-size:var(--f-cap);line-height:1.5;color:var(--muted)}
+.sub{font-size:var(--f-lab);line-height:1.4;font-weight:600;margin-bottom:calc(12*var(--u))}
+.band{display:flex;height:calc(30*var(--u));min-height:18px}
+.band i{display:block;height:100%;background:var(--ink)}
+.band i.m{background:var(--mid)}.band i.l{background:var(--rule-light)}
+.band + .lg{margin-top:calc(12*var(--u));justify-content:flex-start}
+.lg strong{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* posting day and hour */
+.dy{list-style:none;display:flex;flex-direction:column;gap:calc(14*var(--u))}
+.dy li{display:grid;grid-template-columns:calc(120*var(--u)) minmax(0,1fr) calc(76*var(--u));align-items:center;column-gap:calc(14*var(--u));font-size:var(--f-cap);line-height:1.4;color:var(--muted)}
+.dy li.me{color:var(--ink);font-weight:600;font-size:var(--f-lab)}
+.hr{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:calc(2*var(--u));height:calc(44*var(--u));min-height:26px}
+.hr i{display:block;background:var(--rule-light)}
+.hr i.s{background:var(--soft)}.hr i.k{background:var(--ink)}
+.hr-x{position:relative;height:1.5em;margin-top:calc(6*var(--u));font-size:var(--f-cap);line-height:1.5;color:var(--muted)}
+.hr-x span{position:absolute}
+.hr-x span:last-child{right:0}
+.hr + .hr-x + .lg{justify-content:flex-start;margin-top:calc(8*var(--u))}
+.say{font-size:var(--f-lab);line-height:1.4;color:var(--muted);padding-top:calc(18*var(--u));border-top:1px solid var(--rule-light)}
+.say strong{font-size:var(--f-big);line-height:1;font-weight:600;color:var(--ink);margin-left:.3em;font-variant-numeric:tabular-nums}
+
+/* benchmark matrix */
+.mt{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.3fr);grid-template-rows:auto repeat(4,minmax(0,1fr))}
+.mt > *{padding:calc(20*var(--u)) calc(28*var(--u)) calc(20*var(--u)) 0;border-bottom:1px solid var(--rule-light);display:flex;flex-direction:column;justify-content:center;gap:calc(4*var(--u));min-width:0}
+.mt > .th{padding-top:0;padding-bottom:calc(14*var(--u));font-size:var(--f-cap);line-height:1.5;color:var(--muted);border-bottom-color:var(--rule)}
+.mt > .ap{background:var(--surface);padding-left:calc(28*var(--u))}
+.mt > .th.ap{background:none;color:var(--ink);font-weight:600}
+.mt-n{flex-direction:row !important;align-items:center;justify-content:flex-start !important;gap:calc(14*var(--u)) !important}
+.mt-n i{font-family:var(--font-serif);font-size:var(--f-lab);line-height:1;color:var(--muted)}
+.mt-n b{font-size:var(--f-mid);line-height:1.3;font-weight:500}
+.mt-e b{font-size:var(--f-big);line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}
+.mt-e span,.ap span{font-size:var(--f-cap);line-height:1.5;color:var(--muted)}
+.mt-a{font-size:var(--f-lab);line-height:1.5}
+.ap b{font-size:var(--f-zone);line-height:1.35;font-weight:600}
+.ex{margin-top:calc(22*var(--u));font-size:var(--f-cap);line-height:1.5;color:var(--muted);flex-shrink:0}
+.ex b{color:var(--ink);font-weight:600;margin-right:.6em}
+
+/* top posts */
+.cs{flex:1;min-height:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:calc(44*var(--u));align-items:start}
+.cs li{min-width:0;display:flex;flex-direction:column}
+.eb{position:relative;width:100%;aspect-ratio:326/var(--eh,752);max-height:calc(560*var(--u));overflow:hidden;background:var(--surface)}
+.eb iframe{position:absolute;left:0;top:0;width:326px;height:calc(var(--eh,752)*1px);border:0;background:var(--paper);transform-origin:0 0;transform:scale(var(--k,1))}
+.eb-f{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:var(--f-cap);line-height:1.5;color:var(--muted);text-decoration:underline;text-underline-offset:.22em;text-decoration-color:var(--rule)}
+.eb.on .eb-f{display:none}
+.cs-a{margin-top:calc(12*var(--u));font-size:var(--f-lab);line-height:1.4;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-a i{font-family:var(--font-serif);font-weight:400;color:var(--muted);margin-right:.5em}
+.cs-a a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--mid)}
+.cs-a a:hover{text-decoration-color:var(--ink)}
+.cs-d,.cs-k{font-size:var(--f-cap);line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
+.cs-k strong{font-weight:600;color:var(--ink)}
+.cs-t{font-size:var(--f-cap);line-height:1.5;font-weight:500}
+
+/* motion: the title rule draws, the title rises, bars grow */
+.js-ready .sh::after{transform:scaleX(0);transition:transform 700ms cubic-bezier(.4,0,.2,1)}
+.js-ready .slide.is-visible .sh::after{transform:scaleX(1)}
+.js-ready .sh-t,.js-ready .cv-t{transform:translateY(105%);transition:transform 650ms cubic-bezier(.16,1,.3,1) 120ms}
+.js-ready .slide.is-visible .sh-t,.js-ready .slide.is-visible .cv-t{transform:translateY(0)}
+.js-ready .rk-b i{transform:scaleX(0);transition:transform 700ms cubic-bezier(.16,1,.3,1) 420ms}
+.js-ready .slide.is-visible .rk-b i{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.ui-next.hint{animation:none}.js-ready .sh::after,.js-ready .sh-t,.js-ready .cv-t,.js-ready .rk-b i{transform:none !important;transition:none !important}}
+
+/* upright phone: the page scrolls down */
+@media (max-width:820px) and (orientation:portrait){
+html,body{height:auto;overflow:visible}
+html{overflow-y:auto;-webkit-text-size-adjust:100%}
+.deck{display:block;width:auto;height:auto;overflow:visible;scroll-snap-type:none}
+.sl{display:block;height:auto}
+.st{width:100%;aspect-ratio:auto;overflow:visible;container-type:normal}
+.slide{--u:.6px;--f-run:12px;--f-title:28px;--f-sum:15px;--f-zone:16px;--f-lab:14px;--f-cap:13px;--f-val:13px;--f-mid:18px;--f-big:24px;
+position:relative;inset:auto;display:block;overflow:visible;padding:28px 20px 40px;border-bottom:1px solid var(--rule)}
+.ui,.prog{display:none}
+.slide--cover{display:flex;min-height:100vh;min-height:100svh;border-bottom:0}
+.brand{top:28px;left:20px}
+.brand img{height:10px}
+.cv-t{font-size:9.4vw;line-height:1.25}
+.rh{margin-bottom:22px}
+.sh{gap:6px;padding-bottom:18px;margin-bottom:28px}
+.sh-s .sep{margin:0 .3em}
+.sb,.sb--g,.sb--c,.sb--o{display:block}
+.zone + .zone{margin-top:44px}
+.zh{flex-wrap:wrap;padding-bottom:12px;margin-bottom:18px}
+.stack{gap:30px}
+.meta{flex-wrap:wrap}
+.pt{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+.dng{padding:18px 0}
+.dng:first-child{padding-top:0}
+.dn{width:112px}
+.dn b{font-size:22px}
+.rk li{gap:9px;padding:12px 0}
+.rk-r{grid-template-columns:22px minmax(0,1fr) auto}
+.wf{column-gap:8px}.wf-x{column-gap:8px}
+.stack .wfb + .wfb{margin-top:6px}
+.fn{grid-template-columns:minmax(0,1fr) 84px;column-gap:14px}
+.fn-s{min-height:76px}
+.ht{gap:6px}
+.hc{min-height:54px}
+.lp li{grid-template-columns:104px minmax(0,1fr) 62px;column-gap:10px;padding:5px 0}
+.lp-t i::after,.lp-t{height:7px}.lp-t i::after{width:7px;right:-3.5px;margin-top:-3.5px}
+.db li{grid-template-columns:104px minmax(0,1fr);column-gap:6px}
+.db-i{left:34px;right:54px}
+.db-i i{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
+.mx li{grid-template-columns:104px minmax(0,1fr) 52px;column-gap:10px;padding:7px 0}
+.mx-b i b{line-height:16px;font-size:12px;padding:0 5px}
+.py{grid-template-columns:120px minmax(0,1fr);column-gap:16px;row-gap:6px}
+.zone .gap{margin-top:28px}
+.dy{gap:10px}
+.dy li{grid-template-columns:84px minmax(0,1fr) 52px;column-gap:10px}
+.say{padding-top:14px}
+.mt{display:block}
+.mt > .th{display:none}
+.mt > *{padding:0;border-bottom:0;display:block}
+.mt > .mt-n{display:flex;padding-top:22px;border-top:1px solid var(--rule-light)}
+.mt > .mt-n.first{padding-top:0;border-top:0}
+.mt > .mt-e{margin-top:10px}
+.mt > .mt-e b{display:block}
+.mt > .mt-a{margin-top:10px}
+.mt > .ap{margin:12px 0 22px;padding:14px 16px}
+.mt > .ap b{display:block}
+.ex{margin-top:0}
+.cs{display:grid;grid-template-columns:minmax(0,1fr);row-gap:36px;justify-items:center}
+.cs li{width:100%;max-width:326px}
+.eb{max-height:none}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="0" aria-label="슬라이드 7장">
+<section class="sl" id="p1" data-n="1" aria-label="표지"><div class="st"><div class="slide slide--cover"><span class="brand"><img src="images/mindbridge_logo.svg" alt="MIND BRIDGE"></span><div class="cv-m"><h1 class="cv-t">2026년 본사 인스타그램<br>운영 성과분석</h1></div><span class="prog" style="width:14.29%" aria-hidden="true"></span></div></div></section>
+<section class="sl" id="p2" data-n="2" aria-label="콘텐츠 성과"><div class="st"><div class="slide "><div class="rh"><span class="rh-t">2026년 본사 인스타그램 운영 성과분석</span><span class="rh-c">02 <span class="total">/ 04</span></span></div><header class="sh"><div class="sh-m"><h2 class="sh-t">콘텐츠 성과</h2></div><p class="sh-s">하반기 하루 평균 조회수 <strong>2.3배</strong><span class="sep">·</span>셀럽 게시물 좋아요 비중 <strong>97%</strong></p></header><div class="sb"><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">추이</span>월별 하루 평균 조회수</h3></div><div class="stack"><div><div class="meta"><span class="acc">본계정</span><span class="avg">상반기 평균 <strong>11.2만</strong><span class="dot">·</span>하반기 평균 <strong>25.7만</strong></span></div><div class="tr-c"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="본계정 월별 하루 평균 조회수 꺾은선"><line x1="0" y1="1000" x2="1000" y2="1000" stroke="#dddddd" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" y1="620" x2="1000" y2="620" stroke="#eeeeee" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" y1="240" x2="1000" y2="240" stroke="#eeeeee" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="500" y1="180" x2="500" y2="1000" stroke="#dddddd" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><line x1="30" y1="830.44" x2="482.27" y2="830.44" stroke="#999999" stroke-width="1" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><line x1="517.73" y1="610.92" x2="970" y2="610.92" stroke="#191919" stroke-width="1" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><polygon points="30,785.02 115.45,803.19 200.91,878.88 286.36,842.55 371.82,850.12 457.27,824.38 542.73,869.8 628.18,358.09 713.64,780.48 799.09,624.54 884.55,679.04 970,240 970,1000 30,1000" fill="#191919" fill-opacity="0.035"/><polyline points="30,785.02 115.45,803.19 200.91,878.88 286.36,842.55 371.82,850.12 457.27,824.38 542.73,869.8 628.18,358.09 713.64,780.48 799.09,624.54 884.55,679.04 970,240" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg><i class="pt" style="left:62.82%;top:35.81%"></i><span class="pl" style="left:62.82%;top:35.81%">42.4만</span><i class="pt" style="left:97%;top:24%"></i><span class="pl e" style="left:97%;top:24%">50.2만</span></div><div class="tr-x" aria-hidden="true"><span class="" style="left:3%">1</span><span class="" style="left:11.55%">2</span><span class="" style="left:20.09%">3</span><span class="" style="left:28.64%">4</span><span class="" style="left:37.18%">5</span><span class="" style="left:45.73%">6</span><span class="" style="left:54.27%">7</span><span class="on" style="left:62.82%">8</span><span class="" style="left:71.36%">9</span><span class="" style="left:79.91%">10</span><span class="" style="left:88.45%">11</span><span class="on" style="left:97%">12</span></div></div><div><div class="meta"><span class="acc">우먼계정<span class="note">2월 개설</span></span><span class="avg">상반기 평균 <strong>2.7만</strong><span class="dot">·</span>하반기 평균 <strong>4.3만</strong></span></div><div class="tr-c"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="우먼계정 월별 하루 평균 조회수 꺾은선"><line x1="0" y1="1000" x2="1000" y2="1000" stroke="#dddddd" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" y1="620" x2="1000" y2="620" stroke="#eeeeee" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" y1="240" x2="1000" y2="240" stroke="#eeeeee" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="500" y1="180" x2="500" y2="1000" stroke="#dddddd" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><line x1="115.45" y1="620" x2="482.27" y2="620" stroke="#999999" stroke-width="1" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><line x1="517.73" y1="394.81" x2="970" y2="394.81" stroke="#191919" stroke-width="1" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><polygon points="115.45,394.81 200.91,662.22 286.36,704.44 371.82,711.48 457.27,612.96 542.73,662.22 628.18,408.89 713.64,268.15 799.09,451.11 884.55,254.07 970,240 970,1000 115.45,1000" fill="#191919" fill-opacity="0.035"/><polyline points="115.45,394.81 200.91,662.22 286.36,704.44 371.82,711.48 457.27,612.96 542.73,662.22 628.18,408.89 713.64,268.15 799.09,451.11 884.55,254.07 970,240" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg><i class="pt" style="left:11.55%;top:39.48%"></i><span class="pl" style="left:11.55%;top:39.48%">4.3만</span><i class="pt" style="left:97%;top:24%"></i><span class="pl e" style="left:97%;top:24%">5.4만</span></div><div class="tr-x" aria-hidden="true"><span class="off" style="left:3%">1</span><span class="on" style="left:11.55%">2</span><span class="" style="left:20.09%">3</span><span class="" style="left:28.64%">4</span><span class="" style="left:37.18%">5</span><span class="" style="left:45.73%">6</span><span class="" style="left:54.27%">7</span><span class="" style="left:62.82%">8</span><span class="" style="left:71.36%">9</span><span class="" style="left:79.91%">10</span><span class="" style="left:88.45%">11</span><span class="on" style="left:97%">12</span></div></div></div></article><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">구성</span>게시 건수 대 좋아요 비중</h3><div class="lg"><span><i class=""></i>셀럽</span><span><i class="m"></i>상품</span><span><i class="l"></i>그 외</span></div></div><div class="stack" style="gap:0"><div class="dng"><div class="meta"><span class="acc">본계정</span><span class="cnt">게시물 196건</span></div><div class="dnp"><div class="dnc"><div class="dn"><svg viewBox="0 0 110 110" role="img" aria-label="본계정 게시 건수 구성: 셀럽 32%, 상품 37%, 그 외 31%"><circle cx="55" cy="55" r="42" fill="none" stroke="#eeeeee" stroke-width="11"/><circle cx="55" cy="55" r="42" fill="none" stroke="#191919" stroke-width="11" stroke-dasharray="84.45 263.89" stroke-dashoffset="0.00" transform="rotate(-90 55 55)"/><circle cx="55" cy="55" r="42" fill="none" stroke="#c4c4c4" stroke-width="11" stroke-dasharray="97.64 263.89" stroke-dashoffset="-84.45" transform="rotate(-90 55 55)"/></svg><b>32%</b></div><span class="dnl">게시 건수</span></div><div class="dnc"><div class="dn"><svg viewBox="0 0 110 110" role="img" aria-label="본계정 좋아요 구성: 셀럽 97%, 그 외 3%"><circle cx="55" cy="55" r="42" fill="none" stroke="#eeeeee" stroke-width="11"/><circle cx="55" cy="55" r="42" fill="none" stroke="#191919" stroke-width="11" stroke-dasharray="255.98 263.89" stroke-dashoffset="0.00" transform="rotate(-90 55 55)"/></svg><b>97%</b></div><span class="dnl">좋아요</span></div></div></div><div class="dng"><div class="meta"><span class="acc">우먼계정</span><span class="cnt">게시물 177건</span></div><div class="dnp"><div class="dnc"><div class="dn"><svg viewBox="0 0 110 110" role="img" aria-label="우먼계정 게시 건수 구성: 셀럽 20%, 상품 54%, 그 외 26%"><circle cx="55" cy="55" r="42" fill="none" stroke="#eeeeee" stroke-width="11"/><circle cx="55" cy="55" r="42" fill="none" stroke="#191919" stroke-width="11" stroke-dasharray="52.78 263.89" stroke-dashoffset="0.00" transform="rotate(-90 55 55)"/><circle cx="55" cy="55" r="42" fill="none" stroke="#c4c4c4" stroke-width="11" stroke-dasharray="142.50 263.89" stroke-dashoffset="-52.78" transform="rotate(-90 55 55)"/></svg><b>20%</b></div><span class="dnl">게시 건수</span></div><div class="dnc"><div class="dn"><svg viewBox="0 0 110 110" role="img" aria-label="우먼계정 좋아요 구성: 셀럽 52%, 상품 13%, 그 외 35%"><circle cx="55" cy="55" r="42" fill="none" stroke="#eeeeee" stroke-width="11"/><circle cx="55" cy="55" r="42" fill="none" stroke="#191919" stroke-width="11" stroke-dasharray="137.22 263.89" stroke-dashoffset="0.00" transform="rotate(-90 55 55)"/><circle cx="55" cy="55" r="42" fill="none" stroke="#c4c4c4" stroke-width="11" stroke-dasharray="34.31 263.89" stroke-dashoffset="-137.22" transform="rotate(-90 55 55)"/></svg><b>52%</b></div><span class="dnl">좋아요</span></div></div></div></div></article><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">순위</span>정해인 착용 아이템별 좋아요</h3></div><ol class="rk"><li><div class="rk-r"><span class="rk-n">1</span><span class="rk-t">레이어드 브이넥 니트</span><span class="rk-v">15,480</span></div><div class="rk-b"><i style="width:100%"></i></div></li><li><div class="rk-r"><span class="rk-n">2</span><span class="rk-t">FIRST LOOK FALL OUTER</span><span class="rk-v">13,713</span></div><div class="rk-b"><i style="width:88.59%"></i></div></li><li><div class="rk-r"><span class="rk-n">3</span><span class="rk-t">발마칸 코트</span><span class="rk-v">13,319</span></div><div class="rk-b"><i style="width:86.04%"></i></div></li><li><div class="rk-r"><span class="rk-n">4</span><span class="rk-t">미니멀 다운</span><span class="rk-v">10,926</span></div><div class="rk-b"><i style="width:70.58%"></i></div></li><li><div class="rk-r"><span class="rk-n">5</span><span class="rk-t">AIR WOOL 니트</span><span class="rk-v">10,276</span></div><div class="rk-b"><i style="width:66.38%"></i></div></li></ol></article></div><span class="prog" style="width:28.57%" aria-hidden="true"></span></div></div></section>
+<section class="sl" id="p3" data-n="3" aria-label="계정 성장"><div class="st"><div class="slide "><div class="rh"><span class="rh-t">2026년 본사 인스타그램 운영 성과분석</span><span class="rh-c">03 <span class="total">/ 04</span></span></div><header class="sh"><div class="sh-m"><h2 class="sh-t">계정 성장</h2></div><p class="sh-s">팔로워 순증 <strong>1,391명</strong><span class="sep">·</span>12월 하루 평균 조회수 1월 대비 <strong>3.5배</strong></p></header><div class="sb sb--g"><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">증감</span>팔로워 1/1(목)-12/21(월)</h3></div><div class="stack"><div class="wfb"><div class="meta"><span class="acc">본계정</span><span class="avg">순증 <strong>1,391명</strong></span></div><div class="wf" style="--ar:485/236" role="img" aria-label="본계정 팔로워 증감: 연초 50,970, 신규 12,803, 취소 11,412, 현재 52,361"><div class="wf-c"><i class="l" style="bottom:0%;height:63.94%"></i><span style="bottom:63.94%">50,970</span></div><div class="wf-c"><i class="" style="bottom:63.94%;height:16.06%"></i><span style="bottom:80%">+12,803</span></div><div class="wf-c"><i class="m" style="bottom:65.68%;height:14.32%"></i><span style="bottom:80%">-11,412</span></div><div class="wf-c"><i class="" style="bottom:0%;height:65.68%"></i><span style="bottom:65.68%">52,361</span></div></div><div class="wf-x" aria-hidden="true"><span>연초</span><span>신규 팔로우</span><span>팔로우 취소</span><span>현재</span></div></div><div class="wfb"><div class="meta"><span class="acc">우먼계정<span class="note">2/3(화) 개설</span></span><span class="avg">순증 <strong>1,486명</strong></span></div><div class="wf" style="--ar:485/170" role="img" aria-label="우먼계정 팔로워 증감: 신규 1,819, 취소 362, 현재 1,486"><div class="wf-c"><i class="l" style="bottom:0%;height:0.6%"></i><span style="bottom:0.6%">0</span></div><div class="wf-c"><i class="" style="bottom:0%;height:80%"></i><span style="bottom:80%">+1,819</span></div><div class="wf-c"><i class="m" style="bottom:64.08%;height:15.92%"></i><span style="bottom:80%">-362</span></div><div class="wf-c"><i class="" style="bottom:0%;height:65.35%"></i><span style="bottom:65.35%">1,486</span></div></div><div class="wf-x" aria-hidden="true"><span>연초</span><span>신규 팔로우</span><span>팔로우 취소</span><span>현재</span></div></div></div></article><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">전환</span>조회 · 방문 · 팔로우 단계</h3></div><div class="fn"><span class="fn-h">본계정</span><span class="fn-h w">우먼계정</span><div class="fn-s s1"><span>조회수</span><b>6,497만</b></div><b class="fn-w">1,153만</b><span class="fn-r">방문 비율<strong>0.31%</strong></span><span class="fn-r w">0.30%</span><div class="fn-s s2"><span>프로필 방문</span><b>19.8만</b></div><b class="fn-w">3.5만</b><span class="fn-r">팔로우 비율<strong>6.5%</strong></span><span class="fn-r w">5.2%</span><div class="fn-s s3"><span>신규 팔로우</span><b>12,803</b></div><b class="fn-w">1,819</b></div></article><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">배수</span>하루 평균 · 연초 대 12월</h3></div><div class="ht"><span></span><div class="ht-h"><b>본계정</b><span>1월 대 12월</span></div><div class="ht-h"><b>우먼계정</b><span>2월 대 12월</span></div><span class="ht-n">반응</span><div class="hc k">5.1배</div><div class="hc ">1.5배</div><span class="ht-n">조회수</span><div class="hc k">3.5배</div><div class="hc ">1.3배</div><span class="ht-n">신규 팔로우</span><div class="hc ">1.3배</div><div class="hc ">1.4배</div><span class="ht-n">프로필 방문</span><div class="hc w">0.9배</div><div class="hc w">0.8배</div></div><div class="lg ht-l"><span><i class=""></i>3배 이상</span><span><i class="l"></i>1-3배</span><span><i class="w"></i>1배 미만</span></div></article></div><span class="prog" style="width:42.86%" aria-hidden="true"></span></div></div></section>
+<section class="sl" id="p4" data-n="4" aria-label="경쟁 계정 비교"><div class="st"><div class="slide "><div class="rh"><span class="rh-t">2026년 본사 인스타그램 운영 성과분석</span><span class="rh-c">04 <span class="total">/ 04</span></span></div><header class="sh"><div class="sh-m"><h2 class="sh-t">경쟁 계정 비교</h2></div><p class="sh-s">셀럽 게시물 반응 <strong>경쟁 상위권</strong><span class="sep">·</span>팔로워 17개 계정 중 <strong>10위</strong></p></header><div class="sb sb--c"><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">규모</span>팔로워 수</h3></div><ol class="lp"><li><span>유니클로</span><span class="lp-t"><i style="width:100%"></i></span><span class="lp-v">44.2만</span></li><li><span>에잇세컨즈</span><span class="lp-t"><i style="width:78.96%"></i></span><span class="lp-v">34.9만</span></li><li><span>던스트</span><span class="lp-t"><i style="width:43.67%"></i></span><span class="lp-v">19.3만</span></li><li><span>쿠어</span><span class="lp-t"><i style="width:27.6%"></i></span><span class="lp-v">12.2만</span></li><li><span>무신사 스탠다드</span><span class="lp-t"><i style="width:27.38%"></i></span><span class="lp-v">12.1만</span></li><li><span>미쏘</span><span class="lp-t"><i style="width:23.98%"></i></span><span class="lp-v">10.6만</span></li><li><span>포터리</span><span class="lp-t"><i style="width:23.3%"></i></span><span class="lp-v">10.3만</span></li><li><span>인사일런스</span><span class="lp-t"><i style="width:16.29%"></i></span><span class="lp-v">7.2만</span></li><li><span>어나더오피스</span><span class="lp-t"><i style="width:13.12%"></i></span><span class="lp-v">5.8만</span></li><li class=me><span>MB 본계정</span><span class="lp-t"><i style="width:11.76%"></i></span><span class="lp-v">5.2만</span></li><li><span>프로젝트엠</span><span class="lp-t"><i style="width:10.18%"></i></span><span class="lp-v">4.5만</span></li><li><span>수아레</span><span class="lp-t"><i style="width:5.66%"></i></span><span class="lp-v">2.5만</span></li><li><span>드로우핏</span><span class="lp-t"><i style="width:4.3%"></i></span><span class="lp-v">1.9만</span></li><li><span>로가디스</span><span class="lp-t"><i style="width:3.39%"></i></span><span class="lp-v">1.5만</span></li><li><span>TNGT</span><span class="lp-t"><i style="width:2.26%"></i></span><span class="lp-v">1.0만</span></li><li><span>드로우핏 우먼</span><span class="lp-t"><i style="width:0.93%"></i></span><span class="lp-v">4,136명</span></li><li class=me><span>MB 우먼계정</span><span class="lp-t"><i style="width:0.6%"></i></span><span class="lp-v">1,486명</span></li></ol></article><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">반응</span>게시물 1건당 평균 좋아요 · 최근 3개월</h3><div class="lg"><span><i class="w"></i>상품</span><span><i class=""></i>셀럽</span></div></div><ol class="db"><li><span class="db-n">던스트</span><div class="db-k"><div class="db-i"><u style="left:46.42%;width:50.22%"></u><i class="p" style="left:46.42%"></i><span class="p" style="right:calc(53.58% + calc(14*var(--u)))">247</span><i style="left:96.64%"></i><span style="left:calc(96.64% + calc(14*var(--u)))">7,930</span></div></div></li><li><span class="db-n">미쏘</span><div class="db-k"><div class="db-i"><i style="left:94.74%"></i><span style="left:calc(94.74% + calc(14*var(--u)))">6,954</span></div></div></li><li class=me><span class="db-n">MB 본계정</span><div class="db-k"><div class="db-i"><u style="left:37.57%;width:55.19%"></u><i class="p" style="left:37.57%"></i><span class="p" style="right:calc(62.43% + calc(14*var(--u)))">134</span><i style="left:92.76%"></i><span style="left:calc(92.76% + calc(14*var(--u)))">6,064</span></div></div></li><li><span class="db-n">무신사 스탠다드</span><div class="db-k"><div class="db-i"><u style="left:41.92%;width:42.82%"></u><i class="p" style="left:41.92%"></i><span class="p" style="right:calc(58.08% + calc(14*var(--u)))">181</span><i style="left:84.74%"></i><span style="left:calc(84.74% + calc(14*var(--u)))">3,486</span></div></div></li><li><span class="db-n">유니클로</span><div class="db-k"><div class="db-i"><u style="left:59.58%;width:14.25%"></u><i class="p" style="left:59.58%"></i><span class="p" style="right:calc(40.42% + calc(14*var(--u)))">613</span><i style="left:73.84%"></i><span style="left:calc(73.84% + calc(14*var(--u)))">1,641</span></div></div></li><li class=me><span class="db-n">MB 우먼계정</span><div class="db-k"><div class="db-i"><u style="left:9.29%;width:39.65%"></u><i class="p" style="left:9.29%"></i><span class="p" style="right:calc(90.71% + calc(14*var(--u)))">19</span><i style="left:48.94%"></i><span style="left:calc(48.94% + calc(14*var(--u)))">294</span></div></div></li><li><span class="db-n">포터리</span><div class="db-k"><div class="db-i"><i class="p" style="left:36.45%"></i><span class="p" style="left:calc(36.45% + calc(14*var(--u)))">124</span></div></div></li><li><span class="db-n">수아레</span><div class="db-k"><div class="db-i"><i class="p" style="left:21.12%"></i><span class="p" style="left:calc(21.12% + calc(14*var(--u)))">43</span></div></div></li><li class="ax" aria-hidden="true"><span></span><div class="db-k"><div class="db-i"><span style="left:0%">10</span><span style="left:33.33%">100</span><span style="left:66.67%">1천</span><span style="left:100%">1만</span></div></div></li></ol></article><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">운영</span>게시물 유형 구성</h3><div class="lg"><span><i class=""></i>셀럽 · 협업</span><span><i class="m"></i>상품</span><span><i class="r"></i>세일 · 이벤트</span></div></div><ol class="mx"><li class="hd" aria-hidden="true"><span></span><span></span><span class="mx-v">주당 게시</span></li><li><span>미쏘</span><div class="mx-b" role="img" aria-label="미쏘 유형 구성: 셀럽 · 협업 82%, 상품 14%, 세일 · 이벤트 4%"><i style="width:82%"><b>82%</b></i><i class="m" style="width:14%"></i><i class="l" style="width:4%"></i></div><span class="mx-v">2.2건</span></li><li class=me><span>MB 우먼계정</span><div class="mx-b" role="img" aria-label="MB 우먼계정 유형 구성: 셀럽 · 협업 56%, 상품 38%, 세일 · 이벤트 6%"><i style="width:56%"><b>56%</b></i><i class="m" style="width:38%"></i><i class="l" style="width:6%"></i></div><span class="mx-v">3.8건</span></li><li><span>무신사 스탠다드</span><div class="mx-b" role="img" aria-label="무신사 스탠다드 유형 구성: 셀럽 · 협업 48%, 상품 20%, 세일 · 이벤트 14%"><i style="width:48%"><b>48%</b></i><i class="m" style="width:20%"></i><i class="l" style="width:14%"></i></div><span class="mx-v">14.9건</span></li><li class=me><span>MB 본계정</span><div class="mx-b" role="img" aria-label="MB 본계정 유형 구성: 셀럽 · 협업 44%, 상품 42%, 세일 · 이벤트 12%"><i style="width:44%"><b>44%</b></i><i class="m" style="width:42%"></i><i class="l" style="width:12%"></i></div><span class="mx-v">3.7건</span></li><li><span>던스트</span><div class="mx-b" role="img" aria-label="던스트 유형 구성: 셀럽 · 협업 27%, 상품 24%, 세일 · 이벤트 24%"><i style="width:27%"><b>27%</b></i><i class="m" style="width:24%"></i><i class="l" style="width:24%"></i></div><span class="mx-v">2.8건</span></li><li><span>유니클로</span><div class="mx-b" role="img" aria-label="유니클로 유형 구성: 셀럽 · 협업 21%, 상품 40%, 세일 · 이벤트 25%"><i style="width:21%"></i><i class="m" style="width:40%"></i><i class="l" style="width:25%"></i></div><span class="mx-v">17.0건</span></li><li><span>프로젝트엠</span><div class="mx-b" role="img" aria-label="프로젝트엠 유형 구성: 셀럽 · 협업 16%, 상품 66%, 세일 · 이벤트 16%"><i style="width:16%"></i><i class="m" style="width:66%"></i><i class="l" style="width:16%"></i></div><span class="mx-v">3.4건</span></li><li><span>수아레</span><div class="mx-b" role="img" aria-label="수아레 유형 구성: 셀럽 · 협업 9%, 상품 64%, 세일 · 이벤트 26%"><i style="width:9%"></i><i class="m" style="width:64%"></i><i class="l" style="width:26%"></i></div><span class="mx-v">9.4건</span></li></ol></article></div><span class="prog" style="width:57.14%" aria-hidden="true"></span></div></div></section>
+<section class="sl" id="p5" data-n="5" aria-label="부록 1 스파오 협찬 운영"><div class="st"><div class="slide "><div class="rh"><span class="rh-t">부록 · 본사 협찬 참고</span><span class="rh-c"><span class="k">부록</span>1 <span class="total">/ 3</span></span></div><header class="sh"><div class="sh-m"><h2 class="sh-t">스파오 협찬 운영</h2></div><p class="sh-s">서포터즈 중심 <strong>4층 구조</strong><span class="sep">·</span>12/20(일) 하루 <strong>124건</strong> 동시 게시<span class="sep">·</span>캡션 구성 고정</p></header><div class="sb sb--o"><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">운영</span>협찬 4층 구조</h3></div><div class="stack"><div class="py" role="img" aria-label="스파오 협찬 4층 구조: 위에서부터 셀럽 · 행사, 모델 PICK, 크리에이터 2기, 챌린저스 2기"><i class="py-s t1"></i><div class="py-l"><b>셀럽 · 행사</b><span>좋아요 1.7만-1.9만</span></div><i class="py-s t2"></i><div class="py-l"><b>모델 PICK</b><span>2주 쿠폰 기획전</span></div><i class="py-s t3"></i><div class="py-l"><b>크리에이터 2기</b><span>4-9월 반복 게시</span></div><i class="py-s t4"></i><div class="py-l"><b>챌린저스 2기</b><span>협찬 게시물의 88%</span></div></div><div class="gap"><p class="sub">참여 계정 팔로워</p><div class="band" role="img" aria-label="참여 계정 팔로워 구성: 1천 미만 42%, 1천-5천 40%, 5천 이상 18%"><i style="width:42%"></i><i class="m" style="width:40%"></i><i class="l" style="width:18%"></i></div><div class="lg"><span><i></i>1천 미만 <strong>42%</strong></span><span><i class="m"></i>1천-5천 <strong>40%</strong></span><span><i class="l"></i>5천 이상 <strong>18%</strong></span></div></div></div></article><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">흐름</span>게시일 · 시간대</h3></div><div class="stack"><ol class="dy"><li><span>12/18(금)</span><span class="lp-t"><i style="width:0.81%"></i></span><span class="lp-v">1건</span></li><li><span>12/19(토)</span><span class="lp-t"><i style="width:2.42%"></i></span><span class="lp-v">3건</span></li><li class=me><span>12/20(일)</span><span class="lp-t"><i style="width:100%"></i></span><span class="lp-v">124건</span></li><li><span>12/21(월)</span><span class="lp-t"><i style="width:13.71%"></i></span><span class="lp-v">17건</span></li><li><span>12/22(화)</span><span class="lp-t"><i style="width:2.42%"></i></span><span class="lp-v">3건</span></li></ol><div class="gap"><p class="sub">12/20(일) 시간대</p><div class="hr" role="img" aria-label="12/20(일) 시간대별 협찬 게시물 수: 13시와 17-23시에 시간당 9-15건"><i class="s"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="s"></i><i class=""></i><i class="k"></i><i class=""></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><div class="hr-x" aria-hidden="true"><span style="left:0">0시</span><span style="left:50%">12시</span><span style="left:75%">18시</span><span>23시</span></div><div class="lg"><span><i class=""></i>10건 이상</span><span><i class="s"></i>6-9건</span><span><i class="l"></i>5건 이하</span></div></div><p class="say">18-23시 게시 비중<strong>55%</strong></p></div></article><article class="zone"><div class="zh"><h3 class="zt"><span class="zc">패턴</span>릴스 100% · 캡션 구성 순서</h3></div><ol class="rk"><li><div class="rk-r"><span class="rk-n">1</span><span class="rk-t">광고 · 협찬 표기 첫머리</span><span class="rk-v">72%</span></div><div class="rk-b"><i style="width:72%"></i></div></li><li><div class="rk-r"><span class="rk-n">2</span><span class="rk-t">저장 · 공유 훅</span><span class="rk-v">22%</span></div><div class="rk-b"><i style="width:22%"></i></div></li><li><div class="rk-r"><span class="rk-n">3</span><span class="rk-t">품번 기재</span><span class="rk-v">46%</span></div><div class="rk-b"><i style="width:46%"></i></div></li><li><div class="rk-r"><span class="rk-n">4</span><span class="rk-t">@spao_kr 태그</span><span class="rk-v">84%</span></div><div class="rk-b"><i style="width:84%"></i></div></li><li><div class="rk-r"><span class="rk-n">5</span><span class="rk-t">댓글 유도</span><span class="rk-v">27%</span></div><div class="rk-b"><i style="width:27%"></i></div></li></ol></article></div><span class="prog" style="width:71.43%" aria-hidden="true"></span></div></div></section>
+<section class="sl" id="p6" data-n="6" aria-label="부록 2 스파오 협찬 장점 · 벤치마크"><div class="st"><div class="slide "><div class="rh"><span class="rh-t">부록 · 본사 협찬 참고</span><span class="rh-c"><span class="k">부록</span>2 <span class="total">/ 3</span></span></div><header class="sh"><div class="sh-m"><h2 class="sh-t">스파오 협찬 장점 · 벤치마크</h2></div><p class="sh-s">운영 방식 <strong>4개</strong><span class="sep">·</span>장점<span class="sep">·</span>본사 협찬 활용 방안</p></header><div class="sb sb--1"><div class="mt"><span class="th">운영 방식</span><span class="th">근거</span><span class="th">장점</span><span class="th ap">본사 협찬 활용</span><div class="mt-n first"><i>1</i><b>동시 게시</b></div><div class="mt-e"><b>124건</b><span>12/20(일) 하루 게시</span></div><p class="mt-a">세일 기간 태그 탭 · 해시태그 노출 집중</p><div class="ap"><b>마인드브릿저 게시일 통일</b><span>론칭일 · 세일 시작일 기준</span></div><div class="mt-n"><i>2</i><b>캡션 구성 고정</b></div><div class="mt-e"><b>84%</b><span>@spao_kr 태그 기재 · 품번 46%</span></div><p class="mt-a">게시물마다 브랜드 계정 · 상품 정보 연결</p><div class="ap"><b>캡션 가이드 배포</b><span>표기 · 품번 · @계정 순서 · 게시 전 표기 검수</span></div><div class="mt-n"><i>3</i><b>댓글 유도</b></div><div class="mt-e"><b>54% 대 26%</b><span>좋아요 100개 이상 비율 · 유도 대 미유도</span></div><p class="mt-a">반응 상위 게시물 비율 2배 · DM 구매 링크 전달</p><div class="ap"><b>댓글 키워드 링크 도입</b><span>정해인 · 원지안 착용 아이템 게시물</span></div><div class="mt-n"><i>4</i><b>소규모 계정 다수</b></div><div class="mt-e"><b>152개</b><span>절반이 팔로워 1,100명 이하</span></div><p class="mt-a">특정 계정 의존도 분산 · 좋아요 1천 이상 6건</p><div class="ap"><b>기존 10-20명 규모 유지</b><span>셀럽 착용 아이템 · 품번 지정</span></div></div><p class="ex"><b>적용 제외</b>150개 계정 기수 운영(운영 인력) · 가격 소구(브랜드 톤)</p></div><span class="prog" style="width:85.71%" aria-hidden="true"></span></div></div></section>
+<section class="sl" id="p7" data-n="7" aria-label="부록 3 스파오 우수 게시물"><div class="st"><div class="slide "><div class="rh"><span class="rh-t">부록 · 본사 협찬 참고</span><span class="rh-c"><span class="k">부록</span>3 <span class="total">/ 3</span></span></div><header class="sh"><div class="sh-m"><h2 class="sh-t">스파오 우수 게시물</h2></div><p class="sh-s">협찬 표기 릴스 좋아요 상위<span class="sep">·</span>유형별 <strong>6건</strong><span class="sep">·</span>수치 12/22(화) 기준</p></header><div class="sb sb--1"><ol class="cs"><li><div class="eb" data-code="DYU-bU9zn1F" data-title="@____yundi 릴스"><a class="eb-f" href="https://www.instagram.com/reel/DYU-bU9zn1F/" target="_blank" rel="noopener">원본 릴스 열기</a></div><p class="cs-a"><i>1</i><a href="https://www.instagram.com/reel/DYU-bU9zn1F/" target="_blank" rel="noopener">@____yundi</a></p><p class="cs-d">5/15(금)</p><p class="cs-k">좋아요 <strong>6,605</strong> · 댓글 <strong>39</strong></p><p class="cs-t">음악 추천 형식 차용</p></li><li><div class="eb" data-code="DhLFbhgSIkJ" data-title="@hndoldol 릴스"><a class="eb-f" href="https://www.instagram.com/reel/DhLFbhgSIkJ/" target="_blank" rel="noopener">원본 릴스 열기</a></div><p class="cs-a"><i>2</i><a href="https://www.instagram.com/reel/DhLFbhgSIkJ/" target="_blank" rel="noopener">@hndoldol</a></p><p class="cs-d">12/20(일) 23시</p><p class="cs-k">좋아요 <strong>4,657</strong> · 댓글 <strong>97</strong></p><p class="cs-t">야상 단품 리뷰 · 단점 병기</p></li><li><div class="eb" data-code="DhJyCUeM8RA" data-title="@ahryeona 릴스"><a class="eb-f" href="https://www.instagram.com/reel/DhJyCUeM8RA/" target="_blank" rel="noopener">원본 릴스 열기</a></div><p class="cs-a"><i>3</i><a href="https://www.instagram.com/reel/DhJyCUeM8RA/" target="_blank" rel="noopener">@ahryeona</a></p><p class="cs-d">12/20(일) 11시</p><p class="cs-k">좋아요 <strong>1,731</strong> · 댓글 <strong>728</strong></p><p class="cs-t">신상품 1종 집중 · 댓글 유도</p></li><li><div class="eb" data-code="DhIpGbtxkRx" data-title="@baeksooke 릴스"><a class="eb-f" href="https://www.instagram.com/reel/DhIpGbtxkRx/" target="_blank" rel="noopener">원본 릴스 열기</a></div><p class="cs-a"><i>4</i><a href="https://www.instagram.com/reel/DhIpGbtxkRx/" target="_blank" rel="noopener">@baeksooke</a></p><p class="cs-d">12/20(일) 0시</p><p class="cs-k">좋아요 <strong>1,171</strong> · 댓글 <strong>53</strong></p><p class="cs-t">세일 코디 추천 · 품번 4개</p></li><li><div class="eb" data-code="DhJzTLGyDFo" data-title="@h.aeone 릴스"><a class="eb-f" href="https://www.instagram.com/reel/DhJzTLGyDFo/" target="_blank" rel="noopener">원본 릴스 열기</a></div><p class="cs-a"><i>5</i><a href="https://www.instagram.com/reel/DhJzTLGyDFo/" target="_blank" rel="noopener">@h.aeone</a></p><p class="cs-d">12/20(일) 11시</p><p class="cs-k">좋아요 <strong>999</strong> · 댓글 <strong>216</strong></p><p class="cs-t">룩 번호 구성 · 댓글 요청 시 링크</p></li><li><div class="eb" data-code="DhNvJNzxXc0" data-title="@i3jaee 릴스"><a class="eb-f" href="https://www.instagram.com/reel/DhNvJNzxXc0/" target="_blank" rel="noopener">원본 릴스 열기</a></div><p class="cs-a"><i>6</i><a href="https://www.instagram.com/reel/DhNvJNzxXc0/" target="_blank" rel="noopener">@i3jaee</a></p><p class="cs-d">12/21(월) 23시</p><p class="cs-k">좋아요 <strong>592</strong> · 댓글 <strong>56</strong></p><p class="cs-t">균일가 소구 · 스커트 5종</p></li></ol></div><span class="prog" style="width:100%" aria-hidden="true"></span></div></div></section>
+</main>
+<div class="ui" id="ui"><div class="ui-st"><div class="ui-in">
+  <button type="button" class="ui-a ui-prev" data-act="prev" aria-label="이전 장" title="이전 장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg></button>
+  <button type="button" class="ui-a ui-next" data-act="next" aria-label="다음 장" title="다음 장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+  <button type="button" class="ui-fs" data-act="fs" hidden aria-label="전체 화면" title="전체 화면 (F)"><svg class="i-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+</div></div></div>
+<script>
+(function () {
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.sl'));
+  var total = slides.length;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var last = -1, moved = false;
+  var btnPrev = document.querySelector('.ui-prev'), btnNext = document.querySelector('.ui-next');
+
+  // upright phone: the page scrolls down instead of turning sideways
+  var mq = window.matchMedia('(max-width:820px) and (orientation:portrait)');
+  function mob() { return mq.matches; }
+  function cur() {
+    if (mob()) {
+      var y = window.pageYOffset + window.innerHeight * 0.35, i = 0;
+      for (var n = 0; n < total; n++) { if (slides[n].offsetTop <= y) i = n; else break; }
+      return i;
+    }
+    return Math.max(0, Math.min(total - 1, Math.round(deck.scrollLeft / deck.clientWidth)));
+  }
+  function go(i, instant) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (mob()) window.scrollTo({ top: slides[i].offsetTop, behavior: instant || reduced ? 'auto' : 'smooth' });
+    else deck.scrollTo({ left: i * deck.clientWidth, behavior: instant || reduced ? 'auto' : 'smooth' });
+    // scroll events can lag behind a programmatic move, so re-check where the deck landed
+    setTimeout(sync, 0); setTimeout(sync, 450); setTimeout(sync, 1000);
+  }
+  function show(i) {
+    var s = slides[i].querySelector('.slide');
+    if (s) s.classList.add('is-visible');
+    for (var n = i - 1; n <= i + 1; n++) { if (slides[n]) embeds(slides[n]); }
+  }
+  function sync() {
+    var i = cur();
+    if (mob()) { for (var n = 0; n <= Math.min(total - 1, i + 1); n++) show(n); }
+    if (i === last) return;
+    last = i;
+    show(i);
+    btnPrev.disabled = i === 0;
+    btnNext.disabled = i === total - 1;
+    if (moved) btnNext.classList.remove('hint'); else moved = true;
+    try { history.replaceState(null, '', '#p' + (i + 1)); } catch (e) {}
+  }
+
+  function motion() { document.documentElement.classList.toggle('js-ready', !reduced && !mob()); }
+  motion();
+
+  // Instagram posts play inside the page where the host allows the frame; elsewhere the link opens Instagram
+  var canEmbed = /\.github\.io$/.test(location.hostname);
+  var frames = [];
+  function fit(box) {
+    var w = box.clientWidth;
+    if (w) box.style.setProperty('--k', (w / 326).toFixed(4));
+  }
+  function embeds(sl) {
+    if (!canEmbed) return;
+    Array.prototype.forEach.call(sl.querySelectorAll('.eb:not(.on)'), function (box) {
+      var fr = document.createElement('iframe');
+      fr.title = box.getAttribute('data-title') || '인스타그램 게시물';
+      fr.setAttribute('scrolling', 'no');
+      fr.setAttribute('allowtransparency', 'true');
+      fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      fr.allowFullscreen = true;
+      fr.src = 'https://www.instagram.com/reel/' + box.getAttribute('data-code') + '/embed/';
+      box.appendChild(fr);
+      box.classList.add('on');
+      frames.push({ box: box, fr: fr });
+      fit(box);
+    });
+  }
+  // the frame reports its own height
+  window.addEventListener('message', function (e) {
+    if (!/(^|\.)instagram\.com$/.test((e.origin || '').replace(/^https?:\/\//, ''))) return;
+    var d = e.data;
+    try { if (typeof d === 'string') d = JSON.parse(d); } catch (err) { return; }
+    if (!d || d.type !== 'MEASURE' || !d.details || !d.details.height) return;
+    for (var n = 0; n < frames.length; n++) {
+      if (frames[n].fr.contentWindow === e.source) {
+        frames[n].box.style.setProperty('--eh', Math.round(d.details.height));
+        fit(frames[n].box);
+      }
+    }
+  });
+
+  // start on the slide named in the address, if any
+  var m = /^#p(\d+)$/.exec(location.hash);
+  if (m) go(parseInt(m[1], 10) - 1, true);
+  sync();
+  setTimeout(sync, 300);
+  window.addEventListener('hashchange', function () {
+    var h = /^#p(\d+)$/.exec(location.hash);
+    if (h && parseInt(h[1], 10) - 1 !== cur()) go(parseInt(h[1], 10) - 1, true);
+  });
+
+  deck.addEventListener('scroll', sync, { passive: true });
+  deck.addEventListener('scrollend', sync);
+  window.addEventListener('scroll', sync, { passive: true });
+  function modeChange() { motion(); if (last >= 0) go(last, true); }
+  if (mq.addEventListener) mq.addEventListener('change', modeChange); else if (mq.addListener) mq.addListener(modeChange);
+  window.addEventListener('resize', function () {
+    frames.forEach(function (f) { fit(f.box); });
+    if (last >= 0 && !mob()) go(last, true);
+  });
+
+  // a vertical wheel turns the page
+  var wheelAt = 0;
+  deck.addEventListener('wheel', function (e) {
+    if (mob() || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    var now = Date.now();
+    if (now - wheelAt < 450 || Math.abs(e.deltaY) < 8) return;
+    wheelAt = now;
+    go(cur() + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  document.addEventListener('click', function (e) {
+    var act = e.target.closest('[data-act]');
+    if (!act) return;
+    var k = act.getAttribute('data-act');
+    if (k === 'prev') go(cur() - 1);
+    else if (k === 'next') go(cur() + 1);
+    else if (k === 'fs') toggleFs();
+    if (k !== 'fs') autoFs();
+  });
+
+  // fullscreen: the corner button and F toggle it; the first click or key enters it once
+  var fsOk = !!document.fullscreenEnabled, fsTried = false;
+  function enterFs() {
+    try { var r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(function () {}); } catch (err) {}
+  }
+  function toggleFs() {
+    fsTried = true;
+    if (!fsOk) return;
+    if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (err) {} } else enterFs();
+  }
+  function autoFs() {
+    if (fsTried || !fsOk || mob() || document.fullscreenElement) return;
+    fsTried = true;
+    enterFs();
+  }
+  if (fsOk) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-act="fs"]'), function (b) { b.hidden = false; });
+    document.addEventListener('fullscreenchange', function () {
+      var on = !!document.fullscreenElement;
+      document.documentElement.classList.toggle('fs-on', on);
+      var b = document.querySelector('.ui-fs');
+      b.setAttribute('aria-label', on ? '전체 화면 끝내기' : '전체 화면');
+      b.title = on ? '전체 화면 끝내기 (Esc)' : '전체 화면 (F)';
+      if (last >= 0) go(last, true);
+    });
+  }
+  btnNext.classList.add('hint');
+
+  window.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var onButton = e.target.closest && e.target.closest('button, a');
+    if (e.key === 'f' || e.key === 'F' || e.key === 'ㄹ') { toggleFs(); e.preventDefault(); return; }
+    if (/^(Arrow(Left|Right)|Page(Up|Down)|Home|End| )$/.test(e.key)) autoFs();
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !onButton)) go(cur() + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur() - 1);
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(total - 1);
+    else return;
+    e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
