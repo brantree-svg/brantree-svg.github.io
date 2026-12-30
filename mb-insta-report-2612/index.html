@@ -567,7 +567,7 @@ position:relative;inset:auto;display:block;overflow:visible;padding:28px 20px 40
   }
   function embeds(sl) {
     if (!canEmbed) return;
-    Array.prototype.forEach.call(sl.querySelectorAll('.eb:not(.on)'), function (box) {
+    Array.prototype.forEach.call(sl.querySelectorAll('.eb[data-code]:not(.on)'), function (box) {
       var fr = document.createElement('iframe');
       fr.title = box.getAttribute('data-title') || '인스타그램 게시물';
       fr.setAttribute('scrolling', 'no');
